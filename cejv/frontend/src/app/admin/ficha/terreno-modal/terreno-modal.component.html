@@ -1,0 +1,192 @@
+<h2 mat-dialog-title>Agregar Terreno</h2>
+<mat-dialog-content>
+  <form [formGroup]="terrenoForm">
+    
+    <!-- 1. Código único -->
+
+         <!--div class="row g-3" >   
+            <mat-form-field class="w-100">               
+              <mat-label>1. Código del Terreno</mat-label>
+              <input matInput formControlName="codigo">
+            </mat-form-field> 
+          </div-->
+
+          <div class="row g-3">
+            <mat-form-field class="w-100">
+              <mat-label>2. Código del Terreno</mat-label>
+              <mat-select formControlName="codigo">
+                <mat-option *ngFor="let opcion of opcionesCodigo" [value]="opcion">
+                  {{ opcion }}
+                </mat-option>
+              </mat-select>
+              <mat-error *ngIf="campoInvalido('codigo')">Campo obligatorio</mat-error>
+            </mat-form-field>
+          </div>
+
+          
+
+
+    <!-- 2. Condición de tenencia -->
+          
+
+              <div class="row g-3">
+                <mat-form-field class="w-100">
+                  <mat-label>2. Condición del Terreno (Ver Tabla 1)</mat-label>
+                  <mat-select formControlName="condicion" (selectionChange)="onCondicionChange($event.value)">
+                    <mat-option [value]="'1'">1. Propio</mat-option>
+                    <mat-option [value]="'2'">2. Alquilado</mat-option>
+                    <mat-option [value]="'3'">3. Donado</mat-option>
+                    <mat-option [value]="'4'">4. Cesión en Uso</mat-option>
+                    <mat-option [value]="'5'">5. Otro (Especificar)</mat-option>
+                    <mat-option [value]="'6'">6. No precisa</mat-option>
+                    <mat-option [value]="'7'">7. Desconoce</mat-option>
+                  </mat-select>
+                  <mat-error *ngIf="campoInvalido('condicion')">
+                    Campo obligatorio
+                  </mat-error>
+                </mat-form-field>
+         
+              </div>
+   <div  *ngIf="terrenoForm.get('condicion')?.value === '5'">
+       <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="condicionOtro" maxlength="1000" placeholder="Máx. 1000 caracteres">
+      </textarea>
+      <mat-error *ngIf="campoInvalido('condicionOtro')">Campo obligatorio</mat-error>
+    </div>
+
+
+              
+    <div class="row g-3">
+    <mat-label>3. Saneamiento Físico Legal</mat-label>
+
+    </div>
+
+    <!-- 3.1 Saneamiento físico legal -->
+        <div class="row g-3 p-3">
+          <mat-label>3.1. ¿El terreno cuenta con saneamiento físico legal?</mat-label>
+          <mat-radio-group formControlName="saneamientoLegal">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+
+    <!-- 3.2 Si cuenta con saneamiento -->
+    <div class="p-3"  >
+     <mat-label>3.2 Saneamiento físico legal</mat-label>
+
+      <mat-form-field class="w-100">
+       
+                  <mat-label>a. ¿Quién es el propietario del terreno? (Tabla 3)</mat-label>
+                  <mat-select formControlName="propietario" (selectionChange)="onTipoPropietarioChange($event.value)">
+                    <mat-option [value]="'1'">1. PRONACEJ</mat-option>
+                    <mat-option [value]="'2'">2. Ministerio de Justicia</mat-option>
+                    <mat-option [value]="'3'">3. Poder Judicial</mat-option>
+                    <mat-option [value]="'4'">4. Gobierno Regional</mat-option>
+                    <mat-option [value]="'5'">5. Gobierno Municipal Provincial</mat-option>
+                    <mat-option [value]="'6'">6. Gobierno Municipal Distrital</mat-option>
+                    <mat-option [value]="'7'">7. Comunidad campesina/nativa</mat-option>
+                    <mat-option [value]="'8'">8. Otro (Precisar)</mat-option>
+                    <mat-option [value]="'9'">9. No precisa</mat-option>
+                    <mat-option [value]="'10'">10. Desconoce</mat-option>
+                  </mat-select>
+                  <mat-error *ngIf="campoInvalido('condicion')">
+                    Campo obligatorio
+                  </mat-error>
+              
+      </mat-form-field>
+
+         <div  *ngIf="terrenoForm.get('propietario')?.value === '8'">
+       <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 250)"  formControlName="propietarioOtro" maxlength="1000" placeholder="Máx. 200 caracteres">
+      </textarea>
+      <mat-error *ngIf="campoInvalido('propietarioOtro')">Campo obligatorio</mat-error>
+    </div>
+
+      <mat-label class="p-3">b. ¿Está inscrito en SUNARP?</mat-label>
+      <mat-radio-group formControlName="inscritoSunarp">
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <!-- 3.3 No cuenta con saneamiento -->
+    <div class="p-3" *ngIf="terrenoForm.get('saneamientoLegal')?.value === 'N'">
+      <mat-label>3.3 No cuenta con Saneamiento físico legal</mat-label>
+
+          <mat-form-field class="w-100">
+                  <mat-label>a. Tipo de documento de posesión (Tabla 2)</mat-label>
+                  <mat-select formControlName="tipoDocumento" (selectionChange)="onTipoDocumentoChange($event.value)">
+                      <mat-option [value]="'1'">1. Constancia de posesión de Juez de Paz</mat-option>
+                      <mat-option [value]="'2'">2. Constancia de posesión Municipal</mat-option>
+                      <mat-option [value]="'3'">3. Resolución de afectación de uso</mat-option>
+                      <mat-option [value]="'4'">4. Convenio con entidad estatal</mat-option>
+                      <mat-option [value]="'5'">5. Convenio con particulares</mat-option>
+                      <mat-option [value]="'6'">6. Contrato de arrendamiento</mat-option>
+                      <mat-option [value]="'7'">7. Contrato de servidumbre</mat-option>
+                      <mat-option [value]="'8'">8. Otro, especificar</mat-option>
+                      <mat-option [value]="'9'">9. No precisa</mat-option>
+                      <mat-option [value]="'10'">10. Desconoce</mat-option>
+                    </mat-select>
+                  <mat-error *ngIf="campoInvalido('condicion')">
+                    Campo obligatorio
+                  </mat-error>
+                </mat-form-field>
+     <div  *ngIf="terrenoForm.get('tipoDocumento')?.value === '8'">
+       <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="tipoDocumentoOtro" maxlength="1000" placeholder="Máx. 1000 caracteres">
+      </textarea>
+      <mat-error *ngIf="campoInvalido('tipoDocumentoOtro')">Campo obligatorio</mat-error>
+    </div>
+
+      <mat-label class="p-3">b. ¿Cuenta con plano?</mat-label>
+      <mat-radio-group formControlName="cuentaPlano">
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+
+    <!-- 4. ¿Es uso exclusivo del CDJR? -->
+
+    <div class="row g-3">
+    <mat-label>4. ¿El terreno es de uso exclusivo del CJDR?</mat-label>
+    <mat-radio-group formControlName="usoExclusivo">
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    </div>
+
+    <!-- 5, 6, 7. Áreas -->
+    <mat-form-field class="w-100">
+      <mat-label>5. Área total (m²)</mat-label>
+      <input matInput type="text" formControlName="areaTotal"    (input)="limitarDigitosGenerico($event, 'areaTotal', 7, 2)">
+    </mat-form-field>
+
+    <mat-form-field class="w-100">
+      <mat-label>6. Total Área techada (m²)</mat-label>
+      <input matInput type="text" formControlName="areaTechada" min="0"  (input)="limitarDigitosGenerico($event, 'areaTechada', 7, 2)">
+    </mat-form-field>
+
+    <mat-form-field class="w-100">
+      <mat-label>7. Total Área disponible para ocupar/construir (m²)</mat-label>
+      <input matInput type="text" formControlName="areaDisponible" min="0"  (input)="limitarDigitosGenerico($event, 'areaDisponible', 7, 2)">
+    </mat-form-field>
+
+     <div *ngIf="terrenoForm.invalid && (terrenoForm.touched || terrenoForm.dirty)">
+        <mat-error *ngIf="terrenoForm.errors?.['areaTechadaMayor']">
+          El área total construida no puede ser mayor que la superficie total.
+        </mat-error>
+        <mat-error *ngIf="terrenoForm.errors?.['areaDisponibleMayor']">
+          El área disponible no puede ser mayor que el área total.
+        </mat-error>
+        <mat-error *ngIf="terrenoForm.errors?.['sumaTechadaDisponibleMayor']">
+          La suma del área total construida y área total disponible no puede exceder a la superficie total.
+        </mat-error>
+      </div>
+      
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions >
+  <button mat-button (click)="cerrar()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

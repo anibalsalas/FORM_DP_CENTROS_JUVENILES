@@ -1,0 +1,2115 @@
+<form [formGroup]="ficha8Form" (ngSubmit)="guardarSeccion8()">
+
+    <label class="form-label fw-bold">
+      8.1. En relación a los talleres formativo y productivo en el CJDR que promueven habilidades para su inserción, y el
+      número de inscritos/as:
+      <span class="text-danger">*</span>
+    </label>
+
+ <p style="font-style: italic;"><b>Nota:</b> En caso no halla Inscritos en ninguna modalidad porfavor rellenar los recuadros con 0</p>
+<div class="table-responsive">
+  <table class="table table-bordered align-middle text-center">
+    <thead class="table-primary align-middle" style="font-size:0.8rem;">
+      <tr>
+        <th>Tipo de taller</th>
+        <th>¿Se realizan?<br><small>(Sí/No)</small></th>
+        <th>Varones<br><small>(Inscritos)</small></th>
+        <th>Mujeres<br><small>(Inscritas)</small></th>
+        <th>Turno Día<br><small>(Inscritos)</small></th>
+        <th>Turno Noche<br><small>(Inscritos)</small></th>
+        <th>¿Cuentan con Incentivos económicos?<br><small>(Sí/No)</small></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td class="fw-bold">Formativo</td>
+        <td>
+          <mat-radio-group formControlName="p8_1a_realizan">
+            <mat-radio-button value="S" class="d-block">Sí</mat-radio-button>
+            <mat-radio-button value="N" class="d-block">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <input matInput type="number" formControlName="p8_1a_varon" max="999" (input)="limitarDigitosGenerico($event, 'p8_1a_varon', 3)"  >
+                         
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <input matInput type="number" formControlName="p8_1a_mujer" min="0"  max="999" (input)="limitarDigitosGenerico($event, 'p8_1a_mujer', 3)" >
+          </mat-form-field>
+        </td>
+        <td>
+               <mat-checkbox
+                formControlName="p8_1a_dia"
+                [checked]="ficha8Form.get('p8_1a_dia')?.value === 'S'"
+                (change)="ficha8Form.get('p8_1a_dia')?.setValue($event.checked ? 'S' : '')">
+              </mat-checkbox>
+        </td>
+        <td>
+            <mat-checkbox formControlName="p8_1a_noche"
+                [checked]="ficha8Form.get('p8_1a_noche')?.value === 'S'"
+                (change)="ficha8Form.get('p8_1a_noche')?.setValue($event.checked ? 'S' : '')">
+            </mat-checkbox>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p8_1a_incetivos">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="fw-bold">Productivo</td>
+        <td>
+          <mat-radio-group formControlName="p8_1b_realizan">
+            <mat-radio-button value="S" class="d-block">Sí</mat-radio-button>
+            <mat-radio-button value="N" class="d-block">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <input matInput type="number" formControlName="p8_1b_varon" min="0">
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <input matInput type="number" formControlName="p8_1b_mujer" min="0">
+          </mat-form-field>
+        </td>
+
+        <td>
+               <mat-checkbox
+                formControlName="p8_1b_dia"
+                [checked]="ficha8Form.get('p8_1b_dia')?.value === 'S'"
+                (change)="ficha8Form.get('p8_1b_dia')?.setValue($event.checked ? 'S' : '')">
+              </mat-checkbox>
+        </td>
+        <td>
+            <mat-checkbox formControlName="p8_1b_noche"
+                [checked]="ficha8Form.get('p8_1b_noche')?.value === 'S'"
+                (change)="ficha8Form.get('p8_1b_noche')?.setValue($event.checked ? 'S' : '')">
+            </mat-checkbox>
+        </td>
+
+        <td>
+          <mat-radio-group formControlName="p8_1b_incetivos">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+  
+
+
+<div class="row g-3 p-3">
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+            8.2. ¿Existe un documento normativo que regule el procedimiento para acceder a los talleres formativos y productivos?
+            <span class="text-danger">*</span>
+          </label>
+      
+          <mat-radio-group formControlName="p8_2" class="d-flex flex-row gap-4 mt-2" required>
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+      
+          <!-- Mostrar error -->
+          <div *ngIf="ficha8Form.get('p8_2')?.invalid && ficha8Form.get('p8_2')?.touched" class="text-danger mt-1">
+            Este campo es obligatorio.
+          </div>
+        </div>
+      </div>
+
+
+<h6 style="background-color:#dee2e6; color: #000; padding: 10px; margin-left: 10px;">8.3. ÁMBITO LABORAL - PARA ADOLESCENTES MAYORES DE EDAD Y MENORES DE 18 CON AUTORIZACIÓN DE SUS PADRES O APODERADOS</h6>
+      <div class="row g-3 p-3">
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+          8.3.1.  ¿El Centro Juvenil de Diagnóstico y Rehabilitación coadyuva al proceso de inserción laboral de los ACLP?            <span class="text-danger">*</span>
+          </label>
+      
+          <mat-radio-group formControlName="p8_3_1" class="d-flex flex-row gap-4 mt-2" required>
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+      
+          <!-- Mostrar error -->
+          <div *ngIf="ficha8Form.get('p8_3_1')?.invalid && ficha8Form.get('p8_3_1')?.touched" class="text-danger mt-1">
+            Este campo es obligatorio.
+          </div>
+        </div>
+      </div>
+
+
+<div class="row g-3 p-3">
+        <div class="col-md-12">
+     
+
+      <div class="table-responsive">
+  <table class="table table-bordered align-middle">
+    <thead class="table-primary align-middle text-center" style="font-size:0.8rem;">
+      <tr>
+        <th rowspan="2" class="w-50">Adolescentes que están insertados laboralmente</th>
+        <th colspan="2">Número de Inscritos</th>
+      </tr>
+      <tr>
+        <th>Entidad pública</th>
+        <th>Entidad privada</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td class="text-start ps-3">Adolescentes en conflicto con la ley penal</td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+            <input matInput type="number" formControlName="p8_3_1a_publica" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_3_1a_publica', 3)">
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+            <input matInput type="number" formControlName="p8_3_1a_privada" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_3_1a_privada', 3)">
+          </mat-form-field>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="text-start ps-3">Menores de 18 años con autorización de sus padres o apoderados</td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+            <input matInput type="number" formControlName="p8_3_1b_publica" min="0"  max="999" (input)="limitarDigitosGenerico($event, 'p8_3_1b_publica', 3)">
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+            <input matInput type="number" formControlName="p8_3_1b_privada" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_3_1b_privada', 3)">
+          </mat-form-field>
+        </td>
+      </tr>
+
+      <tr>
+        <td class="text-start ps-3">De 18 años a más</td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+            <input matInput type="number" formControlName="p8_3_1c_publica" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_3_1c_publica', 3)">
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+            <input matInput type="number" formControlName="p8_3_1c_privada" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_3_1c_privada', 3)">
+          </mat-form-field>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</div>
+</div>
+
+
+<h6 style="background-color:#dee2e6; color: #000; padding: 10px; margin-left: 10px;">8.4. ACTIVIDADES EDUCATIVAS</h6>
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+      8.4.1. ¿Cuántos adolescentes realizan estudios de EBR o EBA en el CJDR? </label>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center">
+        <thead class="table-primary align-middle" style="font-size:0.8rem;">
+          <tr>
+            <th rowspan="2">Nivel educativo</th>
+            <th rowspan="2">Básica Regular</th>
+            <th colspan="3">Básica Alternativa</th>
+          </tr>
+          <tr>
+            <th>Presencial</th>
+            <th>Virtual</th>
+            <th>Mixta</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td class="text-start ps-3 fw-bold">Primaria</td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1a_basica" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_1a_basica', 3)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1a_presencial" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_1a_presencial', 3)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1a_virtual" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_1a_virtual', 3)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1a_mixta" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_1a_mixta', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-start ps-3 fw-bold">Secundaria</td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1b_basica" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_1b_basica', 3)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1b_presencial" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_1b_presencial', 3)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1b_virtual" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_1b_virtual', 3)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1b_mixta" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_1b_mixta', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-start ps-3 fw-bold table-group-divider">Total</td>
+            <td class="table-group-divider">
+              <!-- <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1total_basica" [readonly]="true">
+              </mat-form-field> -->
+
+                          <!-- <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                            <mat-label>Total básica</mat-label>
+                            <input matInput type="number"
+                                  formControlName="p8_4_1total_basica"
+                                  [readonly]="true"
+                                  [max]="totalFicha1" />
+                            <mat-error *ngIf="ficha8Form.get('p8_4_1total_basica')?.hasError('maxFromTotalFicha1')">
+                              No debe ser mayor que {{ totalFicha1 | number:'1.0-2' }}.
+                            </mat-error>
+                          </mat-form-field> -->
+
+
+                          <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                                <mat-label>Total básica</mat-label>
+                                <input matInput type="number"
+                                      formControlName="p8_4_1total_basica"
+                                      [readonly]="true"
+                                      [max]="totalFicha1" />
+
+                                <mat-error *ngIf="ficha8Form.get('p8_4_1total_basica')?.invalid">
+                                  <ng-container *ngIf="ficha8Form.get('p8_4_1total_basica')?.hasError('max')
+                                                    || ficha8Form.get('p8_4_1total_basica')?.hasError('maxFromTotalFicha1')">
+                                    No debe ser mayor a {{ totalFicha1 | number:'1.0-2' }} , población declarada en la Seccion 1 - Pregunta 1.1.
+                                  </ng-container>
+                                </mat-error>
+                              </mat-form-field>
+
+
+            </td>
+
+
+
+            <td class="table-group-divider">
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1total_presen" [readonly]="true">
+              </mat-form-field>
+            </td>
+            <td class="table-group-divider">
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1total_virtual" [readonly]="true">
+              </mat-form-field>
+            </td>
+            <td class="table-group-divider">
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_1total_mixta" [readonly]="true">
+              </mat-form-field>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+
+
+
+<div style="margin-bottom: 10px;">
+  <button mat-stroked-button color="warn" (click)="guardarSeccion8Incompleta()">Guardado Parcial</button>
+</div>
+
+
+
+
+  <div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+    8.4.2. ¿Existe educación técnico - productiva impartida por un CETPRO? (Centro de Educación Técnico Productivo), Especifique cuáles y cantidad.  </label>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center">
+        <thead class="table-primary align-middle" style="font-size:0.8rem;">
+          <tr>
+            <th rowspan="2">CETPRO</th>
+            <th rowspan="2">CANTIDAD</th>
+          </tr>
+       
+        </thead>
+
+        <tbody>
+          <tr>
+            <td class="text-start ps-3 fw-bold">
+
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                1. <input matInput type="text" placeholder="" formControlName="p8_4_2_1" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_1', 900)">
+              </mat-form-field>
+
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_1cantida" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_2_1cantida', 3)">
+              </mat-form-field>
+            </td>
+           
+          </tr>
+
+          <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                  2.<input matInput type="text" placeholder=""  formControlName="p8_4_2_2" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_2', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_2cantida" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_2_2cantida', 3)">
+              </mat-form-field>
+            </td>
+            
+            
+          </tr>
+
+
+             <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                  3.<input matInput type="text" placeholder=""  formControlName="p8_4_2_3" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_3', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_3cantida" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_2_3cantida', 3)">
+              </mat-form-field>
+            </td>
+            
+            
+          </tr>
+
+              <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                  4.<input matInput type="text" placeholder=""  formControlName="p8_4_2_4_texto" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_4_texto', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_4cantida" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_2_4cantida', 3)">
+              </mat-form-field>
+            </td>
+            
+            
+          </tr>
+
+          
+              <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                 5. <input matInput type="text" placeholder=""  formControlName="p8_4_2_5_texto" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_5_texto', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_5cantida" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_2_5cantida', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+            <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                  6.<input matInput type="text" placeholder=""  formControlName="p8_4_2_6_texto" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_6_texto', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_6cantida" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_2_6cantida', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                 7. <input matInput type="text" placeholder=""  formControlName="p8_4_2_7_texto" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_7_texto', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_7cantida" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_2_7cantida', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+           <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                 8. <input matInput type="text" placeholder=""  formControlName="p8_4_2_8_texto" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_8_texto', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_8cantida" min="0" max="999" (input)="limitarDigitosGenerico($event, 'p8_4_2_8cantida', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+           <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                 9. <input matInput type="text" placeholder=""  formControlName="p8_4_2_9_texto" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_9_texto', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_9cantida" min="0" max="999"  (input)="limitarDigitosGenerico($event, 'p8_4_2_9cantida', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+            <tr>
+            <td class="text-start ps-3 fw-bold">
+                <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                 10. <input matInput type="text" placeholder=""  formControlName="p8_4_2_10_texto" maxlength="900" (input)="validarLongitudMaxima('p8_4_2_10_texto', 900)">
+                </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_2_10cantida" min="0" max="999"  (input)="limitarDigitosGenerico($event, 'p8_4_2_10cantida', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+     
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+
+
+
+
+
+
+
+
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        8.4.3. ¿Existen adolescentes con estudios superiores (institutos o universidades) ?, especifique la cantidad,
+        carreras y cuáles son las entidades:</label>
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center">
+          <thead class="table-primary align-middle" style="font-size:0.8rem;">
+          <tr>
+            <th rowspan="2">Universidad</th>
+            <th rowspan="2">Carrera Universitaria</th>
+            <th rowspan="2">Cantidad de adolescente</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_1uni" (keypress)="permitirSoloLetras($event)" (input)="validarLongitudText('p8_4_3_1uni', 499)" />
+                </mat-form-field>
+
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_1carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_1carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_1docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_1docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_2uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_2uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_2carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_2carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_2docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_2docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_3uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_3uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_3carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_3carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_3docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_3docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_4uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_4uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_4carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_4carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_4docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_4docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_5uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_5uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_5carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_5carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_5docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_5docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_6uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_6uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_6carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_6carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_6docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_6docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_7uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_7uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_7carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_7carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_7docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_7docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_8uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_8uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_8carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_8carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_8docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_8docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_9uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_9uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_9carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_9carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_9docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_9docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Universidad:</mat-label>
+                  <input matInput formControlName="p8_4_3_10uni" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_10uni', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Carrera Universitaria:</mat-label>
+                  <input matInput formControlName="p8_4_3_10carrera" (keypress)="permitirSoloLetras($event)" maxlength="499" (input)="validarLongitudText('p8_4_3_10carrera', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <mat-label>Cantidad de adolescente:</mat-label>
+                <input matInput type="number" formControlName="p8_4_3_10docentes" min="0" max="9999" (input)="limitarDigitosGenerico($event, 'p8_4_3_10docentes', 4)">
+              </mat-form-field>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+<div class="row mt-2">
+  <div class="col-md-4 ms-auto">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Total</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="p8_4_3_total"
+        [readonly]="true"
+        [max]="totalFicha1" />
+
+      <mat-error *ngIf="ficha8Form.get('p8_4_3_total')?.invalid">
+        <ng-container *ngIf="ficha8Form.get('p8_4_3_total')?.hasError('max')
+                          || ficha8Form.get('p8_4_3_total')?.hasError('maxFromTotalFicha1')">
+          No debe ser mayor a {{ totalFicha1 | number:'1.0-2' }} , población declarada en la Sección 1 - Pregunta 1.1.
+        </ng-container>
+      </mat-error>
+    </mat-form-field>
+  </div>
+</div>
+
+
+<div style="margin-bottom: 10px;">
+  <button mat-stroked-button color="warn" (click)="guardarSeccion8Incompleta()">Guardado Parcial</button>
+</div>
+
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+      8.4.4. En caso de realizar "Otras actividades", por ejemplo talleres, especificar:
+    </label>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-primary align-middle text-center" style="font-size:0.8rem;">
+          <tr>
+            <th style="width: 75%;">Talleres</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+
+        <!-- 
+
+        -->
+        <tbody>
+          <!-- Fila 1 -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" placeholder="Ej: Taller de carpintería" formControlName="p8_4_4_1" maxlength="1000" (input)="validarLongitudMaxima('p8_4_4_1', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" placeholder="Ej: 5" formControlName="p8_4_4_1_cantidad" (input)="limitarDigitosGenerico($event, 'p8_4_4_1_cantidad', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <!-- Fila 2 -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" placeholder="Ej: Taller de música" formControlName="p8_4_4_2" maxlength="1000" (input)="validarLongitudMaxima('p8_4_4_2', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" placeholder="Ej: 12" formControlName="p8_4_4_2_cantidad" (input)="limitarDigitosGenerico($event, 'p8_4_4_2_cantidad', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <!-- Fila 3 -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" placeholder="Ej: Taller de biohuerto" formControlName="p8_4_4_3" maxlength="1000" (input)="validarLongitudMaxima('p8_4_4_3', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" placeholder="Ej: 8" formControlName="p8_4_4_3_cantidad"  (input)="limitarDigitosGenerico($event, 'p8_4_4_3_cantidad', 3)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom: 10px;">
+  <button mat-stroked-button color="warn" (click)="guardarSeccion8Incompleta()">Guardado Parcial</button>
+</div>
+
+    <div class="row g-3 p-3" >
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+            8.4.5. ¿Existen requisitos mínimos con los que debe de cumplir el personal de educación?
+          </label>
+      
+          <mat-radio-group formControlName="p8_4_5" class="d-flex flex-row gap-4 mt-2" required>
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+
+        </div>
+      </div>
+  
+
+
+      <div class="row g-3 p-3" >
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+            8.4.6. ¿Existe un buzón para presentar reclamos y/o sugerencias en cuanto a la educación brindada y los educadores?      
+          </label>
+      
+          <mat-radio-group formControlName="p8_4_6" class="d-flex flex-row gap-4 mt-2" required>
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+          
+          <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p8_4_6')?.value === 'S'">
+            <input matInput formControlName="p8_4_6_resulta" placeholder="Otro, precisar" maxlength="1000"
+              (input)="validarLongitudMaxima('p8_4_6_resulta', 1000)">
+          </mat-form-field>
+        </div>
+      </div>
+
+
+      <!-- Pregunta 8.4.7: Tabla de Equipos -->
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+      8.4.7. ¿Con qué equipos cuenta el Centro Juvenil para brindar el servicio educativo?
+    </label>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center">
+        <thead class="table-primary align-middle" style="font-size:0.8rem;">
+          <tr>
+            <th style="width: 20%;">Equipos</th>
+            <th>Operativo</th>
+            <th>Inoperativo</th>
+            <th>Requiere adicional</th>
+            <th style="width: 35%;">Gestiones realizadas</th>
+          </tr>
+        </thead>
+
+        <!-- 
+          NOTA PARA EL DESARROLLADOR:
+          Cada fila corresponde a un grupo de controles dentro del FormGroup principal.
+          No es necesario un FormArray a menos que quieras que las filas de equipos sean dinámicas.
+        -->
+        <tbody>
+          <!-- Fila Laptop -->
+          <tr>
+            <td class="text-start ps-3">a. Laptop</td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7a_operativo" (input)="limitarDigitosGenerico($event, 'p8_4_7a_operativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7a_inoperativo" (input)="limitarDigitosGenerico($event, 'p8_4_7a_inoperativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7a_adicional" (input)="limitarDigitosGenerico($event, 'p8_4_7a_adicional', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_4_7a_gestion"  maxlength="1000"
+              (input)="validarLongitudMaxima('p8_4_7a_gestion', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <!-- Fila Computadoras -->
+          <tr>
+            <td class="text-start ps-3">b. Computadoras</td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7b_operativo" (input)="limitarDigitosGenerico($event, 'p8_4_7b_operativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7b_inoperativo" (input)="limitarDigitosGenerico($event, 'p8_4_7b_inoperativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7b_adicional" (input)="limitarDigitosGenerico($event, 'p8_4_7b_adicional', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_4_7b_gestion" maxlength="1000"
+              (input)="validarLongitudMaxima('p8_4_7b_gestion', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          
+          <!-- Fila Tablet -->
+          <tr>
+            <td class="text-start ps-3">c. Tablet</td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7c_operativo" (input)="limitarDigitosGenerico($event, 'p8_4_7c_operativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7c_inoperativo" (input)="limitarDigitosGenerico($event, 'p8_4_7c_inoperativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7c_adicion" (input)="limitarDigitosGenerico($event, 'p8_4_7c_adicion', 4)"> <!-- OJO: Corregido de 'adicional' a 'adicion' como en tu form -->
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_4_7c_gestion" maxlength="1000"
+              (input)="validarLongitudMaxima('p8_4_7c_gestion', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <!-- Fila Proyector -->
+          <tr>
+            <td class="text-start ps-3">d. Proyector</td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7d_operativo"  (input)="limitarDigitosGenerico($event, 'p8_4_7d_operativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7d_inoperativo" (input)="limitarDigitosGenerico($event, 'p8_4_7d_inoperativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7d_adicion" (input)="limitarDigitosGenerico($event, 'p8_4_7d_adicion', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_4_7d_gestion" maxlength="1000"
+              (input)="validarLongitudMaxima('p8_4_7d_gestion', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <!-- Fila Impresora -->
+          <tr>
+            <td class="text-start ps-3">e. Impresora</td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7e_operativo"  (input)="limitarDigitosGenerico($event, 'p8_4_7e_operativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7e_inoperativo"  (input)="limitarDigitosGenerico($event, 'p8_4_7e_inoperativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7e_adicion" (input)="limitarDigitosGenerico($event, 'p8_4_7e_adicion', 4)"> 
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_4_7e_gestion" maxlength="1000"
+              (input)="validarLongitudMaxima('p8_4_7e_gestion', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+          <!-- Fila Otros -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" placeholder="Otros, especificar" formControlName="p8_4_7f_texto"  maxlength="1000"
+              (input)="validarLongitudMaxima('p8_4_7f_texto', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7f_operativo" (input)="limitarDigitosGenerico($event, 'p8_4_7f_operativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7f_inoperativo" (input)="limitarDigitosGenerico($event, 'p8_4_7f_inoperativo', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="number" formControlName="p8_4_7f_adicion" (input)="limitarDigitosGenerico($event, 'p8_4_7f_adicion', 4)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_4_7f_gestion" maxlength="1000"
+              (input)="validarLongitudMaxima('p8_4_7f_gestion', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+  
+<div style="margin-bottom: 10px;">
+  <button mat-stroked-button color="warn" (click)="guardarSeccion8Incompleta()">Guardado Parcial</button>
+</div>
+
+<!-- Pregunta 8.5: Área Psicológica -->
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+      8.5. ÁREA PSICOLÓGICA
+    </label>
+<p style="font-style: italic;"><b>Nota:  </b>  Marcar la FRECUENCIA de forma obligatoria <span style="color: red;">(*)</span></p>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <!-- Encabezado de la Tabla -->
+        <thead class="table-primary align-middle text-center" style="font-size:0.8rem;">
+          <tr>
+            <th rowspan="2" style="width: 40%;">ÁREA PSICOLÓGICA</th>
+            <th colspan="6">FRECUENCIA</th>
+          </tr>
+          <tr>
+            <th>a. Semanal</th>
+            <th>b. Quincenal</th>
+            <th>c. Mensual</th>
+            <th>d. Semestral</th>
+            <th>e. Anual</th>
+            <th>f. No realiza</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- Fila 8.5.1 -->
+          <tr>
+            <td class="text-start ps-3">
+              8.5.1. ¿Se realizan intervenciones psicoterapéuticas individuales?
+            </td>
+            <td colspan="6">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_1">
+                <mat-radio-button value="A"></mat-radio-button>
+                <mat-radio-button value="B"></mat-radio-button>
+                <mat-radio-button value="C"></mat-radio-button>
+                <mat-radio-button value="D"></mat-radio-button>
+                <mat-radio-button value="E"></mat-radio-button>
+                <mat-radio-button value="F"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- Fila 8.5.2 -->
+          <tr>
+            <td class="text-start ps-3">
+              8.5.2. ¿Se realizan intervenciones psicoterapéuticas grupales?
+            </td>
+            <td colspan="6">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_2">
+                <mat-radio-button value="A"></mat-radio-button>
+                <mat-radio-button value="B"></mat-radio-button>
+                <mat-radio-button value="C"></mat-radio-button>
+                <mat-radio-button value="D"></mat-radio-button>
+                <mat-radio-button value="E"></mat-radio-button>
+                <mat-radio-button value="F"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- Fila 8.5.3 -->
+          <tr>
+            <td class="text-start ps-3">
+              8.5.3. ¿Se brinda apoyo psicológico a los/las adolescentes con VIH/SIDA -TB?
+            </td>
+            <td colspan="6">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_3">
+           <mat-radio-button value="A"></mat-radio-button>
+                <mat-radio-button value="B"></mat-radio-button>
+                <mat-radio-button value="C"></mat-radio-button>
+                <mat-radio-button value="D"></mat-radio-button>
+                <mat-radio-button value="E"></mat-radio-button>
+                <mat-radio-button value="F"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- Fila 8.5.4 -->
+          <tr>
+            <td class="text-start ps-3">
+              8.5.4. ¿Se brindan terapias relacionadas al consumo de drogas y/o alcohol?
+            </td>
+            <td colspan="6">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_4">
+             <mat-radio-button value="A"></mat-radio-button>
+                <mat-radio-button value="B"></mat-radio-button>
+                <mat-radio-button value="C"></mat-radio-button>
+                <mat-radio-button value="D"></mat-radio-button>
+                <mat-radio-button value="E"></mat-radio-button>
+                <mat-radio-button value="F"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- Fila 8.5.5 -->
+          <tr>
+            <td class="text-start ps-3">
+              8.5.5. ¿El Centro Juvenil cuenta con la participación activa del Programa de Formación Devida? Para precisar, el Programa Formación Devida está dirigido a la prevención y tratamiento del consumo de drogas.
+            </td>
+            <td colspan="6">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_5">
+             <mat-radio-button value="A"></mat-radio-button>
+                <mat-radio-button value="B"></mat-radio-button>
+                <mat-radio-button value="C"></mat-radio-button>
+                <mat-radio-button value="D"></mat-radio-button>
+                <mat-radio-button value="E"></mat-radio-button>
+                <mat-radio-button value="F"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- Fila 8.5.6 -->
+          <tr>
+            <td class="text-start ps-3">
+              8.5.6. ¿El Centro Juvenil cuenta con la participación activa del Programa de Intervención Intensiva? Para precisar, este programa tiene como objetivo el modificar la conducta de los/las adolescentes que presentan comportamientos desadaptativos complejos, resistencia al cumplimiento de objetivos de la intervención, que no se adaptan al programa de tratamiento regular, general y/o específico(s), pese al tratamiento brindado.
+            </td>
+            <td colspan="6">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_6">
+       <mat-radio-button value="A"></mat-radio-button>
+                <mat-radio-button value="B"></mat-radio-button>
+                <mat-radio-button value="C"></mat-radio-button>
+                <mat-radio-button value="D"></mat-radio-button>
+                <mat-radio-button value="E"></mat-radio-button>
+                <mat-radio-button value="F"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Pregunta 8.5.6.1: Acciones y Resultados -->
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+      8.5.6.1. Si el CJDR cuenta con la participación activa del Programa de Intervención Intensiva, indique:
+    </label>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-primary align-middle text-center" style="font-size:0.8rem;">
+          <tr>
+            <th style="width: 50%;">Acciones que se realizan</th>
+            <th style="width: 50%;">Resultados alcanzados</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Fila 1 -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1a_accion" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1a_accion', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1a_result" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1a_result', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 2 -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1b_accion" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1b_accion', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1b_result" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1b_result', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 3 -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1c_accion" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1c_accion', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1c_result" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1c_result', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 4 -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1d_accion" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1d_accion', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1d_result" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1d_result', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 5 -->
+          <tr>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1e_accion" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1e_accion', 1000)">
+              </mat-form-field>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_6_1e_result" maxlength="1000" (input)="validarLongitudMaxima('p8_5_6_1e_result', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Preguntas 8.5.7 a 8.5.15: El personal de psicología -->
+<div class="row g-3 px-3">
+  <div class="col-md-12">
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-primary align-middle text-center" style="font-size:0.8rem;">
+          <tr>
+            <th style="width: 40%;">El personal de psicología</th>
+            <th style="width: 10%;">Si</th>
+            <th style="width: 10%;">No</th>
+            <th>De ser negativo especificar el motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Fila 8.5.7 -->
+          <tr>
+            <td class="text-start ps-3">8.5.7. ¿Realiza las evaluaciones psicológicas de los ACLP*?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_7">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_7_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_7_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 8.5.8 -->
+          <tr>
+            <td class="text-start ps-3">8.5.8. ¿Participa en la elaboración y ejecución del Plan de Tratamiento Individual (PTI)* de los ACLP?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_8">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_8_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_8_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 8.5.9 -->
+          <tr>
+            <td class="text-start ps-3">8.5.9. ¿Participa en la elaboración de los informes técnicos interdisciplinarios de los ACLP?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_9">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_9_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_9_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 8.5.10 -->
+          <tr>
+            <td class="text-start ps-3">8.5.10. ¿Participa en la aplicación de herramientas de valoración de riesgo de los ACLP?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_10">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_10_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_10_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 8.5.11 -->
+          <tr>
+            <td class="text-start ps-3">8.5.11. ¿Participa de la preparación para el egreso de los ACLP?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_11">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_11_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_11_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 8.5.12 -->
+          <tr>
+            <td class="text-start ps-3">8.5.12. ¿Participa de las actividades socio recreativas de los ACLP?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_12">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_12_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_12_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 8.5.13 -->
+          <tr>
+            <td class="text-start ps-3">8.5.13. ¿Participa en el desarrollo de las escuelas de padres?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_13">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_13_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_13_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 8.5.14 -->
+          <tr>
+            <td class="text-start ps-3">8.5.14. ¿Participa en la derivación de casos de ACLP con problemas de salud mental?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_14">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_14_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_14_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+          <!-- Fila 8.5.15 -->
+          <tr>
+            <td class="text-start ps-3">8.5.15. ¿Participa en el seguimiento del cuaderno de conducta relevante*?</td>
+            <td colspan="2">
+              <mat-radio-group class="d-flex justify-content-around" formControlName="p8_5_15">
+                <mat-radio-button value="S"></mat-radio-button>
+                <mat-radio-button value="N"></mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+                <input matInput type="text" formControlName="p8_5_15_motivo" maxlength="1000" (input)="validarLongitudMaxima('p8_5_15_motivo', 1000)">
+              </mat-form-field>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<div style="margin-bottom: 10px;">
+  <button mat-stroked-button color="warn" (click)="guardarSeccion8Incompleta()">Guardado Parcial</button>
+</div>
+
+<h6> <b>8.6. AREA SOCIAL</b></h6>
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+      8.6.1. ¿Se realizan visitas hospitalarias a los adolescentes?
+      <span class="text-danger">*</span>
+    </label>
+    <mat-radio-group formControlName="p861" required class="d-flex flex-row gap-4 mt-2">
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <div *ngIf="ficha8Form.get('p861')?.invalid && ficha8Form.get('p861')?.touched" class="text-danger mt-1">
+      Este campo es obligatorio.
+    </div>
+  </div>
+</div>
+
+
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+     8.6.2.  ¿Se realizan gestiones respecto a la inscripción en el SIS?     
+      <span class="text-danger">*</span>
+    </label>
+    <mat-radio-group formControlName="p862" required class="d-flex flex-row gap-4 mt-2">
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <div *ngIf="ficha8Form.get('p862')?.invalid && ficha8Form.get('p862')?.touched" class="text-danger mt-1">
+      Este campo es obligatorio.
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+    8.6.3. ¿Se realizan comunicaciones con familiares?   
+      <span class="text-danger">*</span>
+    </label>
+    <mat-radio-group formControlName="p863" required class="d-flex flex-row gap-4 mt-2">
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <div *ngIf="ficha8Form.get('p863')?.invalid && ficha8Form.get('p863')?.touched" class="text-danger mt-1">
+      Este campo es obligatorio.
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+    8.6.4. ¿Se realizan Escuela de Padres?
+      <span class="text-danger">*</span>
+    </label>
+    <mat-radio-group formControlName="p864" required class="d-flex flex-row gap-4 mt-2">
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <div *ngIf="ficha8Form.get('p864')?.invalid && ficha8Form.get('p864')?.touched" class="text-danger mt-1">
+      Este campo es obligatorio.
+    </div>
+  </div>
+</div>
+
+
+
+<span style="font-style: italic; color: #f8f7f7; font-weight: 500; background-color: rgb(15 89 152); padding: 5px 50px 5px 50px;">El personal de trabajo social participa en:</span>
+
+      <div class="row g-3 p-3" >
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+           8.6.5. Elaboración y ejecución del plan de tratamiento individual (PTI) de los ACLP    
+          </label>
+      
+          <mat-radio-group formControlName="p865" class="d-flex flex-row gap-4 mt-2" required>
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+             <div *ngIf="ficha8Form.get('p865')?.invalid && ficha8Form.get('p865')?.touched" class="text-danger mt-1">
+              Este campo es obligatorio.
+            </div>
+          <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p865')?.value === 'N'">
+            <input matInput formControlName="p865Motivo" placeholder="Otro, precisar" maxlength="1000"
+              (input)="validarLongitudMaxima('p865Motivo', 1000)">
+          </mat-form-field>
+        </div>
+      </div>
+
+      
+      <div class="row g-3 p-3" >
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+           8.6.6. Elaboración de los informes técnicos interdisciplinarios de los ACLP
+          </label>
+      
+          <mat-radio-group formControlName="p866" class="d-flex flex-row gap-4 mt-2" required>
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+           <div *ngIf="ficha8Form.get('p866')?.invalid && ficha8Form.get('p866')?.touched" class="text-danger mt-1">
+              Este campo es obligatorio.
+            </div>
+          <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p866')?.value === 'N'">
+            <input matInput formControlName="p866Motivo" placeholder="Otro, precisar" maxlength="1000"
+              (input)="validarLongitudMaxima('p866Motivo', 1000)">
+          </mat-form-field>
+        </div>
+      </div>
+
+           
+      <div class="row g-3 p-3" >
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+          8.6.7. La aplicación de herramientas de valoración de riesgo de los ACLP
+          </label>
+      
+          <mat-radio-group formControlName="p867" class="d-flex flex-row gap-4 mt-2" required>
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+            <div *ngIf="ficha8Form.get('p867')?.invalid && ficha8Form.get('p867')?.touched" class="text-danger mt-1">
+              Este campo es obligatorio.
+            </div>
+          <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p867')?.value === 'N'">
+            <input matInput formControlName="p867Motivo" placeholder="Otro, precisar" maxlength="1000"
+              (input)="validarLongitudMaxima('p867Motivo', 1000)">
+          </mat-form-field>
+        </div>
+      </div>
+
+
+
+         <div class="row g-3 p-3" >
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+          8.6.8. La preparación post-egreso de los ACLP
+          </label>
+      
+          <mat-radio-group formControlName="p868" class="d-flex flex-row gap-4 mt-2" required>
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+          
+          <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p868')?.value === 'N'">
+            <input matInput formControlName="p868Motivo" placeholder="Otro, precisar" maxlength="1000"
+              (input)="validarLongitudMaxima('p868Motivo', 1000)">
+          </mat-form-field>
+        </div>
+      </div>
+
+
+      
+        <div class="row g-3 p-3">
+          <div class="col-md-12">
+            <label class="form-label fw-bold">
+              8.6.9. Las actividades socio recreativas de los ACLP
+            </label>
+        
+            <mat-radio-group formControlName="p869" class="d-flex flex-row gap-4 mt-2" required>
+              <mat-radio-button value="S">Sí</mat-radio-button>
+              <mat-radio-button value="N">No</mat-radio-button>
+            </mat-radio-group>
+        
+            <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p869')?.value === 'N'">
+              <input matInput formControlName="p869Motivo" placeholder="Otro, precisar" maxlength="1000"
+                (input)="validarLongitudMaxima('p869Motivo', 1000)">
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row g-3 p-3">
+          <div class="col-md-12">
+            <label class="form-label fw-bold">
+              8.6.10. La derivación/acompañamiento de casos de ACLP con problemas de salud mental
+            </label>
+        
+            <mat-radio-group formControlName="p8610" class="d-flex flex-row gap-4 mt-2" required>
+              <mat-radio-button value="S">Sí</mat-radio-button>
+              <mat-radio-button value="N">No</mat-radio-button>
+            </mat-radio-group>
+        
+            <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p8610')?.value === 'N'">
+              <input matInput formControlName="p8610Motivo" placeholder="Otro, precisar" maxlength="1000"
+                (input)="validarLongitudMaxima('p8610Motivo', 1000)">
+            </mat-form-field>
+          </div>
+        </div>
+
+
+        <div class="row g-3 p-3">
+          <div class="col-md-12">
+            <label class="form-label fw-bold">
+             8.6.11. El seguimiento del cuaderno de conducta relevante
+            </label>
+        
+            <mat-radio-group formControlName="p8611" class="d-flex flex-row gap-4 mt-2" required>
+              <mat-radio-button value="S">Sí</mat-radio-button>
+              <mat-radio-button value="N">No</mat-radio-button>
+            </mat-radio-group>
+        
+            <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p8611')?.value === 'N'">
+              <input matInput formControlName="p8611Motivo" placeholder="Otro, precisar" maxlength="1000"
+                (input)="validarLongitudMaxima('p8611Motivo', 1000)">
+            </mat-form-field>
+          </div>
+        </div>
+<div style="margin-bottom: 10px;">
+  <button mat-stroked-button color="warn" (click)="guardarSeccion8Incompleta()">Guardado Parcial</button>
+</div>
+
+        <h6> <b>8.7. AREA LEGAL</b></h6>
+
+<span style="font-style: italic; color: #f8f7f7; font-weight: 500; background-color: rgb(15 89 152); padding: 5px 50px 5px 50px;">Dentro de las funciones del servicio legal, indicar si se realizan :</span>
+
+
+
+<div class="row g-3 p-3">
+  <!-- 8.7.1. Absolution de consultas legales -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.1. Absolution de consultas legales</label>
+    <mat-radio-group formControlName="p871" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2">
+      <input matInput formControlName="p871Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p871Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.2. Trámite de beneficios -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.2. Trámite de beneficios</label>
+    <mat-radio-group formControlName="p872" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p872Motivo" placeholder="Otro, precisar" maxlength="1000" 
+             (input)="validarLongitudMaxima('p872Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.3. Seguimiento de expedientes judiciales -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.3. Seguimiento de expedientes judiciales en ejecución de medida socioeducativa</label>
+    <mat-radio-group formControlName="p873" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p873Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p873Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.4. Escritos por gracias presidenciales -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.4. Escritos por gracias presidenciales</label>
+    <mat-radio-group formControlName="p874" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p874Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p874Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.5. Escritos por exceso de internamiento -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.5. Escritos por exceso de internamiento</label>
+    <mat-radio-group formControlName="p875" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p875Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p875Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.6. Defensa técnica en la presentación de beneficio -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.6. Defensa técnica en la presentación de beneficio</label>
+    <mat-radio-group formControlName="p876" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p876Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p876Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.7. Charlas jurídicas -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.7. Charlas jurídicas</label>
+    <mat-radio-group formControlName="p877" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p877Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p877Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.8. Solicitudes de copias de sentencia -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.8. Solicitudes de copias de sentencia</label>
+    <mat-radio-group formControlName="p878" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p878Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p878Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.9. Otras funciones -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.9. Otras funciones</label>
+    <mat-radio-group formControlName="p879" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p879Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p879Motivo', 1000)">
+    </mat-form-field>
+  </div>
+
+  <!-- 8.7.10. Coordinaciones con la Dirección de Defensa Pública -->
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.10. ¿Realizan coordinaciones con la Dirección de Defensa Pública del Ministerio de Justicia y Derechos Humanos, para la defensa de los adolescentes?</label>
+    <mat-radio-group formControlName="p8710" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" >
+      <input matInput formControlName="p8710Motivo" placeholder="Observaciones" maxlength="1000" 
+             (input)="validarLongitudMaxima('p8710Motivo', 1000)">
+    </mat-form-field>
+  </div>
+</div>
+
+
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.10.1. De ser afirmativa su respuesta en la pregunta 8.7.10., señale cuáles son
+      los motivos más frecuentes por los que se realizan tales coordinaciones.</label>
+
+    <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p8710')?.value === 'S'">
+      <textarea matInput formControlName="p871011Detalle"
+        placeholder="Indicar los motivos más frecuentes de forma numerada Ejm: 1. 2. 3., etc" maxlength="1000" rows="4"
+        (input)="validarLongitudMaxima('p8710Motivo', 1000)"></textarea>
+    </mat-form-field>
+  </div>
+</div>
+
+
+
+<div class="row g-3 p-3" >
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+     8.7.11. ¿Cómo se realiza la comunicación relacionada a la defensa de los/as adolescentes:
+    </label><br>
+    <ng-container>
+      <mat-checkbox formControlName="p8711A">a. Presencial</mat-checkbox><br>
+      <mat-checkbox formControlName="p8711B">b. Videollamada</mat-checkbox><br>
+      <mat-checkbox formControlName="p8711C">c. Telefónica</mat-checkbox><br>
+      <mat-checkbox formControlName="p8711D" (change)="onOtroCheckboxChange('p8711D', 'p8711Detalle')">d. Otro,
+        precisar</mat-checkbox>
+      <mat-form-field class="w-100" *ngIf="ficha8Form.get('p8711D')?.value">
+        <input matInput formControlName="p8711Detalle" placeholder="Otro, precisar" maxlength="1000" (input)="validarLongitudMaxima('p8711Detalle', 1000)" >
+     
+      </mat-form-field>
+    </ng-container>
+  </div>
+</div>
+
+
+<div class="row g-3 p-3" >
+<div class="col-md-12">
+    <label class="form-label fw-bold">8.7.12.  ¿Existe alguna directiva que regule el uso de la tecnología en la comunicación virtual con la defensa de los/as adolescentes?</label>
+    <mat-radio-group formControlName="p8712" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    
+  </div>
+
+</div>
+
+
+<div class="row g-3 p-3" >
+
+  <div class="col-md-12" >
+    <label class="form-label fw-bold">8.7.12.1.  ¿Se ha implementado ambientes privados para tal fin?</label>
+    <mat-radio-group formControlName="p87121" class="d-flex flex-row gap-4 mt-2" >
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    
+  </div>
+</div>
+
+
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">8.7.13. ¿Con qué frecuencia se realiza la comunicación entre los abogados y los adolescentes?</label>
+    <mat-radio-group formControlName="p8713" class="d-flex flex-row gap-4 mt-2" required>
+      <mat-radio-button value="A">1 vez semanal</mat-radio-button>
+      <mat-radio-button value="B">2 veces semanal</mat-radio-button>
+      <mat-radio-button value="C">3 veces semanal</mat-radio-button>
+      <mat-radio-button value="D">1 vez quincenal</mat-radio-button>
+      <mat-radio-button value="E">Otros</mat-radio-button>
+    </mat-radio-group>
+    <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p8713')?.value === 'E'">
+      <input matInput formControlName="p8713Detalle" placeholder="Especificar" maxlength="1000"
+        (input)="validarLongitudMaxima('p8713Detalle', 1000)">
+    </mat-form-field>
+  </div>
+</div>
+
+
+
+<!-- Pregunta 8.7.14: Ambientes Privados -->
+<div class="row g-3 p-3">
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+      8.7.14. ¿Cuentan con ambientes privados para la comunicación entre abogados y adolescentes?
+    </label>
+
+    <!-- Fila 1 -->
+    <div class="d-flex align-items-center mb-2">
+      1.
+      <mat-checkbox class="me-3" formControlName="p87141"></mat-checkbox>
+      <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+        <input matInput type="text" placeholder="Especifique ambiente 1" formControlName="p87141Detalle">
+      </mat-form-field>
+    </div>
+
+    <!-- Fila 2 -->
+    <div class="d-flex align-items-center mb-2"> 2. 
+      <mat-checkbox class="me-3" formControlName="p87142"></mat-checkbox>
+      <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+        <input matInput type="text" placeholder="Especifique ambiente 2" formControlName="p87142Detalle">
+      </mat-form-field>
+    </div>
+
+    <!-- Fila 3 -->
+    <div class="d-flex align-items-center mb-2">3. 
+      <mat-checkbox class="me-3" formControlName="p87143"></mat-checkbox>
+      <mat-form-field appearance="outline" class="w-100 m-0 p-0">
+        <input matInput type="text" placeholder="Especifique ambiente 3" formControlName="p87143Detalle">
+      </mat-form-field>
+    </div>
+
+  </div>
+</div>
+
+
+<div style="margin-bottom: 10px;">
+  <button mat-stroked-button color="warn" (click)="guardarSeccion8Incompleta()">Guardado Parcial</button>
+</div>
+
+
+<span style="font-style: italic; color: #f8f7f7; font-weight: 500; background-color: rgb(15 89 152); padding: 5px 50px 5px 50px;">8.8. Evaluación periódica de la calidad del tratamiento socioeducativo</span>
+
+<div class="row g-3 p-3" >
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+              8.8.1. ¿Se ha realizado una evaluación formal del tratamiento socioeducativo en los últimos 12 meses?
+    </label><br>
+    <ng-container>
+      <mat-checkbox formControlName="p881a">a. Mensual   </mat-checkbox><br>
+      <mat-checkbox formControlName="p881b">b. Trimestral </mat-checkbox><br>
+      <mat-checkbox formControlName="p881c">c. Semestral  </mat-checkbox><br>
+      <mat-checkbox formControlName="p881d">d. Anual     </mat-checkbox><br>
+      <mat-checkbox formControlName="p881e">e. No se realiza evaluación </mat-checkbox><br>
+    </ng-container>
+  </div>
+</div>
+
+<span style="font-style: italic; color: #f8f7f7; font-weight: 500; background-color: rgb(15 89 152); padding: 5px 50px 5px 50px;">8.9. Supervisión del cumplimiento del Plan de Tratamiento Individual (PTI)
+</span>
+
+
+
+          <div class="row g-3 p-3">
+            <div class="col-md-12">
+              <label class="form-label fw-bold">8.9.1. ¿Los adolescentes cuentan con Plan de Tratamiento Individual (PTI) elaborado y actualizado?</label>
+              <mat-radio-group formControlName="p891" class="d-flex flex-row gap-4 mt-2" required>
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+          
+            </div>
+          
+          </div>
+
+
+<div class="row g-3 p-3" >
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+             8.9.2. ¿El director supervisa regularmente el cumplimiento de los PTI por parte del equipo técnico?
+    </label><br>
+    <ng-container>
+      <mat-checkbox formControlName="p892a">a. Mensual   </mat-checkbox><br>
+      <mat-checkbox formControlName="p892b">b. Trimestral </mat-checkbox><br>
+      <mat-checkbox formControlName="p892c">c. Semestral  </mat-checkbox><br>
+      <mat-checkbox formControlName="p892d">d. Anual     </mat-checkbox><br>
+      <mat-checkbox formControlName="p892e">e. No realiza supervisión </mat-checkbox><br>
+    </ng-container>
+  </div>
+</div>
+
+
+
+      
+<div class="row g-3 p-3" >
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+            8.9.3. ¿Se registra la participación del adolescente en la elaboración de su PTI? 
+    </label><br>
+    <ng-container>
+      <mat-checkbox formControlName="p893a">a.  Sistema informático  </mat-checkbox><br>
+      <mat-checkbox formControlName="p893b">b. Hojas de cálculo    </mat-checkbox><br>
+      <mat-checkbox formControlName="p893c">c. Cuaderno físico    </mat-checkbox><br>
+      <mat-checkbox formControlName="p893d">d.  No cuenta con registro     </mat-checkbox><br>
+      <mat-checkbox formControlName="p893e" (change)="onOtroCheckboxChange('p893e', 'p893eDetalle')">e.  Otro Especificar </mat-checkbox><br>
+    </ng-container>
+
+     <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p893e')?.value">
+      <input matInput formControlName="p893eDetalle" placeholder="Especificar" maxlength="1000"
+        (input)="validarLongitudMaxima('p893eDetalle', 1000)">
+    </mat-form-field>
+
+  </div>
+</div>
+
+
+
+
+<div class="row g-3 p-3" >
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+         8.9.4. ¿En qué consiste el PTI? 
+    </label><br>
+    <ng-container>
+      <mat-checkbox formControlName="p894a">a. Se elabora dentro de los primeros 15 días del ingreso del adolescente al centro juvenil. </mat-checkbox><br>
+      <mat-checkbox formControlName="p894b">b. Parte de una evaluación integral (psicológica, social, educativa, de salud, jurídica).   </mat-checkbox><br>
+      <mat-checkbox formControlName="p894c">c. Define objetivos, actividades, responsables y tiene un cronograma   </mat-checkbox><br>
+      <mat-checkbox formControlName="p894d">d. Se actualiza periódicamente. </mat-checkbox><br>
+    </ng-container>
+  </div>
+</div>
+
+
+
+
+      
+<div class="row g-3 p-3" >
+  <div class="col-md-12">
+    <label class="form-label fw-bold">
+           8.10. ¿Cómo realizan el control de cumplimiento del plan? 
+    </label><br>
+    <ng-container>
+      <mat-checkbox formControlName="p810a">a. Registro manual no digitalizado   </mat-checkbox><br>
+      <mat-checkbox formControlName="p810b">b. Registro manual digitalizado    </mat-checkbox><br>
+      <mat-checkbox formControlName="p810c">c. Registro sistematizado    </mat-checkbox><br>
+       <mat-checkbox formControlName="p810d">d. Correo electrónico    </mat-checkbox><br>
+      <mat-checkbox formControlName="p810e" (change)="onOtroCheckboxChange('p810e', 'p810eDetalle')">e.  Otro Especificar </mat-checkbox><br>
+    </ng-container>
+
+     <mat-form-field class="w-100 mt-2" *ngIf="ficha8Form.get('p810e')?.value">
+      <input matInput formControlName="p810eDetalle" placeholder="Especificar" maxlength="1000"
+        (input)="validarLongitudMaxima('p810eDetalle', 1000)">
+    </mat-form-field>
+
+  </div>
+</div>
+
+      <div class="d-flex justify-content-between mt-3">
+        <div>
+          <button mat-stroked-button color="warn" (click)="guardarSeccion8Incompleta()">Guardado Parcial</button>
+        </div>
+          <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha8Form.invalid">
+        Validar Sección 8
+      </button>
+
+
+    </div>
+        <div>
+          <button mat-flat-button color="primary" type="submit" [disabled]="ficha8Form.invalid">
+            Guardar sección Completa
+          </button>
+        </div>
+      </div>
+  </form>
+  

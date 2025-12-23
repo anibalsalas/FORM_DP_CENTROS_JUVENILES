@@ -1,0 +1,134 @@
+<form [formGroup]="ficha9Form" (ngSubmit)="guardarSeccion9()">
+
+ 
+        <div class="alert alert-secondary" role="alert">
+        <b>VINCULACION DEL CENTRO JUVENIL de DIAGNOSTICO Y REHABILITACION CON SINASEC Y REDES ALIADAS</b>
+      </div>
+      <div class="row g-3 p-3">
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+            9.1. ¿Conoce usted qué es el Comité Distrital de Seguridad Ciudadana - CODISEC?
+            <span class="text-danger">*</span>
+          </label>
+          <mat-radio-group formControlName="p9_1" class="d-flex flex-row gap-4 mt-2" >
+            <mat-radio-button value="S">Si</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+      <div class="row g-3 p-3">
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+            9.2.  ¿Qué clase de vínculo y/o trabajo realiza en conjunto el Centro Juvenil de Diagnóstico y Rehabilitación con el CODISEC?
+            <span class="text-danger">*</span>
+          </label>
+          <mat-radio-group formControlName="p9_2" class="d-flex flex-row gap-4 mt-2" >
+            <mat-radio-button value="A"> No tienen vínculo con CODISEC</mat-radio-button>
+            <mat-radio-button value="B">Otros </mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Especificar:</mat-label>
+            <input matInput formControlName="p9_2_detalle" maxlength="499" (input)="validarLongitudMaxima('p9_2_detalle', 499)"/>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row g-3 p-3">
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+            9.3. ¿Qué tipo de ayuda recibe por parte de la Comisaría del distrito?
+            <span class="text-danger">*</span>
+          </label>
+          <mat-radio-group formControlName="p9_3" class="d-flex flex-row gap-4 mt-2" >
+            <mat-radio-button value="A">No recibe ayuda de parte de la Comisaría del distrito</mat-radio-button>
+            <mat-radio-button value="B">Otros </mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Especificar:</mat-label>
+            <input matInput formControlName="p9_3_detalle" maxlength="499" (input)="validarLongitudMaxima('p9_2_detalle', 499)"/>
+          </mat-form-field>
+        </div>
+      </div>
+      <div class="row g-3 p-3">
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+            9.4. ¿Cuenta el Centro Juvenil de Diagnóstico y Rehabilitación con redes aliadas?
+            <span class="text-danger">*</span>
+          </label>
+          <mat-radio-group formControlName="p9_4" class="d-flex flex-row gap-4 mt-2" >
+            <mat-radio-button value="S">Si</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+      <div class="row g-3 p-3">
+        <div class="col-12">
+          <label class="form-label fw-bold">
+            9.4.1. De ser afirmativa su respuesta anterior, precise el número de redes aliadas con las que cuenta el Centro Juvenil de Diagnóstico y Rehabilitación:
+            <span class="text-danger">*</span>
+          </label>
+        </div>
+        <div class="col-md-6">
+          <label><b>Públicas</b></label>
+          <input type="number" class="form-control" formControlName="p9_4_1_publica"
+                (input)="limitLengthAndValueCero($event, 'p9_4_1_publica')" />
+        </div>
+        <div class="col-md-6">
+          <label><b>Privadas</b></label>
+          <input type="number" class="form-control" formControlName="p9_4_1_privada"
+                (input)="limitLengthAndValueCero($event, 'p9_4_1_privada')" />
+        </div>
+      </div>
+      <div class="row g-3 p-3">
+        <div class="col-md-12">
+          <label class="form-label fw-bold">
+            9.5. ¿El Centro Juvenil de Diagnóstico y Rehabilitación ha gestionado convenios para coadyuvar en el proceso de reinserción social de los ACLP?
+            <span class="text-danger">*</span>
+          </label>
+          <mat-radio-group formControlName="p9_5" class="d-flex flex-row gap-4 mt-2" >
+            <mat-radio-button value="S">Si</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+      <div class="row g-3 p-3">
+        <div class="col-12">
+          <label class="form-label fw-bold">
+            9.5.1. De ser afirmativa su respuesta anterior precise: ¿Cuántos convenios gestionados?
+            <span class="text-danger">*</span>
+          </label>
+        </div>
+        <div class="col-md-6">
+          <label><b>Públicas</b></label>
+          <input type="number" class="form-control" formControlName="p9_5_1_publica"
+                (input)="limitLengthAndValueCero($event, 'p9_5_1_publica')" />
+        </div>
+        <div class="col-md-6">
+          <label><b>Privadas</b></label>
+          <input type="number" class="form-control" formControlName="p9_5_1_privada"
+                (input)="limitLengthAndValueCero($event, 'p9_5_1_privada')" />
+        </div>
+      </div>
+
+
+      <div class="d-flex justify-content-between mt-3">
+        <div>
+          <button mat-stroked-button color="warn" (click)="guardarSeccion9Incompleta()">Guardado Parcial</button>
+        </div>
+          <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha9Form.invalid">
+        Validar Sección 9
+      </button>
+    </div>
+        <div>
+          <button mat-flat-button color="primary" type="submit" [disabled]="ficha9Form.invalid">
+            Guardar sección Completa
+          </button>
+        </div>
+      </div>
+  </form>
+  

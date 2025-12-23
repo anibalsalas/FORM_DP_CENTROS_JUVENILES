@@ -1,0 +1,860 @@
+<form [formGroup]="ficha4Form" (ngSubmit)="guardarSeccion4()">
+  <div class="alert alert-secondary" role="alert">
+    SEGURIDAD EN EL CENTRO JUVENIL DE DIAGNOSTICO Y REHABILITACIÓN <br>
+    <b>Personal de Seguridad</b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.1. Indique la información requerida con respecto al personal de seguridad
+        <span class="text-danger">*</span>
+      </label><br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th>Turnos</th>
+            <th>Varones N°</th>
+            <th>Mujeres N°</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              <label>Turno 1</label>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="p4_1_t1_varones" min="0"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_1_t1_varones')"/>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="p4_1_t1_mujeres" min="0"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_1_t1_mujeres')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Turno 2</label>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="p4_1_t2_varones" min="0"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_1_t2_varones')"/>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="p4_1_t2_mujeres" min="0"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_1_t2_mujeres')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Turno 3</label>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="p4_1_t3_varones" min="0"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_1_t3_varones')"/>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="p4_1_t3_mujeres" min="0"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_1_t3_mujeres')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label><b>Total</b></label>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="p4_1_total_hombres" min="0"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_1_total_hombres')" readonly/>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="p4_1_total_mujeres" min="0"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_1_total_mujeres')" readonly/>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.2. Indique la información requerida con respecto al cerco perimétrico
+        <span class="text-danger">*</span>
+      </label><br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="2">Cerco perimétrico de seguridad</th>
+            <th rowspan="2">Perímetro (m)</th>
+            <th colspan="3">Estado</th>
+            <th rowspan="2">Observaciones</th>
+          </tr>
+          <tr>
+            <th>Bueno</th>
+            <th>Regular</th>
+            <th>Malo</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              <label>Eléctrico</label>
+            </td>
+            <td>
+              <input type="text" class="form-control" formControlName="p4_2a_pmt"
+                     placeholder="00000.00" (input)="limitDigi($event, 'p4_2a_pmt')"  />
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'A'" name="radio_p4_2a_estado" [disabled]="ficha4Form.get('p4_2a_estado')?.disabled" [checked]="ficha4Form.get('p4_2a_estado')?.value === 'A'" (change)="ficha4Form.get('p4_2a_estado')?.setValue('A')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'B'" name="radio_p4_2a_estado" [disabled]="ficha4Form.get('p4_2a_estado')?.disabled" [checked]="ficha4Form.get('p4_2a_estado')?.value === 'B'" (change)="ficha4Form.get('p4_2a_estado')?.setValue('B')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'C'" name="radio_p4_2a_estado" [disabled]="ficha4Form.get('p4_2a_estado')?.disabled" [checked]="ficha4Form.get('p4_2a_estado')?.value === 'C'" (change)="ficha4Form.get('p4_2a_estado')?.setValue('C')">
+              </mat-radio-button>
+            </td>
+            <td>
+            <div class="col-md-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Especifique:</mat-label>
+                <input matInput formControlName="p4_2a_observaciones" maxlength="p4_2a_observaciones" (input)="validarLongitudMaxima('p4_2a_observaciones', 499)"/>
+              </mat-form-field>
+            </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Alambrado</label>
+            </td>
+            <td>
+              <input type="text" class="form-control" formControlName="p4_2b_pmt"
+                     placeholder="000.00" (input)="limitDigi($event, 'p4_2b_pmt')"/>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'A'" name="radio_p4_2b_estado" [disabled]="ficha4Form.get('p4_2b_estado')?.disabled" [checked]="ficha4Form.get('p4_2b_estado')?.value === 'A'" (change)="ficha4Form.get('p4_2b_estado')?.setValue('A')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'B'" name="radio_p4_2b_estado" [disabled]="ficha4Form.get('p4_2b_estado')?.disabled" [checked]="ficha4Form.get('p4_2b_estado')?.value === 'B'" (change)="ficha4Form.get('p4_2b_estado')?.setValue('B')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'C'" name="radio_p4_2b_estado" [disabled]="ficha4Form.get('p4_2b_estado')?.disabled" [checked]="ficha4Form.get('p4_2b_estado')?.value === 'C'" (change)="ficha4Form.get('p4_2b_estado')?.setValue('C')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p4_2b_observaciones" maxlength="p4_2b_observaciones" (input)="validarLongitudMaxima('p4_2b_observaciones', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Otros</label>
+            </td>
+            <td>
+              <input type="text" class="form-control" formControlName="p4_2c_pmt"
+                     placeholder="000.00" (input)="limitDigi($event, 'p4_2c_pmt')"/>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'A'" name="radio_p4_2c_estado" [disabled]="ficha4Form.get('p4_2c_estado')?.disabled" [checked]="ficha4Form.get('p4_2c_estado')?.value === 'A'" (change)="ficha4Form.get('p4_2c_estado')?.setValue('A')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'B'" name="radio_p4_2c_estado" [disabled]="ficha4Form.get('p4_2c_estado')?.disabled" [checked]="ficha4Form.get('p4_2c_estado')?.value === 'B'" (change)="ficha4Form.get('p4_2c_estado')?.setValue('B')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'C'" name="radio_p4_2c_estado" [disabled]="ficha4Form.get('p4_2c_estado')?.disabled" [checked]="ficha4Form.get('p4_2c_estado')?.value === 'C'" (change)="ficha4Form.get('p4_2c_estado')?.setValue('C')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p4_2c_observaciones" maxlength="p4_2c_observaciones" (input)="validarLongitudMaxima('p4_2c_observaciones', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Total</label>
+            </td>
+            <td>
+              <input type="text" class="form-control" formControlName="p4_total_pmt" min="0" step="0.01"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_total_pmt')" readonly/>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+ <div style="margin-bottom: 10px;">
+    <button mat-stroked-button color="warn" (click)="guardarSeccion4Incompleta()">Guardado Parcial</button>
+  </div>
+  <div class="alert alert-secondary" role="alert">
+    <b>Mecanismos de seguridad </b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.3. Cuántos instrumentos de seguridad cuenta el Centro Juvenil de Diagnóstico y Rehabilitación 
+        <span class="text-danger">*</span>
+      </label><br>
+       <p style="font-style: italic;"><b>Nota:</b> Si no hay instrumentos de seguridad operativos rellenar los recuadros con 0</p>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="2">1. Instrumentos</th>
+            <th rowspan="2">2. ¿Cuántos están operativos?</th>
+            <th colspan="2">3. ¿Es suficiente? (Marque con una “X”)</th>
+            <th rowspan="2">4. ¿Cuántos más requiere?</th>
+            <th rowspan="2">5. ¿Qué gestiones ha realizado para obtener más?</th>
+          </tr>
+          <tr>
+            <th>Sí</th>
+            <th>No (pase a 4)</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              <label>Garrets</label>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p4_3_2a"
+                (input)="limitLengthAndValueCero($event, 'p4_3_2a')"/>
+            </td>
+        
+
+
+            <td class="text-center align-middle" colspan="2">
+              <mat-radio-group formControlName="p4_3_3a" class="d-inline-flex gap-3">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+
+            <td>
+              <input type="number" class="form-control" formControlName="p4_3_4a" min="1"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_3_4a')"/>
+            </td>
+            <td>
+            <div class="col-md-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Especifique:</mat-label>
+                <input matInput formControlName="p4_3_5a" maxlength="p4_3_5a" (input)="validarLongitudMaxima('p4_3_5a', 499)"/>
+              </mat-form-field>
+            </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Arco de seguridad</label>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p4_3_2b"
+                (input)="limitLengthAndValueCero($event, 'p4_3_2b')"/>
+            </td>
+         
+
+
+                <td class="text-center align-middle" colspan="2">
+              <mat-radio-group formControlName="p4_3_3b" class="d-inline-flex gap-3">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+
+            <td>
+              <input type="number" class="form-control" formControlName="p4_3_4b" min="1"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_3_4b')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p4_3_5b" maxlength="p4_3_5b" (input)="validarLongitudMaxima('p4_3_5b', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Escáner personal</label>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p4_3_2c"
+                (input)="limitLengthAndValueCero($event, 'p4_3_2c')"/>
+            </td>
+          
+
+
+                 <td class="text-center align-middle" colspan="2">
+                    <mat-radio-group formControlName="p4_3_3c" class="d-inline-flex gap-3">
+                      <mat-radio-button value="S">Sí</mat-radio-button>
+                      <mat-radio-button value="N">No</mat-radio-button>
+                    </mat-radio-group>
+                  </td>
+
+            <td>
+              <input type="number" class="form-control" formControlName="p4_3_4c" min="1"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_3_4c')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p4_3_5c" maxlength="p4_3_5c" (input)="validarLongitudMaxima('p4_3_5c', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Escáner de paquetes</label>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p4_3_2d"
+                (input)="limitLengthAndValueCero($event, 'p4_3_2d')"/>
+            </td>
+           
+
+
+                <td class="text-center align-middle" colspan="2">
+                    <mat-radio-group formControlName="p4_3_3d" class="d-inline-flex gap-3">
+                      <mat-radio-button value="S">Sí</mat-radio-button>
+                      <mat-radio-button value="N">No</mat-radio-button>
+                    </mat-radio-group>
+                  </td>
+
+
+            <td>
+              <input type="number" class="form-control" formControlName="p4_3_4d" min="1"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_3_4d')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p4_3_5d" maxlength="p4_3_5d" (input)="validarLongitudMaxima('p4_3_5d', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Cámara de seguridad</label>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p4_3_2e"
+                (input)="limitLengthAndValueCero($event, 'p4_3_2e')"/>
+            </td>
+          
+
+
+                   <td class="text-center align-middle" colspan="2">
+                    <mat-radio-group formControlName="p4_3_3e" class="d-inline-flex gap-3">
+                      <mat-radio-button value="S">Sí</mat-radio-button>
+                      <mat-radio-button value="N">No</mat-radio-button>
+                    </mat-radio-group>
+                  </td>
+
+            <td>
+              <input type="number" class="form-control" formControlName="p4_3_4e" min="1"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_3_4e')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p4_3_5e" maxlength="p4_3_5e" (input)="validarLongitudMaxima('p4_3_5e', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <label>Huellero digital</label>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p4_3_2f"
+                (input)="limitLengthAndValueCero($event, 'p4_3_2f')"/>
+            </td>
+         
+
+
+                 <td class="text-center align-middle" colspan="2">
+                    <mat-radio-group formControlName="p4_3_3f" class="d-inline-flex gap-3">
+                      <mat-radio-button value="S">Sí</mat-radio-button>
+                      <mat-radio-button value="N">No</mat-radio-button>
+                    </mat-radio-group>
+                  </td>
+
+            <td>
+              <input type="number" class="form-control" formControlName="p4_3_4f" min="1"
+                     (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p4_3_4f')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p4_3_5f" maxlength="p4_3_5f" (input)="validarLongitudMaxima('p4_3_5f', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 10px;">
+    <button mat-stroked-button color="warn" (click)="guardarSeccion4Incompleta()">Guardado Parcial</button>
+  </div>
+
+  <div class="alert alert-secondary" role="alert">
+    <b>Requisas o inspecciones</b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.4. ¿Se realizan requisas o inspecciones en el Centro Juvenil de Diagnóstico y Rehabilitación?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p4_4" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.4.1. De ser afirmativa su respuesta, indique si las acciones para llevar a cabo las requisas o inspecciones se encuentran estipulados en algún documento normativo.
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p4_4_1" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.4.2. De ser afirmativa su respuesta, indique cual es el tipo de documento normativo.
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p4_4_2a"
+          [checked]="ficha4Form.get('p4_4_2a')?.value === 'S'"
+          (change)="ficha4Form.get('p4_4_2a')?.setValue($event.checked ? 'S' : '')">
+          Directiva
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_4_2b"
+          [checked]="ficha4Form.get('p4_4_2b')?.value === 'S'"
+          (change)="ficha4Form.get('p4_4_2b')?.setValue($event.checked ? 'S' : '')">
+          Lineamiento
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_4_2c"
+          [checked]="ficha4Form.get('p4_4_2c')?.value === 'S'"
+          (change)="ficha4Form.get('p4_4_2c')?.setValue($event.checked ? 'S' : '')">
+          Protocolo
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_4_2d"
+          [checked]="ficha4Form.get('p4_4_2d')?.value === 'S'"
+          (change)="ficha4Form.get('p4_4_2d')?.setValue($event.checked ? 'S' : '')">
+          No cuenta con documento
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_4_2e"
+          [checked]="ficha4Form.get('p4_4_2e')?.value === 'S'"
+          (change)="ficha4Form.get('p4_4_2e')?.setValue($event.checked ? 'S' : '')">
+          Otro.
+        </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especificar:</mat-label>
+          <input matInput formControlName="p4_4_2eDetalle" maxlength="p4_4_2eDetalle" (input)="validarLongitudMaxima('p4_4_2eDetalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.5. ¿Con qué frecuencia se realizan las requisas o inspecciones en el Centro Juvenil de Diagnóstico y Rehabilitación?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p4_5" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="A">Una vez a la semana</mat-radio-button>
+        <mat-radio-button value="B">Una vez al mes</mat-radio-button>
+        <mat-radio-button value="C"> Cada 15 días</mat-radio-button>
+        <mat-radio-button value="D">Otro</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Especificar:</mat-label>
+        <input matInput formControlName="p4_5Detalle" maxlength="p4_5Detalle" (input)="validarLongitudMaxima('p4_5Detalle', 499)"/>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.6. ¿Cuáles han sido los hallazgos más significativos en las requisas de los últimos 12 meses de CJDR?:
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p4_6_1"
+          [checked]="ficha4Form.get('p4_6_1')?.value === 'S'"
+          (change)="ficha4Form.get('p4_6_1')?.setValue($event.checked ? 'S' : '')">
+          Equipos celulares
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_6_2"
+          [checked]="ficha4Form.get('p4_6_2')?.value === 'S'"
+          (change)="ficha4Form.get('p4_6_2')?.setValue($event.checked ? 'S' : '')">
+          Clorhidrato de Cocaína
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_6_3"
+          [checked]="ficha4Form.get('p4_6_3')?.value === 'S'"
+          (change)="ficha4Form.get('p4_6_3')?.setValue($event.checked ? 'S' : '')">
+          Pasta básica de Cocaína
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_6_4"
+          [checked]="ficha4Form.get('p4_6_4')?.value === 'S'"
+          (change)="ficha4Form.get('p4_6_4')?.setValue($event.checked ? 'S' : '')">
+          Marihuana
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_6_5"
+          [checked]="ficha4Form.get('p4_6_5')?.value === 'S'"
+          (change)="ficha4Form.get('p4_6_5')?.setValue($event.checked ? 'S' : '')">
+          Arma de fuego
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_6_6"
+          [checked]="ficha4Form.get('p4_6_6')?.value === 'S'"
+          (change)="ficha4Form.get('p4_6_6')?.setValue($event.checked ? 'S' : '')">
+          Arma blanca
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_6_7"
+          [checked]="ficha4Form.get('p4_6_7')?.value === 'S'"
+          (change)="ficha4Form.get('p4_6_7')?.setValue($event.checked ? 'S' : '')">
+          Otro
+        </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especificar:</mat-label>
+          <input matInput formControlName="p4_6_7Detalle" maxlength="p4_6_7Detalle" (input)="validarLongitudMaxima('p4_6_7Detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.7. ¿Indique, si en los últimos 12 meses sucedieron los siguientes hechos:
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p4_7_1"
+          [checked]="ficha4Form.get('p4_7_1')?.value === 'S'"
+          (change)="ficha4Form.get('p4_7_1')?.setValue($event.checked ? 'S' : '')">
+          Motines
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_7_2"
+          [checked]="ficha4Form.get('p4_7_2')?.value === 'S'"
+          (change)="ficha4Form.get('p4_7_2')?.setValue($event.checked ? 'S' : '')">
+          Fugas
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_7_3"
+          [checked]="ficha4Form.get('p4_7_3')?.value === 'S'"
+          (change)="ficha4Form.get('p4_7_3')?.setValue($event.checked ? 'S' : '')">
+          Corte de barrotes o similares
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_7_4"
+          [checked]="ficha4Form.get('p4_7_4')?.value === 'S'"
+          (change)="ficha4Form.get('p4_7_4')?.setValue($event.checked ? 'S' : '')">
+          Otros
+        </mat-checkbox>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Especificar:</mat-label>
+            <input matInput formControlName="p4_7_4Detalle" maxlength="p4_7_4Detalle" (input)="validarLongitudMaxima('p4_7_4Detalle', 499)"/>
+          </mat-form-field>
+        </div>
+        <mat-checkbox
+          formControlName="p4_7_5"
+          [checked]="ficha4Form.get('p4_7_5')?.value === 'S'"
+          (change)="ficha4Form.get('p4_7_5')?.setValue($event.checked ? 'S' : '')">
+          Ninguno
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.7.1. De ser el caso: indique si como consecuencia de estos hechos hubo heridos y / o fallecidos
+        <span class="text-danger">*</span>
+      </label>
+      <div class="col-md-6 d-flex align-items-center gap-2">
+        <label class="mb-0 me-2" style="white-space: nowrap;">Heridos N°</label>
+        <input type="number" class="form-control" formControlName="p4_7_1_h" 
+         min="0"  max="9999" (input)="limitarDigitosGenerico($event, 'p4_7_1_h', 4)"/>
+        <label class="mb-0 me-2" style="white-space: nowrap;">Fallecidos N°</label>
+        <input type="number" class="form-control" formControlName="p4_7_1_f" 
+                  min="0"  max="9999" (input)="limitarDigitosGenerico($event, 'p4_7_1_f', 4)"/>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.7.2 Con relación al punto anterior, indique cuáles son las acciones que se realizan ya sea a nivel administrativo, penal u otro, así como el documento donde la información es recogida.
+      </label>
+      <textarea class="form-control" rows="4" (input)="limitarDigitosTextareaa($event, 1000)"  formControlName="p4_7_2Detalle" maxlength="1000"
+                placeholder="Máx. 1000 caracteres">
+                </textarea>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.8 Indique si el CJDR cuenta con planes de contingencia para:
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p4_8_1"
+          [checked]="ficha4Form.get('p4_8_1')?.value === 'S'"
+          (change)="ficha4Form.get('p4_8_1')?.setValue($event.checked ? 'S' : '')">
+          Motines
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_8_2"
+          [checked]="ficha4Form.get('p4_8_2')?.value === 'S'"
+          (change)="ficha4Form.get('p4_8_2')?.setValue($event.checked ? 'S' : '')">
+          Incendios
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_8_3"
+          [checked]="ficha4Form.get('p4_8_3')?.value === 'S'"
+          (change)="ficha4Form.get('p4_8_3')?.setValue($event.checked ? 'S' : '')">
+          Desastres Naturales
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_8_4"
+          [checked]="ficha4Form.get('p4_8_4')?.value === 'S'"
+          (change)="ficha4Form.get('p4_8_4')?.setValue($event.checked ? 'S' : '')">
+          Fugas
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_8_5"
+          [checked]="ficha4Form.get('p4_8_5')?.value === 'S'"
+          (change)="ficha4Form.get('p4_8_5')?.setValue($event.checked ? 'S' : '')">
+          Ninguno de los anteriores->(pase 4.9)
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.8.1 Detalle en qué consisten los planes
+      </label>
+      <textarea class="form-control" rows="4" (input)="limitarDigitosTextareaa($event, 1000)"  formControlName="p4_8_1Detalle" maxlength="1000"
+                placeholder="Máx. 1000 caracteres">
+                </textarea>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        COMENTARIO:
+      </label>
+      <textarea class="form-control" rows="4" (input)="limitarDigitosTextareaa($event, 1000)"  formControlName="comentarios" maxlength="1000"
+                placeholder="Máx. 1000 caracteres">
+                </textarea>
+    </div>
+  </div>
+
+   <div style="margin-bottom: 10px;">
+    <button mat-stroked-button color="warn" (click)="guardarSeccion4Incompleta()">Guardado Parcial</button>
+  </div>
+
+  <div class="alert alert-secondary" role="alert">
+    <b>Supervisión del uso proporcional de la fuerza y sanciones disciplinarias</b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        4.9. ¿Se cuenta con un registro formal y actualizado de sanciones disciplinarias y uso de la fuerza?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p4_9a"
+          [checked]="ficha4Form.get('p4_9a')?.value === 'S'"
+          (change)="ficha4Form.get('p4_9a')?.setValue($event.checked ? 'S' : '')">
+          Sistema informático
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_9b"
+          [checked]="ficha4Form.get('p4_9b')?.value === 'S'"
+          (change)="ficha4Form.get('p4_9b')?.setValue($event.checked ? 'S' : '')">
+          Hojas de cálculo
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_9c"
+          [checked]="ficha4Form.get('p4_9c')?.value === 'S'"
+          (change)="ficha4Form.get('p4_9c')?.setValue($event.checked ? 'S' : '')">
+          Cuaderno físico
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_9d"
+          [checked]="ficha4Form.get('p4_9d')?.value === 'S'"
+          (change)="ficha4Form.get('p4_9d')?.setValue($event.checked ? 'S' : '')">
+          No cuenta con un registro
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_9e"
+          [checked]="ficha4Form.get('p4_9e')?.value === 'S'"
+          (change)="ficha4Form.get('p4_9e')?.setValue($event.checked ? 'S' : '')">
+          Otro
+        </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especificar:</mat-label>
+          <input matInput formControlName="p4_9eDetalle" maxlength="p4_9eDetalle" (input)="validarLongitudMaxima('p4_9eDetalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-secondary" role="alert">
+    <b>Registro de adolescentes en riesgo de reincidencia o vulnerabilidad psicosocial</b>
+  </div>
+  <div class="row g-3 p-3" >
+    <div class="col-md-12" >
+      <label class="form-label fw-bold">
+        4.10. ¿Se identifica y registra formalmente a los adolescentes con factores de riesgo alto de reincidencia?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p4_10a"
+          [checked]="ficha4Form.get('p4_10a')?.value === 'S'"
+          (change)="ficha4Form.get('p4_10a')?.setValue($event.checked ? 'S' : '')">
+          Sistema informático
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_10b"
+          [checked]="ficha4Form.get('p4_10b')?.value === 'S'"
+          (change)="ficha4Form.get('p4_10b')?.setValue($event.checked ? 'S' : '')">
+          Hojas de cálculo
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_10c"
+          [checked]="ficha4Form.get('p4_10c')?.value === 'S'"
+          (change)="ficha4Form.get('p4_10c')?.setValue($event.checked ? 'S' : '')">
+          Cuaderno físico
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_10d"
+          [checked]="ficha4Form.get('p4_10d')?.value === 'S'"
+          (change)="ficha4Form.get('p4_10d')?.setValue($event.checked ? 'S' : '')">
+          No cuenta con un registro
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p4_10e"
+          [checked]="ficha4Form.get('p4_10e')?.value === 'S'"
+          (change)="ficha4Form.get('p4_10e')?.setValue($event.checked ? 'S' : '')">
+          Otro
+        </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especificar:</mat-label>
+          <input matInput formControlName="p4_10eDetalle" maxlength="p4_10eDetalle" (input)="validarLongitudMaxima('p4_10eDetalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="d-flex justify-content-between mt-3">
+  
+    <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha4Form.invalid">
+        Validar Sección 4
+      </button>
+    </div>
+  <div>
+    <button mat-flat-button color="primary" type="submit" [disabled]="ficha4Form.invalid">
+      Guardar sección Completa
+    </button>
+  </div>
+</div>
+  </form>

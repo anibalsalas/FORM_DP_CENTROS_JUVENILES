@@ -1,0 +1,27 @@
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+table th { font-weight: 400 !important; }
+
+/* Tu estilo de modal personalizado sigue igual */
+::ng-deep .mi-modal-personalizado .mat-dialog-container {
+  padding: 24px;
+  border-radius: 12px;
+  max-width: 1000px;
+}
+
+/* ========= Zoom de la app (Chromium) ========= */
+.app-zoom-90 { zoom: 0.9; }
+
+/* ========= Fallback Firefox ========= */
+@supports not (zoom: 1) {
+  .app-zoom-90 {
+    transform: scale(0.9);
+    transform-origin: top left;
+    width: calc(100% / 0.9);
+    height: calc(100% / 0.9);
+    overflow-x: auto;
+    display: block;
+  }
+}

@@ -1,0 +1,33 @@
+.form-label {
+    color: #495057 !important;
+}
+
+table th {
+  font-weight: 400 !important;
+}
+
+
+.text-center {
+    text-align: left !important;
+}
+
+
+.text-center {
+    text-align: left !important;
+}
+
+////////////////PARA ERRORES DE TOTALES DE EDIFICACIONES///////////////////////////
+.nota-error {
+  color: #d30000;
+  font-size: 0.95rem;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+/* Si usas Bootstrap, esto ya existe. Si no, define el borde rojo: */
+.is-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+}

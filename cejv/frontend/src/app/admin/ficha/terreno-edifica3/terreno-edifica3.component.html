@@ -1,0 +1,275 @@
+<h2 mat-dialog-title>
+    {{ data?.idEdifica ? 'Actualizar Edificación' : 'Agregar Edificación' }}
+</h2>
+
+<mat-dialog-content>
+    <div *ngIf="mensajePaso1" class="alert alert-success">Paso 1 completado</div>
+
+    <mat-horizontal-stepper [linear]="true" #stepper>
+
+        <mat-step [stepControl]="paso1Form">
+            <form [formGroup]="paso1Form">
+
+                <div class="row">
+                    <div class="col">
+                        <mat-form-field appearance="outline" class="w-100 mt-3">
+                            <mat-label>Código de terreno</mat-label>
+                            <input matInput formControlName="terrenoCodigo" readonly>
+                        </mat-form-field>
+                    </div>
+                    <div class="col">
+                        <mat-form-field appearance="outline" class="w-100 mt-3">
+                            <mat-label>Edificación</mat-label>
+                            <input matInput formControlName="edifica" readonly>
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>10. Material de mayor proporción en paredes (P10)</mat-label>
+                    <mat-select formControlName="p10">
+                        <mat-option *ngFor="let material of tabla5" [value]="material.codigo">
+                            {{ material.descripcion }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+                
+          <mat-form-field appearance="outline" class="w-100 mt-2">
+            <mat-label>Especifique otros materiales</mat-label>
+            <input matInput formControlName="p10_otros" maxlength="50" autocomplete="off">
+            <mat-error *ngIf="edifica3Form.get('p10_otros')?.hasError('required')">
+                Debe especificar el material.
+            </mat-error>
+            </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>11. Estado actual de conservación de paredes (P11)</mat-label>
+                    <mat-select formControlName="p11">
+                        <mat-option *ngFor="let estado of tabla8" [value]="estado.codigo">
+                            {{ estado.descripcion }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>12. Material del techo (P12)</mat-label>
+                    <mat-select formControlName="p12">
+                        <mat-option *ngFor="let material of tabla6" [value]="material.codigo">
+                            {{ material.descripcion }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>13. Estado de conservación del techo (P13)</mat-label>
+                    <mat-select formControlName="p13">
+                        <mat-option *ngFor="let estado of tabla8" [value]="estado.codigo">
+                            {{ estado.descripcion }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <label class="form-label">14. ¿Techos con impermeabilización y protección RNE? (P14)</label>
+                <mat-radio-group formControlName="p14" class="d-block mb-2">
+                    <mat-radio-button value="S">Sí</mat-radio-button>
+                    <mat-radio-button value="N">No</mat-radio-button>
+                </mat-radio-group>
+
+                <label class="form-label">15. ¿Techos con sistema de desfogue pluvial? (P15)</label>
+                <mat-radio-group formControlName="p15" class="d-block mb-2">
+                    <mat-radio-button value="S">Sí</mat-radio-button>
+                    <mat-radio-button value="N">No</mat-radio-button>
+                </mat-radio-group>
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>16. Material del piso (P16)</mat-label>
+                    <mat-select formControlName="p16">
+                        <mat-option *ngFor="let material of tabla7" [value]="material.codigo">
+                            {{ material.descripcion }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>17. Estado de conservación del piso (P17)</mat-label>
+                    <mat-select formControlName="p17">
+                        <mat-option *ngFor="let estado of tabla8" [value]="estado.codigo">
+                            {{ estado.descripcion }}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <div class="mt-4 text-end">
+                    <button mat-flat-button color="primary" (click)="validarYContinuarPaso1()">
+                        Siguiente
+                    </button>
+                </div>
+            </form>
+        </mat-step>
+
+        <mat-step [stepControl]="paso2Form">
+            <form [formGroup]="paso2Form">
+
+                <label class="form-label fw-bold">
+                  2.4. (Continuación…) 
+                  <span class="text-danger">*</span>
+                </label>
+
+                    <label id="p18-label" class="form-label">18. ¿La edificación cuenta con el Certificado ITSE?</label>
+                    <mat-radio-group formControlName="p18" aria-labelledby="p18-label" class="d-block mb-3">
+                        <mat-radio-button value="S">Sí</mat-radio-button>
+                        <mat-radio-button value="N">No</mat-radio-button>
+                    </mat-radio-group>
+
+
+                    <fieldset class="mb-3 p-3 border rounded">
+                        <legend class="w-auto px-2">Nivel de Riesgo</legend>
+                        <label id="p19-label" class="form-label">19. ¿Cuál es el nivel de riesgo definido en el ITSE?</label>
+                        <mat-radio-group formControlName="p19" aria-labelledby="p19-label" class="d-block">
+                            <mat-radio-button value="B">Bajo</mat-radio-button>
+                            <mat-radio-button value="M">Medio</mat-radio-button>
+                            <mat-radio-button value="A">Alto</mat-radio-button>
+                            <mat-radio-button value="Y">Muy alto</mat-radio-button>
+                        </mat-radio-group>
+                    </fieldset>
+
+
+                    <fieldset class="p-3 border rounded">
+                        <legend class="w-auto px-2">Análisis de Riesgo Estructural</legend>
+
+                        <label id="p20-label" class="form-label">20. ¿La edificación se encuentra en riesgo de colapso?</label>
+                        <mat-radio-group formControlName="p20" aria-labelledby="p20-label" class="d-block mb-3">
+                            <mat-radio-button value="S">Sí</mat-radio-button>
+                            <mat-radio-button value="N">No</mat-radio-button>
+                        </mat-radio-group>
+
+                        <label id="p21-label" class="form-label">21. ¿Cuenta con informe que diagnostica esta situación?</label>
+                        <mat-radio-group formControlName="p21" aria-labelledby="p21-label" class="d-block mb-3">
+                            <mat-radio-button value="S">Sí</mat-radio-button>
+                            <mat-radio-button value="N">No</mat-radio-button>
+                        </mat-radio-group>
+
+                        <label id="p22-label" class="form-label">22. ¿El informe fue emitido por Defensa Civil?</label>
+                        <mat-radio-group formControlName="p22" aria-labelledby="p22-label" class="d-block mb-3">
+                            <mat-radio-button value="S">Sí</mat-radio-button>
+                            <mat-radio-button value="N">No</mat-radio-button>
+                        </mat-radio-group>
+
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>23. Certificado por Otro Organismo (Especifique)</mat-label>
+                            <input matInput formControlName="p23">
+                        </mat-form-field>
+                    </fieldset>
+
+                    
+          
+
+                 <div class="mt-4 d-flex justify-content-between">
+                    <button mat-button matStepperPrevious>Volver</button>
+                    <button mat-flat-button color="primary" (click)="validarYContinuarPaso2()">
+                        Siguiente
+                    </button>
+                </div>
+        </form>
+  </mat-step>
+
+           <mat-step [stepControl]="paso3Form">
+            <form [formGroup]="paso3Form">
+                  <label class="form-label fw-bold">
+                  2.5. (Continuación…) 
+                  <span class="text-danger">*</span>
+                </label><br>
+
+                <label id="p24-label" class="form-label">24. ¿Señalización de seguridad?</label>
+                <mat-radio-group formControlName="p24" aria-labelledby="p24-label" class="d-block mb-3">
+                    <mat-radio-button value="S">Sí</mat-radio-button>
+                    <mat-radio-button value="N">No</mat-radio-button>
+                </mat-radio-group>
+                
+                <label id="p25-label" class="form-label">25. ¿Alarmas y/o botones de emergencia?</label>
+                <mat-radio-group formControlName="p25" aria-labelledby="p25-label" class="d-block mb-3">
+                    <mat-radio-button value="S">Sí</mat-radio-button>
+                    <mat-radio-button value="N">No</mat-radio-button>
+                </mat-radio-group>
+                
+                <fieldset class="p-3 border rounded mb-3">
+                    <label id="p26-label" class="form-label">26. ¿Luces de emergencia operativas?</label>
+                    <mat-radio-group formControlName="p26" aria-labelledby="p26-label" class="d-block mb-2">
+                        <mat-radio-button value="S">Sí</mat-radio-button>
+                        <mat-radio-button value="N">No (pase a 28.)</mat-radio-button>
+                    </mat-radio-group>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>27. ¿Cuántas más requiere?</mat-label>
+                            <input 
+                              matInput 
+                                formControlName="p27"
+                                type="number" 
+                                 min="0" max="99999"   (input)="formatearNumero($event)" (keydown)="permitirSoloNumeros($event)" >
+                               
+                    </mat-form-field>
+                </fieldset>
+                
+                <fieldset class="p-3 border rounded mb-3">
+                    <label id="p28-label" class="form-label">28. ¿Extintores operativos?</label>
+                    <mat-radio-group formControlName="p28" aria-labelledby="p28-label" class="d-block mb-2">
+                        <mat-radio-button value="S">Sí</mat-radio-button>
+                        <mat-radio-button value="N">No (pase a 30.)</mat-radio-button>
+                    </mat-radio-group>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>29. ¿Cuántos más requiere?</mat-label>
+                        <input matInput formControlName="p29" type="number"  
+                               min="0" max="99999"   (input)="formatearNumero($event)" (keydown)="permitirSoloNumeros($event)">
+                    </mat-form-field>
+                </fieldset>
+
+                <fieldset class="p-3 border rounded mb-3">
+                    <label id="p30-label" class="form-label">30. ¿Gabinete contra incendios operativos?</label>
+                    <mat-radio-group formControlName="p30" aria-labelledby="p30-label" class="d-block mb-2">
+                        <mat-radio-button value="S">Sí</mat-radio-button>
+                        <mat-radio-button value="N">No (pase a 32.)</mat-radio-button>
+                    </mat-radio-group>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>31. ¿Cuántos más requiere?</mat-label>
+                            <input 
+                              matInput 
+                                formControlName="p31"
+                                type="number" 
+                                min="0" max="99999"   (input)="formatearNumero($event)" (keydown)="permitirSoloNumeros($event)">
+                               
+
+                    </mat-form-field>
+                </fieldset>
+                
+                <fieldset class="p-3 border rounded mb-3">
+                    <label id="p32-label" class="form-label">32. ¿Detectores de humo operativos?</label>
+                    <mat-radio-group formControlName="p32" aria-labelledby="p32-label" class="d-block mb-2">
+                        <mat-radio-button value="S">Sí</mat-radio-button>
+                        <mat-radio-button value="N">No (pase a la siguiente edificación)</mat-radio-button>
+                    </mat-radio-group>
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>33. ¿Cuántos más requiere?</mat-label>
+                          <input 
+                              matInput 
+                                formControlName="p33"
+                                type="number" 
+                                min="0" max="99999"   (input)="formatearNumero($event)" (keydown)="permitirSoloNumeros($event)" >
+                               
+
+                    </mat-form-field>
+                </fieldset>
+
+                <div class="mt-4 d-flex justify-content-between">
+                    <button mat-button matStepperPrevious>Volver</button>
+                    <button mat-flat-button color="primary" (click)="guardarEdificacion()">
+                        Finalizar y Guardar
+                    </button>
+                </div>
+            </form>
+        </mat-step>
+
+    </mat-horizontal-stepper>
+</mat-dialog-content>
+
+<mat-dialog-actions >
+    <button mat-button (click)="cerrar()">Cancelar</button>
+</mat-dialog-actions>

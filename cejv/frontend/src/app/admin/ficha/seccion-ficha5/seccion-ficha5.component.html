@@ -1,0 +1,1790 @@
+<form [formGroup]="ficha5Form" (ngSubmit)="guardarSeccion5()">
+
+
+  <div class="alert alert-secondary" role="alert">
+    <b>SALUD EN EL CENTRO JUVENIL DE DIAGNOSTICO Y REHABILITACIÓN</b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.1. ¿El Centro Juvenil de Diagnóstico y Rehabilitación cuenta con un Centro de Salud, Tópico o posta médica?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_1" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N"> No -> (Pase a 5.3)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.2. ¿El centro de salud se encuentra categorizado por el MINSA?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_2" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.2.1. De ser afirmativa la respuesta, especificar la categorización
+        <span class="text-danger">*</span>
+      </label>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especificar:</mat-label>
+          <input matInput formControlName="p5_2_1_especificar" maxlength="p5_2_1_especificar" (input)="validarLongitudMaxima('p5_2_1_especificar', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.3 ¿Se realizan charlas sobre educación sexual a las/os adolescentes?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_3" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.3.1 De ser afirmativa la respuesta, ¿con qué frecuencia se realizan?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_3_1" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="A">Semanal</mat-radio-button>
+        <mat-radio-button value="B">Mensual </mat-radio-button>
+        <mat-radio-button value="C">Quincenal</mat-radio-button>
+        <mat-radio-button value="D">Otros</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Especificar:</mat-label>
+        <input matInput formControlName="p5_3_1_detalle" maxlength="p5_3_1_detalle" (input)="validarLongitudMaxima('p5_3_1_detalle', 499)"/>
+      </mat-form-field>
+    </div>
+  </div>
+
+       <div style="margin-bottom: 10px;">
+        <button mat-stroked-button color="warn" (click)="guardarSeccion5Incompleta()">Guardado Parcial</button>
+      </div>
+
+  <div class="alert alert-secondary" role="alert">
+    <b>Atención en salud </b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.4. ¿Cuáles son las evaluaciones médicas que se realizan cuando el adolescente ingresa al Centro Juvenil de Diagnóstico y Rehabilitación?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p5_4a"
+          [checked]="ficha5Form.get('p5_4a')?.value === 'S'"
+          (change)="ficha5Form.get('p5_4a')?.setValue($event.checked ? 'S' : '')">
+          Historia clínica del ingreso
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_4b"
+          [checked]="ficha5Form.get('p5_4b')?.value === 'S'"
+          (change)="ficha5Form.get('p5_4b')?.setValue($event.checked ? 'S' : '')">
+          Ficha de salud
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_4c"
+          [checked]="ficha5Form.get('p5_4c')?.value === 'S'"
+          (change)="ficha5Form.get('p5_4c')?.setValue($event.checked ? 'S' : '')">
+          Tamizaje de VIH
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_4d"
+          [checked]="ficha5Form.get('p5_4d')?.value === 'S'"
+          (change)="ficha5Form.get('p5_4d')?.setValue($event.checked ? 'S' : '')">
+          Tamizaje de TB
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_4e"
+          [checked]="ficha5Form.get('p5_4e')?.value === 'S'"
+          (change)="ficha5Form.get('p5_4e')?.setValue($event.checked ? 'S' : '')">
+          Tamizaje de ITS
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_4f"
+          [checked]="ficha5Form.get('p5_4f')?.value === 'S'"
+          (change)="ficha5Form.get('p5_4f')?.setValue($event.checked ? 'S' : '')">
+          Evaluación física
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_4g"
+          [checked]="ficha5Form.get('p5_4g')?.value === 'S'"
+          (change)="ficha5Form.get('p5_4g')?.setValue($event.checked ? 'S' : '')">
+          Odontograma
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_4h"
+          [checked]="ficha5Form.get('p5_4h')?.value === 'S'"
+          (change)="ficha5Form.get('p5_4h')?.setValue($event.checked ? 'S' : '')">
+          No se realizan evaluaciones al ingresar al Centro Juvenil
+        </mat-checkbox>
+      </div>
+      <mat-checkbox
+        formControlName="p5_4i"
+        [checked]="ficha5Form.get('p5_4i')?.value === 'S'"
+        (change)="ficha5Form.get('p5_4i')?.setValue($event.checked ? 'S' : '')">
+        Otros
+      </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especificar:</mat-label>
+          <input matInput formControlName="p5_4i_detalle"  maxlength="p5_4i_detalle" (input)="limitarDigitosTextarea500($event, 500)"/>
+        </mat-form-field>
+      </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.5 ¿En los últimos tres meses, se han registrado quejas, desmayos o síntomas compatibles con deshidratación?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_5" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.6. ¿Se traslada a los adolescentes a otros hospitales o centros de salud para su atención?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_6" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No -> (pase a 5.8)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.7. ¿Existe un protocolo de traslado?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_7" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No </mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Especificar:</mat-label>
+        <input matInput formControlName="p5_7_detallar" maxlength="p5_7_detallar" (input)="validarLongitudMaxima('p5_7_detallar', 499)"/>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.8. Con respecto al equipamiento del Centro de Salud, Posta o Tópico, indique:
+        <span class="text-danger">*</span>
+      </label><br>
+             <p style="font-style: italic;"><b>Nota:</b> Si no hay el equipamiento correspondiente porfavor rellenar los recuadros con 0</p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="2">Equipamiento</th>
+            <th rowspan="2">Cantidad</th>
+            <th rowspan="2">Estado (Ver tabla 1)</th>
+            <th colspan="2">Insuficiente (Marque con una “X”)</th>
+            <th rowspan="2">Cantidad adicional requerida</th>
+            <th rowspan="2">Gestiones realizadas para la adquisición de la cantidad adicional requerida</th>
+          </tr>
+          <tr>
+            <th>Sí</th>
+            <th>No</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              1.Camilla o diván para la atención de pacientes
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_1_cantid"
+                (input)="limitLengthAndValueCero($event, 'p5_8_1_cantid')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_8_1_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_8_1_insufi" [disabled]="ficha5Form.get('p5_8_1_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_1_insufi')?.value === 'S'" (change)="ficha5Form.get('p5_8_1_insufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_8_1_insufi" [disabled]="ficha5Form.get('p5_8_1_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_1_insufi')?.value === 'N'" (change)="ficha5Form.get('p5_8_1_insufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_1_adicio"
+                (input)="limitLengthAndValueCero($event, 'p5_8_1_adicio')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_8_1_detalle" maxlength="p5_8_1_detalle" (input)="validarLongitudMaxima('p5_8_1_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              2.Sillas para el personal y pacientes
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_2_cantid"
+                (input)="limitLengthAndValueCero2($event, 'p5_8_2_cantid')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_8_2_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_8_2_insufi" [disabled]="ficha5Form.get('p5_8_2_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_2_insufi')?.value === 'S'" (change)="ficha5Form.get('p5_8_2_insufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_8_2_insufi" [disabled]="ficha5Form.get('p5_8_2_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_2_insufi')?.value === 'N'" (change)="ficha5Form.get('p5_8_2_insufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_2_adicio"
+                (input)="limitLengthAndValueCero($event, 'p5_8_2_adicio')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_8_2_detalle" maxlength="499" (input)="validarLongitudMaxima('p5_8_2_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              3.Mesa de trabajo para procedimientos médicos.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_3_cantid"
+                (input)="limitLengthAndValueCero($event, 'p5_8_3_cantid')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_8_3_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_8_3_insufi" [disabled]="ficha5Form.get('p5_8_3_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_3_insufi')?.value === 'S'" (change)="ficha5Form.get('p5_8_3_insufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_8_3_insufi" [disabled]="ficha5Form.get('p5_8_3_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_3_insufi')?.value === 'N'" (change)="ficha5Form.get('p5_8_3_insufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_3_adicio"
+                (input)="limitLengthAndValueCero($event, 'p5_8_3_adicio')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_8_3_detalle" maxlength="p5_8_3_detalle" (input)="validarLongitudMaxima('p5_8_3_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              4.Vitrina para almacenamiento de medicamentos e insumos médicos
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_4_cantid"
+                (input)="limitLengthAndValueCero($event, 'p5_8_4_cantid')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_8_4_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_8_4_insufi" [disabled]="ficha5Form.get('p5_8_4_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_4_insufi')?.value === 'S'" (change)="ficha5Form.get('p5_8_4_insufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_8_4_insufi" [disabled]="ficha5Form.get('p5_8_4_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_4_insufi')?.value === 'N'" (change)="ficha5Form.get('p5_8_4_insufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_4_adicio"
+                (input)="limitLengthAndValueCero($event, 'p5_8_4_adicio')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_8_4_detalle" maxlength="p5_8_4_detalle" (input)="validarLongitudMaxima('p5_8_4_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              5.Biombo para privacidad en la atención
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_5_cantid"
+                (input)="limitLengthAndValueCero($event, 'p5_8_5_cantid')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_8_5_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_8_5_insufi" [disabled]="ficha5Form.get('p5_8_5_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_5_insufi')?.value === 'S'" (change)="ficha5Form.get('p5_8_5_insufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_8_5_insufi" [disabled]="ficha5Form.get('p5_8_5_insufi')?.disabled" [checked]="ficha5Form.get('p5_8_5_insufi')?.value === 'N'" (change)="ficha5Form.get('p5_8_5_insufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_8_5_adicio"
+                (input)="limitLengthAndValueCero($event, 'p5_8_5_adicio')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_8_5_detalle" maxlength="p5_8_5_detalle" (input)="validarLongitudMaxima('p5_8_5_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+       <div style="margin-bottom: 10px;">
+        <button mat-stroked-button color="warn" (click)="guardarSeccion5Incompleta()">Guardado Parcial</button>
+      </div>
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.9. Con respecto a los Medicamentos del Centro de Salud, precise ¿Cuáles son los medicamentos necesarios que se
+        requiere para la óptima atención en el Centro Juvenil de Diagnóstico y Rehabilitación?
+        <span class="text-danger">*</span>
+      </label><br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="2">Medicamento</th>
+            <th colspan="2">Cuenta con cantidad suficiente </th>
+            <th rowspan="2">Gestiones que realizó para aumentar su dotación</th>
+          </tr>
+          <tr>
+            <th>Sí</th>
+            <th>No</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              1.
+              <mat-checkbox
+                formControlName="p5_9_1"
+                [checked]="ficha5Form.get('p5_9_1')?.value === 'S'"
+                (change)="ficha5Form.get('p5_9_1')?.setValue($event.checked ? 'S' : '')">
+               Antibióticos
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_9_1_cuenta" [disabled]="ficha5Form.get('p5_9_1_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_1_cuenta')?.value === 'S'" (change)="ficha5Form.get('p5_9_1_cuenta')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_9_1_cuenta" [disabled]="ficha5Form.get('p5_9_1_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_1_cuenta')?.value === 'N'" (change)="ficha5Form.get('p5_9_1_cuenta')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_9_1_gestion" maxlength="p5_9_1_gestion" (input)="validarLongitudMaxima('p5_9_1_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              2.
+              <mat-checkbox
+                formControlName="p5_9_2"
+                [checked]="ficha5Form.get('p5_9_2')?.value === 'S'"
+                (change)="ficha5Form.get('p5_9_2')?.setValue($event.checked ? 'S' : '')">
+                Antiinflamatorios
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_9_2_cuenta" [disabled]="ficha5Form.get('p5_9_2_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_2_cuenta')?.value === 'S'" (change)="ficha5Form.get('p5_9_2_cuenta')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_9_2_cuenta" [disabled]="ficha5Form.get('p5_9_2_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_2_cuenta')?.value === 'N'" (change)="ficha5Form.get('p5_9_2_cuenta')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_9_2_gestion" maxlength="p5_9_2_gestion" (input)="validarLongitudMaxima('p5_9_2_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              3.
+              <mat-checkbox
+                formControlName="p5_9_3"
+                [checked]="ficha5Form.get('p5_9_3')?.value === 'S'"
+                (change)="ficha5Form.get('p5_9_3')?.setValue($event.checked ? 'S' : '')">
+                Antipiréticos
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_9_3_cuenta" [disabled]="ficha5Form.get('p5_9_3_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_3_cuenta')?.value === 'S'" (change)="ficha5Form.get('p5_9_3_cuenta')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_9_3_cuenta" [disabled]="ficha5Form.get('p5_9_3_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_3_cuenta')?.value === 'N'" (change)="ficha5Form.get('p5_9_3_cuenta')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_9_3_gestion" maxlength="p5_9_3_gestion" (input)="validarLongitudMaxima('p5_9_3_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              4.
+              <mat-checkbox
+                formControlName="p5_9_4"
+                [checked]="ficha5Form.get('p5_9_4')?.value === 'S'"
+                (change)="ficha5Form.get('p5_9_4')?.setValue($event.checked ? 'S' : '')">
+                Corticoides
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_9_4_cuenta" [disabled]="ficha5Form.get('p5_9_4_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_4_cuenta')?.value === 'S'" (change)="ficha5Form.get('p5_9_4_cuenta')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_9_4_cuenta" [disabled]="ficha5Form.get('p5_9_4_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_4_cuenta')?.value === 'N'" (change)="ficha5Form.get('p5_9_4_cuenta')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_9_4_gestion" maxlength="p5_9_4_gestion" (input)="validarLongitudMaxima('p5_9_4_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              5.
+              <mat-checkbox
+                formControlName="p5_9_5"
+                [checked]="ficha5Form.get('p5_9_5')?.value === 'S'"
+                (change)="ficha5Form.get('p5_9_5')?.setValue($event.checked ? 'S' : '')">
+                Acaricida
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_9_5_cuenta" [disabled]="ficha5Form.get('p5_9_5_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_5_cuenta')?.value === 'S'" (change)="ficha5Form.get('p5_9_5_cuenta')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_9_5_cuenta" [disabled]="ficha5Form.get('p5_9_5_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_5_cuenta')?.value === 'N'" (change)="ficha5Form.get('p5_9_5_cuenta')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_9_5_gestion" maxlength="p5_9_5_gestion" (input)="validarLongitudMaxima('p5_9_5_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              6.
+              <mat-checkbox
+                formControlName="p5_9_6"
+                [checked]="ficha5Form.get('p5_9_6')?.value === 'S'"
+                (change)="ficha5Form.get('p5_9_6')?.setValue($event.checked ? 'S' : '')">
+                Otros
+              </mat-checkbox>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_9_6_detalle" maxlength="p5_9_6_detalle" (input)="validarLongitudMaxima('p5_9_6_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_9_6_cuenta" [disabled]="ficha5Form.get('p5_9_6_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_6_cuenta')?.value === 'S'" (change)="ficha5Form.get('p5_9_6_cuenta')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_9_6_cuenta" [disabled]="ficha5Form.get('p5_9_6_cuenta')?.disabled" [checked]="ficha5Form.get('p5_9_6_cuenta')?.value === 'N'" (change)="ficha5Form.get('p5_9_6_cuenta')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_9_6_gestion" maxlength="p5_9_6_gestion" (input)="validarLongitudMaxima('p5_9_6_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="alert alert-secondary" role="alert">
+    <b>Con respecto a los vehículos de emergencia, indique: </b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.10. ¿El Centro Juvenil cuenta con ambulancia?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_10" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.10.1. De ser afirmativa su respuesta, mencione el estado físico en el que se encuentra la ambulancia. (Si se encuentra o no operativa, si presenta problemas, etc. y su antigüedad)
+      </label>
+      <textarea class="form-control" rows="4" (input)="limitarDigitosTextareaa($event, 1000)"  formControlName="p5_10_1" maxlength="1000"
+                placeholder="Máx. 1000 caracteres">
+                </textarea>
+    </div>
+  </div>
+  <div class="g-3 p-3 d-flex align-items-center gap-1 mb-3">
+    <label for="p5_10_1_anio" class="form-label fw-bold mb-0">
+      Antigüedad en años:
+    </label>
+    <input type="number" id="p5_10_1_anio" class="form-control" style="max-width: 120px;"
+      formControlName="p5_10_1_anio" (input)="limitLengthAndValueCerodosDigitos($event, 'p5_10_1_anio')"/>
+  </div>
+
+  <div class="row g-3 p-3 ">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.10.2 De ser negativa su respuesta, indique de qué manera se realizan los traslados de los adolescentes en situaciones de emergencia
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p5_10_2_1"
+          [checked]="ficha5Form.get('p5_10_2_1')?.value === 'S'"
+          (change)="ficha5Form.get('p5_10_2_1')?.setValue($event.checked ? 'S' : '')">
+          1. Vehículo de otro CJDR
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_10_2_2"
+          [checked]="ficha5Form.get('p5_10_2_2')?.value === 'S'"
+          (change)="ficha5Form.get('p5_10_2_2')?.setValue($event.checked ? 'S' : '')">
+          2. Vehículo de un funcionario del CJDR
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_10_2_3"
+          [checked]="ficha5Form.get('p5_10_2_3')?.value === 'S'"
+          (change)="ficha5Form.get('p5_10_2_3')?.setValue($event.checked ? 'S' : '')">
+          3. Taxi
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_10_2_4"
+          [checked]="ficha5Form.get('p5_10_2_4')?.value === 'S'"
+          (change)="ficha5Form.get('p5_10_2_4')?.setValue($event.checked ? 'S' : '')">
+          4. Otros
+        </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especificar:</mat-label>
+          <input matInput formControlName="p5_10_2_4_detalle" maxlength="p5_10_2_4_detalle" (input)="validarLongitudMaxima('p5_10_2_4_detalle', 499)" />
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.11. Con respecto al equipamiento y materiales del Centro de Salud, indique:
+        <span class="text-danger">*</span>
+      </label><br>
+      <p style="font-style: italic;"><b>Nota:</b> Si no hay el equipamiento correspondiente porfavor rellenar los recuadros con 0</p>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="2">Materiales</th>
+            <th rowspan="2">Cantidad</th>
+            <th rowspan="2">Estado (Ver tabla 1)</th>
+            <th rowspan="2">Insuficiente(Sí; No)</th>
+            <th rowspan="2">Cantidad adicional requerida</th>
+            <th rowspan="2">Gestiones realizadas para la adquisición de la cantidad adicional requerida</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              Tensiómetro y estetoscopio para control de signos vitales.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11a_cantidad"
+                (input)="limitLengthAndValueCero($event, 'p5_11a_cantidad')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_11a_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td style="width: 150px; height: 60px; white-space: normal;">
+              <mat-radio-group formControlName="p5_11a_insufici">
+                <mat-radio-button name="radio_p5_11a_insufici" [value]="'S'" >Sí</mat-radio-button>
+                <mat-radio-button name="radio_p5_11a_insufici" [value]="'N'" >No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+            <input
+              type="number" class="form-control" formControlName="p5_11a_adiciona"
+              (input)="limitLengthAndValueCero($event, 'p5_11a_adiciona')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Especifique:</mat-label>
+                <input matInput formControlName="p5_11a_gestion" maxlength="p5_11a_gestion" (input)="validarLongitudMaxima('p5_11a_gestion', 499)"/>
+              </mat-form-field>
+            </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Termómetro digital o infrarrojo.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11b_cantidad"
+                (input)="limitLengthAndValueCero($event, 'p5_11b_cantidad')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_11b_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td style="width: 150px; height: 60px; white-space: normal;">
+              <mat-radio-group formControlName="p5_11b_insufici">
+                <mat-radio-button name="radio_p5_11b_insufici" [value]="'S'" >Sí</mat-radio-button>
+                <mat-radio-button name="radio_p5_11b_insufici" [value]="'N'" >No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11b_adiciona"
+                (input)="limitLengthAndValueCero($event, 'p5_11b_adiciona')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_11b_gestion" maxlength="p5_11b_gestion" (input)="validarLongitudMaxima('p5_11b_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Oxímetro de pulso para medir la saturación de oxígeno.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11c_cantidad"
+                (input)="limitLengthAndValueCero($event, 'p5_11c_cantidad')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_11c_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td style="width: 150px; height: 60px; white-space: normal;">
+              <mat-radio-group formControlName="p5_11c_insufici">
+                <mat-radio-button name="radio_p5_11c_insufici" [value]="'S'" >Sí</mat-radio-button>
+                <mat-radio-button name="radio_p5_11c_insufici" [value]="'N'" >No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11c_adiciona"
+                (input)="limitLengthAndValueCero($event, 'p5_11c_adiciona')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_11c_gestion" maxlength="p5_11c_gestion" (input)="validarLongitudMaxima('p5_11c_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Glucómetro para control de niveles de azúcar en sangre.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11d_cantidad"
+                (input)="limitLengthAndValueCero($event, 'p5_11d_cantidad')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_11d_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td style="width: 150px; height: 60px; white-space: normal;">
+              <mat-radio-group formControlName="p5_11d_insufici">
+                <mat-radio-button name="radio_p5_11d_insufici" [value]="'S'" >Sí</mat-radio-button>
+                <mat-radio-button name="radio_p5_11d_insufici" [value]="'N'" >No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11d_adiciona"
+                (input)="limitLengthAndValueCero($event, 'p5_11d_adiciona')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_11d_gestion" maxlength="p5_11d_gestion" (input)="validarLongitudMaxima('p5_11d_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Desfibrilador automático externo (DEA) en caso de emergencias cardíacas.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11e_cantidad"
+                (input)="limitLengthAndValueCero($event, 'p5_11e_cantidad')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_11e_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td style="width: 150px; height: 60px; white-space: normal;">
+              <mat-radio-group formControlName="p5_11e_insufici">
+                <mat-radio-button name="radio_p5_11e_insufici" [value]="'S'" >Sí</mat-radio-button>
+                <mat-radio-button name="radio_p5_11e_insufici" [value]="'N'" >No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11e_adiciona"
+                (input)="limitLengthAndValueCero($event, 'p5_11e_adiciona')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_11e_gestion" maxlength="p5_11e_gestion" (input)="validarLongitudMaxima('p5_11e_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Porta suero para administración de líquidos intravenosos.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11f_cantidad"
+                (input)="limitLengthAndValueCero($event, 'p5_11f_cantidad')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_11f_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td style="width: 150px; height: 60px; white-space: normal;">
+              <mat-radio-group formControlName="p5_11f_insufici">
+                <mat-radio-button name="radio_p5_11f_insufici" [value]="'S'" >Sí</mat-radio-button>
+                <mat-radio-button name="radio_p5_11f_insufici" [value]="'N'" >No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11f_adiciona"
+                (input)="limitLengthAndValueCero($event, 'p5_11f_adiciona')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_11f_gestion" maxlength="p5_11f_gestion" (input)="validarLongitudMaxima('p5_11f_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Coche de curaciones con instrumental médico.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11g_cantidad"
+                (input)="limitLengthAndValueCero($event, 'p5_11g_cantidad')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_11g_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td style="width: 150px; height: 60px; white-space: normal;">
+              <mat-radio-group formControlName="p5_11g_insufici">
+                <mat-radio-button name="radio_p5_11g_insufici" [value]="'S'" >Sí</mat-radio-button>
+                <mat-radio-button name="radio_p5_11g_insufici" [value]="'N'" >No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11g_adiciona"
+                (input)="limitLengthAndValueCero($event, 'p5_11g_adiciona')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_11g_gestion" maxlength="p5_11g_gestion" (input)="validarLongitudMaxima('p5_11g_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Lámpara cuello de ganso para iluminación en procedimientos.
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11h_cantidad"
+                (input)="limitLengthAndValueCero($event, 'p5_11h_cantidad')"/>
+            </td>
+            <td style="text-align: center;">
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione</mat-label>
+                <mat-select formControlName="p5_11h_estado">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="1">1:Bueno </mat-option>
+                  <mat-option value="2">2:Regular</mat-option>
+                  <mat-option value="3">3:Malo</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td style="width: 150px; height: 60px; white-space: normal;">
+              <mat-radio-group formControlName="p5_11h_insufici">
+                <mat-radio-button name="radio_p5_11h_insufici" [value]="'S'" >Sí</mat-radio-button>
+                <mat-radio-button name="radio_p5_11h_insufici" [value]="'N'" >No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_11h_adiciona"
+                (input)="limitLengthAndValueCero($event, 'p5_11h_adiciona')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_11h_gestion" maxlength="p5_11h_gestion" (input)="validarLongitudMaxima('p5_11h_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  
+       <div style="margin-bottom: 10px;">
+        <button mat-stroked-button color="warn" (click)="guardarSeccion5Incompleta()">Guardado Parcial</button>
+      </div>
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.12. ¿El CJDR cuenta con un botiquín de primeros auxilios? 
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_12" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+      <mat-error *ngIf="campoInvalido('p5_12')" class="d-block text-center">
+          Este campo es obligatorio.
+        </mat-error>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.13. Con respecto al botiquín, indique si éste contiene: (Marque con una “X”)
+        <span class="text-danger">*</span>
+      </label><br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th style="text-align: center" colspan="6">Botiquín</th>
+          </tr>
+          <tr>
+            <th rowspan="2"> Materiales y suministros</th>
+            <th colspan="2">Tiene</th>
+            <th colspan="2">Es suficiente</th>
+            <th rowspan="2">¿Qué gestiones hizo para aumentar sus inventarios?</th>
+          </tr>
+          <tr>
+            <th>Sí</th>
+            <th>No</th>
+            <th>Sí</th>
+            <th>No</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              Kit de reanimación con bolsa de resucitación y cánulas de oxígeno.
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13a_tiene" [disabled]="ficha5Form.get('p5_13a_tiene')?.disabled" [checked]="ficha5Form.get('p5_13a_tiene')?.value === 'S'" (change)="ficha5Form.get('p5_13a_tiene')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13a_tiene" [disabled]="ficha5Form.get('p5_13a_tiene')?.disabled" [checked]="ficha5Form.get('p5_13a_tiene')?.value === 'N'" (change)="ficha5Form.get('p5_13a_tiene')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13a_sufi" [disabled]="ficha5Form.get('p5_13a_sufi')?.disabled" [checked]="ficha5Form.get('p5_13a_sufi')?.value === 'S'" (change)="ficha5Form.get('p5_13a_sufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13a_sufi" [disabled]="ficha5Form.get('p5_13a_sufi')?.disabled" [checked]="ficha5Form.get('p5_13a_sufi')?.value === 'N'" (change)="ficha5Form.get('p5_13a_sufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_13a_gestion" maxlength="p5_13a_gestion" (input)="validarLongitudMaxima('p5_13a_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Botiquín con medicamentos básicos (analgésicos, antisépticos, antihistamínicos).
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13b_tiene" [disabled]="ficha5Form.get('p5_13b_tiene')?.disabled" [checked]="ficha5Form.get('p5_13b_tiene')?.value === 'S'" (change)="ficha5Form.get('p5_13b_tiene')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13b_tiene" [disabled]="ficha5Form.get('p5_13b_tiene')?.disabled" [checked]="ficha5Form.get('p5_13b_tiene')?.value === 'N'" (change)="ficha5Form.get('p5_13b_tiene')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13b_sufi" [disabled]="ficha5Form.get('p5_13b_sufi')?.disabled" [checked]="ficha5Form.get('p5_13b_sufi')?.value === 'S'" (change)="ficha5Form.get('p5_13b_sufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13b_sufi" [disabled]="ficha5Form.get('p5_13b_sufi')?.disabled" [checked]="ficha5Form.get('p5_13b_sufi')?.value === 'N'" (change)="ficha5Form.get('p5_13b_sufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_13b_gestion" maxlength="p5_13b_gestion" (input)="validarLongitudMaxima('p5_13b_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Gasas, vendas y apósitos para heridas.
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13c_tiene" [disabled]="ficha5Form.get('p5_13c_tiene')?.disabled" [checked]="ficha5Form.get('p5_13c_tiene')?.value === 'S'" (change)="ficha5Form.get('p5_13c_tiene')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13c_tiene" [disabled]="ficha5Form.get('p5_13c_tiene')?.disabled" [checked]="ficha5Form.get('p5_13c_tiene')?.value === 'N'" (change)="ficha5Form.get('p5_13c_tiene')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13c_sufi" [disabled]="ficha5Form.get('p5_13c_sufi')?.disabled" [checked]="ficha5Form.get('p5_13c_sufi')?.value === 'S'" (change)="ficha5Form.get('p5_13c_sufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13c_sufi" [disabled]="ficha5Form.get('p5_13c_sufi')?.disabled" [checked]="ficha5Form.get('p5_13c_sufi')?.value === 'N'" (change)="ficha5Form.get('p5_13c_sufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_13c_gestion" maxlength="p5_13c_gestion" (input)="validarLongitudMaxima('p5_13c_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Alcohol, agua oxigenada y solución salina.
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13d_tiene" [disabled]="ficha5Form.get('p5_13d_tiene')?.disabled" [checked]="ficha5Form.get('p5_13d_tiene')?.value === 'S'" (change)="ficha5Form.get('p5_13d_tiene')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13d_tiene" [disabled]="ficha5Form.get('p5_13d_tiene')?.disabled" [checked]="ficha5Form.get('p5_13d_tiene')?.value === 'N'" (change)="ficha5Form.get('p5_13d_tiene')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13d_sufi" [disabled]="ficha5Form.get('p5_13d_sufi')?.disabled" [checked]="ficha5Form.get('p5_13d_sufi')?.value === 'S'" (change)="ficha5Form.get('p5_13d_sufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13d_sufi" [disabled]="ficha5Form.get('p5_13d_sufi')?.disabled" [checked]="ficha5Form.get('p5_13d_sufi')?.value === 'N'" (change)="ficha5Form.get('p5_13d_sufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_13d_gestion" maxlength="p5_13d_gestion" (input)="validarLongitudMaxima('p5_13d_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Guantes de látex o nitrilo.
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13e_tiene" [disabled]="ficha5Form.get('p5_13e_tiene')?.disabled" [checked]="ficha5Form.get('p5_13e_tiene')?.value === 'S'" (change)="ficha5Form.get('p5_13e_tiene')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13e_tiene" [disabled]="ficha5Form.get('p5_13e_tiene')?.disabled" [checked]="ficha5Form.get('p5_13e_tiene')?.value === 'N'" (change)="ficha5Form.get('p5_13e_tiene')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13e_sufi" [disabled]="ficha5Form.get('p5_13e_sufi')?.disabled" [checked]="ficha5Form.get('p5_13e_sufi')?.value === 'S'" (change)="ficha5Form.get('p5_13e_sufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13e_sufi" [disabled]="ficha5Form.get('p5_13e_sufi')?.disabled" [checked]="ficha5Form.get('p5_13e_sufi')?.value === 'N'" (change)="ficha5Form.get('p5_13e_sufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_13e_gestion" maxlength="p5_13e_gestion" (input)="validarLongitudMaxima('p5_13e_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Mascarillas y protectores faciales.
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13f_tiene" [disabled]="ficha5Form.get('p5_13f_tiene')?.disabled" [checked]="ficha5Form.get('p5_13f_tiene')?.value === 'S'" (change)="ficha5Form.get('p5_13f_tiene')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13f_tiene" [disabled]="ficha5Form.get('p5_13f_tiene')?.disabled" [checked]="ficha5Form.get('p5_13f_tiene')?.value === 'N'" (change)="ficha5Form.get('p5_13f_tiene')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p5_13f_sufi" [disabled]="ficha5Form.get('p5_13f_sufi')?.disabled" [checked]="ficha5Form.get('p5_13f_sufi')?.value === 'S'" (change)="ficha5Form.get('p5_13f_sufi')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p5_13f_sufi" [disabled]="ficha5Form.get('p5_13f_sufi')?.disabled" [checked]="ficha5Form.get('p5_13f_sufi')?.value === 'N'" (change)="ficha5Form.get('p5_13f_sufi')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_13f_gestion" maxlength="p5_13f_gestion" (input)="validarLongitudMaxima('p5_13f_gestion', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.14.  Sobre el VIH/TB, indique:
+        <span class="text-danger">*</span>
+      </label><br>
+    <p style="font-style: italic;"><b>Nota:</b> Si No tiene la cantidad de adolescentes que padecen la enfermedad correspondiente, porfavor rellenar los recuadros con 0</p>
+
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th colspan="7">Estrategias sanitarias de VIH/TB en el Centro Juvenil de Diagnóstico y Rehabilitación </th>
+          </tr>
+          <tr>
+            <th rowspan="2">Enfermedades</th>
+            <th rowspan="2">¿Cuántos adolescentes padecen?</th>
+            <th colspan="2">¿Cuentan con estrategias sanitarias? </th>
+            <th colspan="2">¿Cuentan con ambientes de aislamiento? </th>
+            <th rowspan="2">En caso de no contar con estrategias sanitarias, indique los motivos u observaciones por los que no cuentan con ellas.</th>
+          </tr>
+         
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              TBC
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_14a_adolescente"
+                (input)="limitLengthAndValueCero($event, 'p5_14a_adolescente')"/>
+            </td>
+           <td class="text-center align-middle" colspan="2">
+              <mat-radio-group formControlName="p5_14a_estrategia">
+                <mat-radio-button value="S" class="mx-2">Sí</mat-radio-button>
+                <mat-radio-button value="N" class="mx-2">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+
+          <td class="text-center align-middle" colspan="2">
+              <mat-radio-group formControlName="p5_14a_ambiente">
+                <mat-radio-button value="S" class="mx-2">Sí</mat-radio-button>
+                <mat-radio-button value="N" class="mx-2">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+
+            
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_14a_motivo" maxlength="p5_14a_motivo" (input)="validarLongitudMaxima('p5_14a_motivo', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              VIH
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_14b_adolescente"
+                (input)="limitLengthAndValueCero($event, 'p5_14b_adolescente')"/>
+            </td>
+           
+
+             <td class="text-center align-middle" colspan="2">
+              <mat-radio-group formControlName="p5_14b_estrategia">
+                <mat-radio-button value="S" class="mx-2">Sí</mat-radio-button>
+                <mat-radio-button value="N" class="mx-2">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+              <td class="text-center align-middle" colspan="2">
+              <mat-radio-group formControlName="p5_14b_ambiente">
+                <mat-radio-button value="S" class="mx-2">Sí</mat-radio-button>
+                <mat-radio-button value="N" class="mx-2">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+             <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_14b_motivo" maxlength="p5_14b_motivo" (input)="validarLongitudMaxima('p5_14b_motivo', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              SIDA
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_14c_adolescente"
+                (input)="limitLengthAndValueCero($event, 'p5_14c_adolescente')"/>
+            </td>
+            
+            <td class="text-center align-middle" colspan="2">
+              <mat-radio-group formControlName="p5_14c_estrategia">
+                <mat-radio-button value="S" class="mx-2">Sí</mat-radio-button>
+                <mat-radio-button value="N" class="mx-2">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+              <td class="text-center align-middle" colspan="2">
+              <mat-radio-group formControlName="p5_14c_ambiente">
+                <mat-radio-button value="S" class="mx-2">Sí</mat-radio-button>
+                <mat-radio-button value="N" class="mx-2">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p5_14c_motivo" maxlength="p5_14c_motivo" (input)="validarLongitudMaxima('p5_14c_motivo', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+       <div style="margin-bottom: 10px;">
+        <button mat-stroked-button color="warn" (click)="guardarSeccion5Incompleta()">Guardado Parcial</button>
+      </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.15. Sobre Salud Mental, indique:
+        <span class="text-danger">*</span>
+      </label><br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th colspan="5">Salud mental en el Centro Juvenil</th>
+          </tr>
+          <tr>
+            <th rowspan="1">Adolescentes</th>
+            <th rowspan="1">14-17</th>
+            <th rowspan="1">18-27</th>
+            <th rowspan="1">¿Cuántos Reciben tratamiento?</th>
+            <th rowspan="1">Acciones realizadas u observaciones</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              ¿Cuántos han sido diagnosticados con enfermedades psiquiátricas?
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_15a_17"
+                (input)="limitLengthAndValueCero($event, 'p5_15a_17')"/>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_15a_27"
+                (input)="limitLengthAndValueCero($event, 'p5_15a_27')"/>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_15a_tratamiento"
+                (input)="limitLengthAndValueCero($event, 'p5_15a_tratamiento')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Observaciones:</mat-label>
+                  <input matInput formControlName="p5_15a_acciones" maxlength="p5_15a_acciones" (input)="validarLongitudMaxima('p5_15a_acciones', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              ¿Cuántos han sido declarados judicialmente inimputables?
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_15b_17"
+                (input)="limitLengthAndValueCero($event, 'p5_15b_17')"/>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_15b_27"
+                (input)="limitLengthAndValueCero($event, 'p5_15b_27')"/>
+            </td>
+            <td>
+              <input
+                type="number" class="form-control" formControlName="p5_15b_tratamiento"
+                (input)="limitLengthAndValueCero($event, 'p5_15b_tratamiento')"/>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Observaciones:</mat-label>
+                  <input matInput formControlName="p5_15b_acciones" maxlength="p5_15b_acciones" (input)="validarLongitudMaxima('p5_15b_acciones', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              ¿Existe coordinación con alguna entidad del Estado o privada para el tratamiento de estos adolescentes con enfermedades psiquiátricas?
+            </td>
+            <td colspan="3">
+              <mat-radio-button
+              [value]="'A'" name="radio_p5_15c" [disabled]="ficha5Form.get('p5_15c')?.disabled" [checked]="ficha5Form.get('p5_15c')?.value === 'A'" (change)="ficha5Form.get('p5_15c')?.setValue('A')">
+            </mat-radio-button>
+              Entidad del Estado
+             
+               <div class="d-flex flex-column gap-2">
+
+                <mat-checkbox formControlName="p5_15c_a1">
+                  1. Centro de Salud Mental Comunitaria
+                </mat-checkbox>
+
+                <mat-checkbox formControlName="p5_15c_a2">
+                  2. Instituto Nacional de Salud Mental
+                </mat-checkbox>
+
+                <mat-checkbox formControlName="p5_15c_a3">
+                  3. DIRESA
+                </mat-checkbox>
+
+                <mat-checkbox formControlName="p5_15c_a4" [checked]="ficha5Form.get('p5_15c_a4')?.value === 'S'"
+                      (change)="ficha5Form.get('p5_15c_a4')?.setValue($event.checked ? 'S' : '')">
+                  4. Otros
+                </mat-checkbox>
+              </div>
+
+              <div class="mt-2">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique otros</mat-label>
+                  <input matInput 
+                        formControlName="p5_15c_a4_detalle" 
+                        maxlength="499" />
+                </mat-form-field>
+              </div>
+
+           
+    
+            </td>
+            <td colspan="2">
+              <mat-radio-button
+              [value]="'B'" name="radio_p5_15c" [disabled]="ficha5Form.get('p5_15c')?.disabled" [checked]="ficha5Form.get('p5_15c')?.value === 'B'" (change)="ficha5Form.get('p5_15c')?.setValue('B')">
+            </mat-radio-button>
+              Entidad privada
+              <div class="row g-3 p-3 ">
+                <div class="col-md-12">
+                  <div class="d-flex flex-column gap-2">
+                    <mat-checkbox
+                      formControlName="p5_15c_b1"
+                      [checked]="ficha5Form.get('p5_15c_b1')?.value === 'S'"
+                      (change)="ficha5Form.get('p5_15c_b1')?.setValue($event.checked ? 'S' : '')">
+                      1. Clínicas locales
+                    </mat-checkbox>
+                    <mat-checkbox
+                      formControlName="p5_15c_b2"
+                      [checked]="ficha5Form.get('p5_15c_b2')?.value === 'S'"
+                      (change)="ficha5Form.get('p5_15c_b2')?.setValue($event.checked ? 'S' : '')">
+                      2. Consultorios locales
+                    </mat-checkbox>
+                    <mat-checkbox
+                      formControlName="p5_15c_b3"
+                      [checked]="ficha5Form.get('p5_15c_b3')?.value === 'S'"
+                      (change)="ficha5Form.get('p5_15c_b3')?.setValue($event.checked ? 'S' : '')">
+                      3. Otros
+                    </mat-checkbox>
+                  </div>
+                  <div class="col-md-12">
+                    <mat-form-field appearance="outline" class="w-100">
+                      <mat-label>Especifique:</mat-label>
+                      <input matInput formControlName="p5_15c_b3_detalle" name="p5_15c_b3_detalle" maxlength="p5_15c_b3_detalle" (input)="validarLongitudMaxima('p5_15c_b3_detalle', 499)" />
+                    </mat-form-field>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.16 ¿Se cuenta con un registro de los diagnósticos de salud mental de las/os adolescentes?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p5_16" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        5.16.1. De ser afirmativa su respuesta, en qué tipo de medio y/o soporte se encuentra registrada dicha información.
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p5_16_1a"
+          [checked]="ficha5Form.get('p5_16_1a')?.value === 'S'"
+          (change)="ficha5Form.get('p5_16_1a')?.setValue($event.checked ? 'S' : '')">
+          Sistema informático
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_16_1b"
+          [checked]="ficha5Form.get('p5_16_1b')?.value === 'S'"
+          (change)="ficha5Form.get('p5_16_1b')?.setValue($event.checked ? 'S' : '')">
+          Hojas de cálculo
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_16_1c"
+          [checked]="ficha5Form.get('p5_16_1c')?.value === 'S'"
+          (change)="ficha5Form.get('p5_16_1c')?.setValue($event.checked ? 'S' : '')">
+          Cuaderno físico
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p5_16_1d"
+          [checked]="ficha5Form.get('p5_16_1d')?.value === 'S'"
+          (change)="ficha5Form.get('p5_16_1d')?.setValue($event.checked ? 'S' : '')">
+          Otro
+        </mat-checkbox>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Especificar:</mat-label>
+            <input matInput formControlName="p5_16_1d_detalle" maxlength="p5_16_1d_detalle" (input)="validarLongitudMaxima('p5_16_1d_detalle', 499)"/>
+          </mat-form-field>
+        </div>
+        <mat-checkbox
+          formControlName="p5_16_1e"
+          [checked]="ficha5Form.get('p5_16_1e')?.value === 'S'"
+          (change)="ficha5Form.get('p5_16_1e')?.setValue($event.checked ? 'S' : '')">
+          No cuenta con registro
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+
+    <div style="margin-bottom: 10px;">
+        <button mat-stroked-button color="warn" (click)="guardarSeccion5Incompleta()">Guardado Parcial</button>
+      </div>
+      
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+         5.17 sobre la afiliación de los adolescentes a los seguros de salud:
+        <span class="text-danger">*</span>
+      </label><br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="1">Tipo de Seguro de Salud</th>
+            <th rowspan="1">Cantidad de adolescentes afiliados</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              SIS
+            </td>
+            <td>
+            <input
+              type="number" class="form-control" formControlName="p5_17_a"
+              (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p5_17_a')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              ESSALUD
+            </td>
+            <td>
+            <input
+              type="number" class="form-control" formControlName="p5_17_b"
+              (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p5_17_b')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Seguro Privado
+            </td>
+            <td>
+            <input
+              type="number" class="form-control" formControlName="p5_17_c"
+              (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p5_17_c')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Sanidad PNP
+            </td>
+            <td>
+            <input
+              type="number" class="form-control" formControlName="p5_17_d"
+              (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p5_17_d')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              No cuentan con seguro
+            </td>
+            <td>
+            <input
+              type="number" class="form-control" formControlName="p5_17_e"
+              (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p5_17_e')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Otro
+            </td>
+            <td>
+            <input
+              type="number" class="form-control" formControlName="p5_17_f"
+              (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p5_17_f')"/>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              Total
+            </td>
+            <td>
+            <input
+              type="number" class="form-control" formControlName="p5_17_total"
+              (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p5_17_total')" readonly/>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  
+      
+
+    <div class="d-flex justify-content-between mt-3">
+ 
+      <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha5Form.invalid">
+        Validar Sección 5
+      </button>
+    </div>
+      <div>
+        <button mat-flat-button color="primary" type="submit" [disabled]="ficha5Form.invalid">
+          Guardar sección Completa
+        </button>
+      </div>
+    </div>
+  </form>
+  

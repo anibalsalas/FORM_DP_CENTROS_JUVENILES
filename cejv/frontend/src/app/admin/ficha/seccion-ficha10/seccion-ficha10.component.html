@@ -1,0 +1,171 @@
+<form [formGroup]="ficha10Form" (ngSubmit)="guardarSeccion10()">
+
+
+
+
+  <div class="alert alert-secondary" role="alert">
+    <b>Identificación de Necesidades de Inversión para el mejoramiento de los servicios</b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        10.1. ¿Se ha evaluado o identificado inversiones necesarias para la mejora de los servicios del CJDR?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p10_1" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No -> (pase a la siguiente sección)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        10.2. De haber respondido sí a la pregunta anterior, ¿De qué tipo?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p10_2_a"
+          [checked]="ficha10Form.get('p10_2_a')?.value === 'S'"
+          (change)="ficha10Form.get('p10_2_a')?.setValue($event.checked ? 'S' : '')">
+          Mejora
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p10_2_b"
+          [checked]="ficha10Form.get('p10_2_b')?.value === 'S'"
+          (change)="ficha10Form.get('p10_2_b')?.setValue($event.checked ? 'S' : '')">
+          Ampliación
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p10_2_c"
+          [checked]="ficha10Form.get('p10_2_c')?.value === 'S'"
+          (change)="ficha10Form.get('p10_2_c')?.setValue($event.checked ? 'S' : '')">
+          Creación
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p10_2_d"
+          [checked]="ficha10Form.get('p10_2_d')?.value === 'S'"
+          (change)="ficha10Form.get('p10_2_d')?.setValue($event.checked ? 'S' : '')">
+          Recuperación
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p10_2_e"
+          [checked]="ficha10Form.get('p10_2_e')?.value === 'S'"
+          (change)="ficha10Form.get('p10_2_e')?.setValue($event.checked ? 'S' : '')">
+          Otro
+        </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p10_2_e_detalle" maxlength="499" (input)="validarLongitudMaxima('p10_2_e_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        10.3. De haber marcado alguna opción en la pregunta anterior, ¿Planteó alguna propuesta de inversión?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p10_3" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No -> (pase a la siguiente sección)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+
+  <div class="row g-3 p-3">
+    <div class="col-12">
+      <label class="form-label fw-bold">
+        10.4. Liste las iniciativas de proyectos presentados por el CJDR a la Dirección Ejecutiva del PRONACEJ en los últimos 12 meses:
+        <span class="text-danger">*</span>
+      </label>
+    </div>
+    <div class="row align-items-center">
+      <div class="col-md-12" style="margin-bottom: 1px;">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>1.</mat-label>
+          <input matInput formControlName="p10_4_1" maxlength="499" (input)="validarLongitudMaxima('p10_4_1', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>2.</mat-label>
+          <input matInput formControlName="p10_4_2" maxlength="499" (input)="validarLongitudMaxima('p10_4_2', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>3.</mat-label>
+          <input matInput formControlName="p10_4_3" maxlength="499" (input)="validarLongitudMaxima('p10_4_3', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>4.</mat-label>
+          <input matInput formControlName="p10_4_4" maxlength="499" (input)="validarLongitudMaxima('p10_4_4', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>5.</mat-label>
+          <input matInput formControlName="p10_4_5" maxlength="499" (input)="validarLongitudMaxima('p10_4_5', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>6.</mat-label>
+          <input matInput formControlName="p10_4_6" maxlength="499" (input)="validarLongitudMaxima('p10_4_6', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>7.</mat-label>
+          <input matInput formControlName="p10_4_7" maxlength="499" (input)="validarLongitudMaxima('p10_4_7', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>8.</mat-label>
+          <input matInput formControlName="p10_4_8" maxlength="499" (input)="validarLongitudMaxima('p10_4_8', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>9.</mat-label>
+          <input matInput formControlName="p10_4_9" maxlength="499" (input)="validarLongitudMaxima('p10_4_9', 499)" />
+        </mat-form-field>
+      </div>
+      <div class="col-md-12">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>10.</mat-label>
+          <input matInput formControlName="p10_4_10" maxlength="499" (input)="validarLongitudMaxima('p10_4_10', 499)" />
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+      <div class="d-flex justify-content-between mt-3">
+        <div>
+          <button mat-stroked-button color="warn" (click)="guardarSeccion10Incompleta()">Guardado Parcial</button>
+        </div>
+          <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha10Form.invalid">
+        Validar Sección 10
+      </button>
+    </div>
+        <div>
+          <button mat-flat-button color="primary" type="submit" [disabled]="ficha10Form.invalid">
+            Guardar sección Completa
+          </button>
+        </div>
+      </div>
+  </form>
+  

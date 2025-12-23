@@ -1,0 +1,324 @@
+<form [formGroup]="ficha1Form" (ngSubmit)="guardarSeccion1()" class="form-seccion1">
+
+              <div class="row g-3 p-3">
+                <div class="col-md-12">
+                  <label class="form-label fw-bold">
+                  1.1. Indicar para el CJDR la población actual según edad por situación jurídica.               
+                <span class="text-danger">*</span>
+                  </label><br>
+                
+                                    
+                    <div class="table-responsive">
+                    <table class="table table-bordered text-center align-middle">
+                      <thead class="table-primary">
+                        <tr>
+                          <th rowspan="2">Edad en años cumplidos</th>
+                          <th colspan="2">2025</th>
+                          <th rowspan="2">Total</th>
+                        </tr>
+                        <tr>
+                          <th>Sentenciados</th>
+                          <th>Procesados</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let edad of [14,15,16,17,18,19,20,21,22,23,24,25,26,27]">
+                          <td>{{ edad }}</td>
+                          <td><input type="number" class="form-control"  maxlength="5"  (input)="limitarDigitos($event, 5)" [formControlName]="'p1_1_' + edad + '_a'"  min="0" max="99999"  (input)="formatearNumero($event)"  (keydown)="permitirSoloNumeros($event)" required></td>
+                          <td><input type="number" class="form-control"  maxlength="5"  (input)="limitarDigitos($event, 5)"  [formControlName]="'p1_1_' + edad + '_b'"  min="0" max="99999"  (input)="formatearNumero($event)"  (keydown)="permitirSoloNumeros($event)" required></td>
+                          <td><input type="number" class="form-control"  readonly  [formControlName]="'p1_1_total_' + edad"></td>
+                        </tr>
+                        <tr class="table-secondary">
+                          <td><strong>Total</strong></td>
+                          <td><input type="number" class="form-control" readonly   formControlName="p1_1_total_a"></td>
+                          <td><input type="number" class="form-control" readonly formControlName="p1_1_total_b"></td>
+                          <td><input type="number" class="form-control" readonly  formControlName="p1_1_total_total"></td>
+                        </tr>
+                        <tr class="table-primary">
+                          <td colspan="3"><strong>Capacidad de albergue</strong></td>
+                          <td><input type="number" class="form-control"  (input)="limitarDigitos($event, 7)"  formControlName="p1_1_capacidad"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                </div>
+              </div>
+
+
+
+  <div class="row g-3 p-3">
+              <div class="col-md-12">
+                <label class="form-label fw-bold">COMENTARIOS</label>
+                <textarea class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p1_1_comentario" maxlength="1000"
+                  placeholder="Máx. 1000 caracteres">
+                </textarea>
+                
+              </div>
+            </div>
+
+
+
+               <div class="row g-3 p-3">
+
+                <div class="col-md-12">
+                  <label class="form-label fw-bold">
+                    1.2	Indicar para el CJDR la población actual de grupos vulnerables.               
+                    <span class="text-danger">*</span>
+                  </label><br>
+                
+                                    
+                    <div class="table-responsive">
+                      <table class="table table-bordered align-middle text-center">
+                        <thead class="table-primary">
+                          <tr>
+                            <th class="text-start">Grupo vulnerable</th>
+                            <th>Total</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td class="text-start">1.2.1 Extranjeros/as</td>
+                            <td>
+                              <input type="number" maxlength="5" (input)="limitarDigitos($event, 5)"  class="form-control" formControlName="p1_2_1_total"  min="0" max="99999"  (input)="formatearNumero($event)"  (keydown)="permitirSoloNumeros($event)" >
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="text-start">1.2.2 Población indígena</td>
+                            <td>
+                              <input type="number" maxlength="5" (input)="limitarDigitos($event, 5)"   class="form-control" formControlName="p1_2_2_total"  min="0" max="99999"  (input)="formatearNumero($event)"  (keydown)="permitirSoloNumeros($event)">
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="text-start">1.2.3 Población afroperuana</td>
+                            <td>
+                              <input type="number" maxlength="5" (input)="limitarDigitos($event, 5)"  class="form-control" formControlName="p1_2_3_total"  min="0" max="99999"  (input)="formatearNumero($event)"  (keydown)="permitirSoloNumeros($event)">
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="text-start">1.2.4 Población con discapacidad</td>
+                            <td>
+                              <input type="number" maxlength="5" (input)="limitarDigitos($event, 5)"  class="form-control" formControlName="p1_2_4_total"  min="0" max="99999"  (input)="formatearNumero($event)"  (keydown)="permitirSoloNumeros($event)">
+                            </td>
+                          </tr>
+                          <tr >
+                            <td class="text-start">1.2.5 Población LGTBI</td>
+                            <td>
+                              <input type="number" maxlength="5" (input)="limitarDigitos($event, 5)"  class="form-control" formControlName="p1_2_5_total"  min="0" max="99999"  (input)="formatearNumero($event)"  (keydown)="permitirSoloNumeros($event)">
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+
+                </div>
+              </div>
+
+
+
+            <div class="row g-3 p-3">
+              <div class="col-md-12">
+                <label class="form-label fw-bold">COMENTARIOS</label>
+                <textarea class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p1_2_comentarios" maxlength="1000"
+                  placeholder="Máx. 1000 caracteres">
+                </textarea>
+                
+              </div>
+            </div>
+
+
+  
+
+
+   <div class="row g-3 p-3">
+    <div class="col-md-12">
+        <label class="form-label fw-bold">
+            TRANSFERENCIA DE LOS CENTROS JUVENILES DE DIAGNÓSTICO Y REHABILITACIÓN AL PRONACEJ
+            <span class="text-danger">*</span>
+        </label>
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        <th rowspan="2">Aspecto</th>
+                        <th colspan="2">1.3 ¿Se realizaron mejoras?</th>
+                        <th rowspan="2">1.4 Especifique las mejoras</th>
+                        <th colspan="5">1.5 ¿Por qué no se realizaron mejoras?</th>
+                    </tr>
+                    <tr>
+                        <th>Sí</th>
+                        <th>No</th>
+                        <th>No lo requiere</th>
+                        <th>Falta presupuesto</th>
+                        <th>Desconoce</th>
+                        <th>Otro</th>
+                        <th>Especificar (Otro)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Fila A: Infraestructura -->
+                    <tr>
+                        <td style="text-align: left;">a. Infraestructura</td>
+                        <td colspan="2">
+                            <mat-radio-group formControlName="a_p1_3">
+                                <mat-radio-button value="S">Sí</mat-radio-button>
+                                <mat-radio-button value="N">No</mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                        <td>  <mat-form-field appearance="outline" class="w-100"> <input matInput formControlName="a_p1_4" maxlength="499" (input)="validarLongitudMaxima('a_p1_4', 499)"></mat-form-field></td>
+                        <td colspan="4">
+                            <mat-radio-group formControlName="a_p1_5" class="d-flex justify-content-around">
+                                <mat-radio-button value="A"></mat-radio-button>
+                                <mat-radio-button value="B"></mat-radio-button>
+                                <mat-radio-button value="C"></mat-radio-button>
+                                <mat-radio-button value="D"></mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                        <td>
+                        <mat-form-field appearance="outline" class="w-100">
+                            <input matInput formControlName="a_p1_5_detalle" maxlength="1000" (input)="validarLongitudMaxima('a_p1_5_detalle', 1000)">
+                          </mat-form-field>
+                        
+                        </td>
+                    </tr>
+                    <!-- Fila B: Personal administrativo -->
+                    <tr>
+                        <td style="text-align: left;">b. Personal administrativo</td>
+                        <td colspan="2">
+                            <mat-radio-group formControlName="b_p1_3">
+                                <mat-radio-button value="S">Sí</mat-radio-button>
+                                <mat-radio-button value="N">No</mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                        <td><mat-form-field appearance="outline" class="w-100"><input matInput formControlName="b_p1_4" maxlength="499"  (input)="validarLongitudMaxima('b_p1_4', 499)"></mat-form-field></td>
+                        <td colspan="4">
+                            <mat-radio-group formControlName="b_p1_5" class="d-flex justify-content-around">
+                                <mat-radio-button value="A"></mat-radio-button>
+                                <mat-radio-button value="B"></mat-radio-button>
+                                <mat-radio-button value="C"></mat-radio-button>
+                                <mat-radio-button value="D"></mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                        <td>
+                          <mat-form-field appearance="outline" class="w-100">
+                            <input matInput formControlName="b_p1_5_detalle" maxlength="1000" (input)="validarLongitudMaxima('b_p1_5_detalle', 1000)">
+                          </mat-form-field>
+                        </td>
+                    </tr>
+                    <!-- Fila C: Educadores sociales -->
+                    <tr>
+                        <td style="text-align: left;">c. Educadores sociales</td>
+                        <td colspan="2">
+                            <mat-radio-group formControlName="c_p1_3">
+                                <mat-radio-button value="S">Sí</mat-radio-button>
+                                <mat-radio-button value="N">No</mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                        <td><mat-form-field appearance="outline" class="w-100"><input matInput formControlName="c_p1_4" maxlength="499" (input)="validarLongitudMaxima('c_p1_4', 499)"></mat-form-field></td>
+                        
+                        <td colspan="4">
+                            <mat-radio-group formControlName="c_p1_5" class="d-flex justify-content-around">
+                                <mat-radio-button value="A"></mat-radio-button>
+                                <mat-radio-button value="B"></mat-radio-button>
+                                <mat-radio-button value="C"></mat-radio-button>
+                                <mat-radio-button value="D"></mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                        <td>
+                          <mat-form-field appearance="outline" class="w-100">
+                            <input matInput formControlName="c_p1_5_detalle" maxlength="1000" (input)="validarLongitudMaxima('c_p1_5_detalle', 1000)">
+                          </mat-form-field>
+                        </td>
+                    </tr>
+                    <!-- Fila D: Personal de seguridad -->
+                    <tr>
+                        <td style="text-align: left;">d. Personal de seguridad</td>
+                        <td colspan="2">
+                            <mat-radio-group formControlName="d_p1_3">
+                                <mat-radio-button value="S">Sí</mat-radio-button>
+                                <mat-radio-button value="N">No</mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                        <td><mat-form-field appearance="outline" class="w-100"><input matInput formControlName="d_p1_4" maxlength="499" (input)="validarLongitudMaxima('d_p1_4', 499)"></mat-form-field></td>
+                        <td colspan="4">
+                            <mat-radio-group formControlName="d_p1_5" class="d-flex justify-content-around">
+                                <mat-radio-button value="A"></mat-radio-button>
+                                <mat-radio-button value="B"></mat-radio-button>
+                                <mat-radio-button value="C"></mat-radio-button>
+                                <mat-radio-button value="D"></mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                          <td>
+                          <mat-form-field appearance="outline" class="w-100">
+                            <input matInput formControlName="d_p1_5_detalle" maxlength="1000" (input)="validarLongitudMaxima('d_p1_5_detalle', 1000)">
+                          </mat-form-field>
+                        </td>
+
+                      </tr>
+                    <!-- Fila E: Gestión -->
+                    <tr>
+                        <td style="text-align: left;">e. Gestión</td>
+                        <td colspan="2">
+                            <mat-radio-group formControlName="e_p1_3">
+                                <mat-radio-button value="S">Sí</mat-radio-button>
+                                <mat-radio-button value="N">No</mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                        <td><mat-form-field appearance="outline" class="w-100"><input matInput formControlName="e_p1_4" maxlength="499" (input)="validarLongitudMaxima('e_p1_4', 499)"></mat-form-field></td>
+                        <td colspan="4">
+                            <mat-radio-group formControlName="e_p1_5" class="d-flex justify-content-around">
+                                <mat-radio-button value="A"></mat-radio-button>
+                                <mat-radio-button value="B"></mat-radio-button>
+                                <mat-radio-button value="C"></mat-radio-button>
+                                <mat-radio-button value="D"></mat-radio-button>
+                            </mat-radio-group>
+                        </td>
+                          <td>
+                            <mat-form-field appearance="outline" class="w-100">
+                              <input matInput formControlName="e_p1_5_detalle" maxlength="1000"
+                                (input)="validarLongitudMaxima('e_p1_5_detalle', 1000)">
+                              </mat-form-field>
+                          </td>
+                      </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">COMENTARIOS</label>
+      <textarea class="form-control" rows="4" (input)="limitarDigitosTextareaa($event, 1000)"  formControlName="aspectos_comentarios" maxlength="1000"
+                placeholder="Máx. 1000 caracteres">
+                </textarea>
+    </div>
+  </div>
+
+
+
+
+<div class="d-flex justify-content-between mt-3">
+  <div>
+    <button mat-stroked-button class="btn-guardar-incompleto" (click)="guardarSeccion1Incompleta()">
+      Guardado Parcial
+    </button>
+  </div>
+
+<button mat-stroked-button type="button"  *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha1Form.invalid">
+  Validar Sección 1
+</button>
+
+  <div>
+    <button mat-flat-button color="primary" type="submit" [disabled]="ficha1Form.invalid">
+      Guardar sección Completa
+    </button>
+  </div>
+
+
+
+</div>
+
+
+</form>

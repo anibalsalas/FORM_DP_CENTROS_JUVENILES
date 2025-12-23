@@ -1,0 +1,109 @@
+<h2 mat-dialog-title>
+    {{ data?.id29 ? 'Actualizar Servicios Higiénicos' : 'Agregar Servicios Higiénicos' }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="serviciosForm">
+
+    <mat-form-field class="w-100">
+      <mat-label>1. Terreno</mat-label>
+      <mat-select formControlName="idTerreno" (selectionChange)="actualizarTerrenoCodigo($event)">
+        <mat-option *ngFor="let terreno of terrenos" [value]="terreno.idTerreno">
+          {{ terreno.codigo }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+<input type="hidden" name="terrenoCodigo" formControlName="terrenoCodigo" />
+
+
+       <mat-form-field class="w-100">
+      <mat-label>2. Código de Edificación</mat-label>
+      <mat-select formControlName="edifica">
+        <mat-option *ngFor="let codigo of codigosEdificacion" [value]="codigo">
+          {{ codigo }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="campoInvalido('edifica')">Campo obligatorio</mat-error>
+    </mat-form-field>
+    
+    <hr>
+    <p style="font-size: 0.9rem; background-color:rgb(87, 152, 192); color: azure; align-items: center; text-align: center;" class="mat-h3 mt-3">Cuestionario de Servicios Higiénicos</p>
+
+    <label class="form-label fw-bold">¿Están conectados a la red pública de desagüe?</label>
+    <mat-radio-group formControlName="p1" class="d-flex gap-3 mb-3">
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+
+
+    <mat-form-field class="w-100">
+      <mat-label>Si fue No, indique la red de conexión (Ver Tabla 1)</mat-label>
+      <mat-select formControlName="p2">
+        <mat-option value="1">1. Letrina</mat-option>
+        <mat-option value="2">2. Pozo séptico, tanque séptico o biodigestor</mat-option>
+        <mat-option value="2">3. Pozo ciego o negro</mat-option>
+        <mat-option value="2">4. Río, acequia, canal o similar</mat-option>
+        <mat-option value="2">5. Campo abierto o al aire libre</mat-option>
+        <mat-option value="2">6. Otro</mat-option>
+      </mat-select>
+      <mat-error *ngIf="serviciosForm.get('p2')?.hasError('required')">Campo obligatorio</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="w-100">
+      <mat-label>En caso de inconvenientes, describa</mat-label>
+      <textarea matInput formControlName="p3" cdkTextareaAutosize cdkAutosizeMinRows="2"></textarea>
+    </mat-form-field>
+
+    <mat-form-field class="w-100">
+      <mat-label>Nº de servicios higiénicos disponibles</mat-label>
+                              <input matInput 
+                                formControlName="p4"
+                                type="number" 
+                                (input)="limitarDigitosGenerico($event, 'p4', 3)"
+                               >
+      <mat-error *ngIf="serviciosForm.get('p4')?.hasError('required')">Campo obligatorio</mat-error>
+      <mat-error *ngIf="serviciosForm.get('p4')?.hasError('min')">El valor no puede ser negativo</mat-error>
+    </mat-form-field>
+
+    <label class="form-label fw-bold">¿Se garantiza suministro constante de agua potable?</label>
+    <mat-radio-group formControlName="p5" class="d-flex gap-3 mb-3">
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+
+    <label class="form-label fw-bold">¿Están distribuidos adecuadamente?</label>
+    <mat-radio-group formControlName="p6" class="d-flex gap-3 mb-3">
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    
+    <label class="form-label fw-bold">¿Están diferenciados para hombres y mujeres?</label>
+    <mat-radio-group formControlName="p7" class="d-flex gap-3 mb-3">
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+
+    <mat-form-field class="w-100">
+      <mat-label>Frecuencia de limpieza y mantenimiento</mat-label>
+      <mat-select formControlName="p8">
+        <mat-option value="1">Diario</mat-option>
+        <mat-option value="2">Interdiario</mat-option>
+        <mat-option value="3">Semanal</mat-option>
+      </mat-select>
+      <mat-error *ngIf="serviciosForm.get('p8')?.hasError('required')">Campo obligatorio</mat-error>
+    </mat-form-field>
+
+    <label class="form-label fw-bold">¿Tienen sistemas de ventilación adecuados?</label>
+    <mat-radio-group formControlName="p9" class="d-flex gap-3 mb-3">
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions >
+  <button mat-button (click)="cerrar()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

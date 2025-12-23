@@ -1,0 +1,3239 @@
+<form [formGroup]="ficha2Form" (ngSubmit)="guardarSeccion2()">
+
+  
+  <div class="row g-3">
+    <label class="form-label fw-bold">
+      2.1. A continuación, por cada terreno que conforma la institución, proporcione la siguiente información:
+      <span class="text-danger">*</span>
+    </label>
+  
+    <div class="row g-3">
+      <div class="col-md-4">
+        <button class="btn btn-primary mt-3" type="button" data-bs-toggle="modal" data-bs-target="#modalAgregarTerreno"
+          (click)="abrirModalTerreno()">
+          Agregar terreno
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabla dentro del formulario reactivo -->
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle text-center">
+        <thead class="table-primary" style="font-size:0.8rem;">
+          <tr>
+            <th rowspan="2">Editar</th>
+            <th rowspan="2">1. Terreno (Indicar código único por cada terreno)</th>
+            <th rowspan="2">2. Condición de tenencia</th>
+            <th rowspan="2"> Otra Condición de tenencia </th>
+            <th colspan="2">3.1 El terreno cuenta con saneamiento físico legal</th>
+            <th colspan="2">3.2 Si cuenta con Saneamiento físico legal</th>
+            <th colspan="3">3.3 No cuenta con saneamiento físico legal</th>
+            <th rowspan="2">4. ¿El terreno es para uso exclusivo del CJDR ?</th>
+            <th rowspan="2">5. Área total (m2)</th>
+            <th rowspan="2">6. Área techada (m2)</th>
+            <th rowspan="2">7. Área disponible para ocupar o construir (m2)</th>
+             <th rowspan="2">Eliminar</th>
+          </tr>
+          <tr>
+            <th>Sí</th>
+            <th>No</th>
+            <th>a. ¿Quién es el propietario?</th>
+            <th>b. ¿Inscrito en SUNARP?</th>
+            <th>a. ¿Tipo de documento de posesión?</th>
+            <th>Otro Tipo de documento de posesión</th>
+            <th>b. ¿Con plano?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let terreno of terrenos">
+             <td>
+                    <button mat-icon-button style="color: #4a88da;" type="button" (click)="editarTerreno(terreno)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                  
+                </td>
+            <td>{{ terreno.codigo }}</td>
+            <td>{{ terreno.condicion }}</td>
+             <td>{{ terreno.condicionOtro }}</td>
+            <td>{{ terreno.saneamientoLegal === 'S' ? 'X' : '' }}</td>
+            <td>{{ terreno.saneamientoLegal === 'S' ? '' : 'X' }}</td>
+            <td>{{ terreno.propietario }}</td>
+            <td>
+                {{  terreno.inscritoSunarp === 'S'
+                      ? 'Sí'
+                      : terreno.inscritoSunarp === 'N'
+                        ? 'No'
+                        : ''   }}
+            </td>
+            <td>{{ terreno.tipoDocumento }}</td>
+             <td>{{ terreno.tipoDocumentoOtro }}</td>
+             <td>
+                {{
+                    terreno.cuentaPlano === 'S'
+                      ? 'Sí'
+                      : terreno.cuentaPlano === 'N'
+                        ? 'No'
+                        : ''
+                  }}
+             </td>
+            <td>
+               {{  terreno.usoExclusivo === 'S'
+                      ? 'Sí'
+                      : terreno.usoExclusivo === 'N'
+                        ? 'No'
+                        : ''   }}
+            </td>
+            <td>{{ terreno.areaTotal }}</td>
+            <td>{{ terreno.areaTechada }}</td>
+            <td>{{ terreno.areaDisponible }}</td>
+        
+      <td>
+                   
+                    <button mat-icon-button style="color: #d30000;" type="button" (click)="eliminarTerreno(terreno)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </td>
+
+             
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+  </div>
+            
+<!-- Totales por Terreno (2.1) -->
+<div class="row g-3 mt-2" *ngIf="codigosTerreno.length">
+  <div class="col-12">
+    <label class="form-label fw-bold">Totales de área techada por terreno (m²)</label>
+  </div>
+
+  <div class="col-md-3" *ngFor="let cod of codigosTerreno">
+    <div class="input-group">
+      <span class="input-group-text">{{ cod }}</span>
+      <!-- input numérico, acepta decimales y 0 -->
+
+
+        <!-- <input
+          type="number"
+          class="form-control text-end"
+          attr.aria-label="Área techada total del terreno {{ cod }}"
+          [value]="getTotalAreaTechadaTerrenos(cod)"
+          step="0.01"
+          min="0"
+          readonly> -->
+
+          <input
+            type="number"
+            class="form-control text-end"
+            [attr.aria-label]="'Área techada total del terreno ' + cod"
+            [value]="getTotalAreaTechadaTerrenos(cod)"
+            step="0.01"
+            min="0"
+            readonly>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+  <div class="row mt-4">
+  <label class="form-label fw-bold">
+    2.2. A continuación, por cada edificación techada que conforma la institución, proporcione la siguiente información:
+          El número de terrenos debe ser igual a declarado en el cuadro anterior. 
+
+    <span class="text-danger">*</span>
+  </label>
+
+  <div class="row mb-2">
+    <div class="col-md-4">
+      <button
+        class="btn btn-primary mt-3"
+        type="button"
+        (click)="abrirModalEdificacion()">
+        Agregar edificación
+      </button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle text-center">
+      <thead class="table-primary align-middle" style="font-size:0.8rem;">
+        <tr>
+          <th rowspan="2">Editar</th>
+          <th rowspan="2">1. Terreno <br /><small>(Indicar código único por cada terreno)</small></th>
+          <th rowspan="2">2. Edificación <br /><small>(Indicar código único por cada edificación)</small></th>
+          <th rowspan="2">3. Estado de la edificación <br /><small>(Ver tabla 4 y escribir el código)</small></th>
+          <th rowspan="2">4. ¿En qué año se construyó la edificación?</th>
+          <th rowspan="2">5. Área techada <br />(en m2)</th>
+          <th rowspan="2">6. Número de pisos de la edificación <br /><small>(Si solo tiene un piso pase a 8)</small></th>
+          <th colspan="2">7. Escaleras cumplen con especificaciones técnicas</th>
+          <th colspan="2">8. ¿Cuenta con rampas de acceso para PcD?</th>
+          <th colspan="2">9. Si respondió Sí a la pregunta 8, ¿las rampas cumplen especificaciones técnicas?</th>
+          <th rowspan="2">Eliminar</th>
+        </tr>
+        <tr>
+          <th>Sí</th>
+          <th>No</th>
+          <th>Sí (Pase a 9.)</th>
+          <th>No (Pase a la siguiente fila)</th>
+          <th>Sí</th>
+          <th>No</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let edificacion of edificaciones22">
+           <td>
+            <button mat-icon-button  style="color: #4a88da;" type="button" (click)="actualizarTerrenoE(edificacion)">
+              <mat-icon>edit</mat-icon>
+            </button></td>
+          <td>{{ edificacion.terrenoCodigo }}</td>
+          <td>{{ edificacion.edifica }}</td>
+          <td>{{ edificacion.estado }}</td>
+          <td>{{ edificacion.anio }}</td>
+          <td>{{ edificacion.areaTechada }}</td>
+          <td>{{ edificacion.npisos }}</td>
+
+          <td>{{ edificacion.p7 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p7 === 'N' ? 'X' : '' }}</td>
+
+          <td>{{ edificacion.p8 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p8 === 'N' ? 'X' : '' }}</td>
+
+          <td>{{ edificacion.p9 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p9 === 'N' ? 'X' : '' }}</td>
+
+          <td>
+            <button mat-icon-button color="warn" style="color:#d30000;"  type="button" (click)="eliminarEdificacion(edificacion)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+  
+<!-- Totales por Terreno en Edificaciones (2.2) -->
+<div class="row g-3 mt-2" *ngIf="codigosTerrenoEnEdificaciones.length">
+  <div class="col-12">
+    <label class="form-label fw-bold">Totales de área techada por terreno (m²) - Edificaciones</label>
+  </div>
+
+  <div class="col-md-3" *ngFor="let cod of codigosTerrenoEnEdificaciones">
+    <div class="input-group">
+      <span class="input-group-text">{{ cod }}</span>
+  
+
+
+               <input
+                  type="number"
+                  class="form-control text-end"
+                  [attr.aria-label]="'Área techada total en edificaciones del terreno ' + cod"
+                  [value]="getTotalAreaTechadaEdificaciones(cod)"
+                  step="0.01"
+                  min="0"
+                  readonly>
+
+    </div>
+  </div>
+</div>
+
+
+
+ <div class="col-12 mt-2" id="bloque-errores-edificaciones" *ngIf="hasConflictos()">
+    <div class="nota-error">
+      <strong>⛔ Corrección obligatoria:</strong> los totales de <em>Área techada (m²) - Edificaciones</em>
+      no deben ser mayores que los totales de <em>Área techada (m²) - Terrenos</em>.
+      Ajusta las áreas en las edificaciones o actualiza el área del terreno.
+    </div>
+
+    <ul class="nota-error mb-0">
+      <li *ngFor="let c of conflictosArea">
+        <strong>{{ c.codigo }}</strong> supera al total del terreno
+        (<span class="mono">edif: {{ c.edific }}</span> &gt;
+         <span class="mono">terr: {{ c.terreno }}</span>; exceso: {{ c.diff }} m²)
+      </li>
+    </ul>
+  </div>
+
+
+
+
+<div class="row g-3">
+  <label class="form-label fw-bold">
+    2.3. (Continuación…) 
+    <span class="text-danger">*</span>
+  </label>
+<!-- 
+
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle text-center">
+      <thead class="table-primary align-middle" style="font-size:0.8rem;">
+        <tr>
+          <th rowspan="2">1. Terreno <br /><small>(Indicar código único por cada terreno)</small></th>
+          <th rowspan="2">2. Edificación <br /><small>(Indicar código único por cada edificación)</small></th>
+          <th rowspan="2">10. ¿Cuál es el material de mayor proporción utilizado en la construcción de las paredes? <br /><small>(Ver Tabla 5  y escriba el código)</small></th>
+          <th rowspan="2">11. ¿Cuál es el estado actual de conservación? <br /><small>(Ver Tabla 8  y escriba el código)</small> </th>
+          <th rowspan="2">12. ¿Cuál es el material de mayor proporción utilizado en la construcción de los techos?<br />(Ver Tabla 6 y escriba el código)</th>
+          <th rowspan="2">13. ¿Cuál es el estado actual de conservación?<br /><small>(Ver Tabla 8 y escriba el código)</small></th>
+
+          <th colspan="2">14. ¿Los techos (azotea) cuentan con impermeabilización y/o protección a la estructura conforme al Reglamento Nacional de Edificaciones (RNE).? (Marque con una "X")</th>
+          <th colspan="2">15. ¿Los techos (azotea) de la edificación cuentan con un sistema de desfogue para aguas pluviales?
+            (Marque con una "X")
+          </th>
+          <th rowspan="2">16. ¿Cuál es el material de mayor proporción utilizado en la construcción de los pisos?
+              (Ver Tabla 7 y escriba el código)
+          </th>
+          <th rowspan="2">17. ¿Cuál es el estado promedio actual de conservación?
+            (Ver Tabla 8 y escriba el código)
+          </th>
+          <th rowspan="2">Acciones</th>
+        </tr>
+        <tr>
+          <th>Sí</th>
+          <th>No</th>
+          <th>Sí</th>
+          <th>No</th>
+         
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let edificacion of edificaciones23">
+          <td>{{ edificacion.terrenoCodigo }}</td>
+          <td>{{ edificacion.edifica }}</td>
+          <td>{{ edificacion.p10 }}</td>
+          <td>{{ edificacion.p11 }}</td>
+          <td>{{ edificacion.p12 }}</td>
+          <td>{{ edificacion.p13 }}</td>
+          
+        <td>{{ edificacion.p14 === 'S' ? 'X' : '' }}</td>
+        <td>{{ edificacion.p14 === 'N' ? 'X' : '' }}</td>
+
+        <td>{{ edificacion.p15 === 'S' ? 'X' : '' }}</td>
+        <td>{{ edificacion.p15 === 'N' ? 'X' : '' }}</td>
+
+           <td>{{ edificacion.p16 }}</td>
+          <td>{{ edificacion.p17 }}</td>
+          <td>
+            <button mat-icon-button color="primary" type="button" (click)="actualizarTerrenoE3(edificacion)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" type="button" (click)="eliminarEdificacion3(edificacion)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div> -->
+
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle text-center">
+      <thead class="table-primary align-middle" style="font-size:0.8rem;">
+        <tr>
+          <th rowspan="2">Acciones (Agregar / Actualizar)</th>
+          <th rowspan="2">1. Terreno <br /><small>(Indicar código único por cada terreno)</small></th>
+          <th rowspan="2">2. Edificación <br /><small>(Indicar código único por cada edificación)</small></th>
+          <th rowspan="2">10. ¿Cuál es el material de mayor proporción utilizado en la construcción de las paredes? <br /><small>(Ver Tabla 5 y escriba el código)</small></th>
+           <th rowspan="2">10. Otros Materiales <br /></th>
+          <th rowspan="2">11. ¿Cuál es el estado actual de conservación? <br /><small>(Ver Tabla 8 y escriba el código)</small></th>
+          <th rowspan="2">12. ¿Cuál es el material de mayor proporción utilizado en la construcción de los techos?<br />(Ver Tabla 6 y escriba el código)</th>
+          <th rowspan="2">13. ¿Cuál es el estado actual de conservación?<br /><small>(Ver Tabla 8 y escriba el código)</small></th>
+          <th colspan="2">14. ¿Los techos (azotea) cuentan con impermeabilización y/o protección a la estructura conforme al Reglamento Nacional de Edificaciones (RNE).? (Marque con una "X")</th>
+          <th colspan="2">15. ¿Los techos (azotea) de la edificación cuentan con un sistema de desfogue para aguas pluviales? (Marque con una "X")</th>
+          <th rowspan="2">16. ¿Cuál es el material de mayor proporción utilizado en la construcción de los pisos? (Ver Tabla 7 y escriba el código)</th>
+          <th rowspan="2">17. ¿Cuál es el estado promedio actual de conservación? (Ver Tabla 8 y escriba el código)</th>
+
+          <th colspan="2">18. ¿La edificación cuenta con el Certificado de Inspección Técnica de Seguridad de Edificaciones (ITSE)? (Marque con una "X")</th>
+          <th colspan="4">19. ¿Cuál es el nivel de riesgo definido en el ITSE? (Marque con una "X")</th>
+          <th colspan="2">20. ¿La edificación se encuentra en riesgo de colapso o presenta riesgo estructural? (Marque con una "X")</th>
+          <th colspan="2">21. ¿Cuenta con un informe o certificado que diagnostica esta situación? (Marque con una "X")</th>
+          <th colspan="2">22. ¿El informe o certificado fue emitido por Defensa Civil? (Marque con una "X")</th>
+          <th rowspan="2">23. Certificado por Otro Organismo (Especifique)</th>
+
+          <th colspan="2">24. Señalización de seguridad? (Marque con "X")</th>
+          <th colspan="2">25. Alarmas y/o botones de emergencia? (Marque con "X")</th>
+          <th colspan="2">26. Luces de emergencia operativas? (Marque con "X")</th>
+          <th rowspan="2">27. ¿Cuántos más requiere? (Cantidad)</th>
+          <th colspan="2">28. Extintores operativos? (Marque con "X")</th>
+          <th rowspan="2">29. ¿Cuántos más requiere? (Cantidad)</th>
+          <th colspan="2">30. Gabinete contra incendios operativos? (Marque con "X")</th>
+          <th rowspan="2">31. ¿Cuántos más requiere? (Cantidad)</th>
+          <th colspan="2">32. Detectores de humo operativos? (Marque con "X")</th>
+          <th rowspan="2">33. ¿Cuántos más requiere? (Cantidad)</th>
+    
+        </tr>
+
+        <tr>
+          <th>Sí</th>
+          <th>No</th>
+          <th>Sí</th>
+          <th>No</th>
+
+          <th>Sí</th>
+          <th>No</th>
+          <th>Bajo</th>
+          <th>Medio</th>
+          <th>Alto</th>
+          <th>Muy alto</th>
+
+          <th>Sí</th>
+          <th>No</th>
+
+          <th>Sí</th>
+          <th>No</th>
+
+          <th>Sí</th>
+          <th>No</th>
+           <th>Sí</th><th>No</th> <th>Sí</th><th>No</th> <th>Sí</th><th>No</th> <th>Sí</th><th>No</th> <th>Sí</th><th>No</th> <th>Sí</th><th>No</th> 
+          </tr>
+      </thead>
+      
+      <tbody>
+        <tr *ngFor="let edificacion of edificaciones23">
+          <td>
+            <button mat-icon-button  style="color: #4a88da;" type="button" (click)="actualizarTerrenoE3(edificacion)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <!--button mat-icon-button color="warn" type="button" (click)="eliminarEdificacion3(edificacion)">
+              <mat-icon>delete</mat-icon>
+            </button-->
+          </td>
+          <td>{{ edificacion.terrenoCodigo }}</td>
+          <td>{{ edificacion.edifica }}</td>
+          <td>{{ edificacion.p10 }}</td>
+          <td>{{ edificacion.p10_otros }}</td>
+          <td>{{ edificacion.p11 }}</td>
+          <td>{{ edificacion.p12 }}</td>
+          <td>{{ edificacion.p13 }}</td>
+
+          <td>{{ edificacion.p14 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p14 === 'N' ? 'X' : '' }}</td>
+
+          <td>{{ edificacion.p15 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p15 === 'N' ? 'X' : '' }}</td>
+
+          <td>{{ edificacion.p16 }}</td>
+          <td>{{ edificacion.p17 }}</td>
+
+          <td>{{ edificacion.p18 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p18 === 'N' ? 'X' : '' }}</td>
+          
+          <td>{{ edificacion.p19 === 'B' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p19 === 'M' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p19 === 'A' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p19 === 'Y' ? 'X' : '' }}</td>
+          
+          <td>{{ edificacion.p20 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p20 === 'N' ? 'X' : '' }}</td>
+          
+          <td>{{ edificacion.p21 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p21 === 'N' ? 'X' : '' }}</td>
+
+          <td>{{ edificacion.p22 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p22 === 'N' ? 'X' : '' }}</td>
+
+          <td>{{ edificacion.p23 }}</td>
+
+          <td>{{ edificacion.p24 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p24 === 'N' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p25 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p25 === 'N' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p26 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p26 === 'N' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p27 }}</td>
+          <td>{{ edificacion.p28 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p28 === 'N' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p29 }}</td>
+          <td>{{ edificacion.p30 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p30 === 'N' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p31 }}</td>
+          <td>{{ edificacion.p32 === 'S' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p32 === 'N' ? 'X' : '' }}</td>
+          <td>{{ edificacion.p33 }}</td>
+          
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+
+<div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        2.6. A continuación, por cada ambiente que conforma la institución, proporcione la siguiente información:
+        Se deben usar los códigos de terrenos y edificaciones declarados en el cuadro anterior.
+        <span class="text-danger">*</span>
+      </label>
+      <br>
+      <div class="table-responsive">
+  <table class="table table-bordered text-center align-middle">
+    <thead class="table-primary">
+      <tr>
+      <th rowspan="2">Ambientes en edificaciones techadas</th>
+      <th rowspan="2">Cuenta con el ambiente(Sí, No)</th>
+      <th style="text-align: center" colspan="4">Si cuenta con el ambiente</th>
+    </tr>
+    <tr>
+      <th>Terreno(Indicar código del terreno donde se encuentra el ambiente)</th>
+      <th>Edificación (Indicar código de edificación)</th>
+      <th>Piso en el que se encuentra el ambiente</th>
+      <th>Se presenta hacinamiento (Sí, No, No aplica)</th>
+    </tr>
+    </thead>
+    <tbody>
+      <!-- Fila A -->
+      <tr style="text-align: left">
+        <td>a) Centro Administrativo</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_a_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_a_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+       <mat-form-field appearance="outline" class="w-50">
+          <mat-label>Edificación</mat-label>
+          <mat-select
+            [value]="ficha2Form.get('p2_6_a_c')?.value"
+            [compareWith]="compareEdifica" formControlName="p2_6_a_c"
+            (selectionChange)="onSelectEdifica('p2_6_a_c', $event.value)" >
+      
+            <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_a_c'] || []); trackBy: trackByValue"
+                        [value]="opcion">
+              {{ opcion }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+       
+
+      
+
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+              <input matInput type="number" min="0" formControlName="p2_6_a_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_a_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+          <mat-error *ngIf="campoInvalido('p2_6_a_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila B -->
+      <tr style="text-align: left">
+        <td>b) Sala de recepción y entrevista inicial</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_b_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+      
+
+ <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_b_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_b_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+            >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_b_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_b_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_b_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+
+
+
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad por piso en el que se encuentra el ambiente</mat-label>
+             <input matInput type="number" min="0" formControlName="p2_6_b_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_b_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_b_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila C -->
+      <tr style="text-align: left">
+        <td>c) Oficina del equipo técnico interdisciplinario</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_c_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+         <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_c_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_c_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+              >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_c_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_c_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_c_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+          
+            <input matInput type="number" min="0" formControlName="p2_6_c_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_c_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+          <mat-error *ngIf="campoInvalido('p2_6_c_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila D -->
+      <tr style="text-align: left">
+        <td>d) Salas de visita familiar y comunicación</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_d_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+<!-------->
+       <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_d_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_d_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_d_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_d_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_d_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+       
+            <input matInput type="number" min="0" formControlName="p2_6_d_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_d_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_d_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila E -->
+      <tr style="text-align: left">
+        <td>e) Espacios comunes con Radio, TV o de lectura</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_e_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+        
+<!-------->
+       <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_e_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_e_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_e_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_e_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_e_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+          
+            <input matInput type="number" min="0" formControlName="p2_6_e_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_e_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_e_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila F -->
+      <tr style="text-align: left">
+        <td>f) Área de llamadas telefónicas públicas o recepción de correspondencia</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_f_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+         <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_f_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_f_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_f_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_f_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_f_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+            <input matInput type="number" min="0" formControlName="p2_6_f_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_f_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_f_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila G -->
+      <tr style="text-align: left">
+        <td>g) Programa I: Inducción y diagnóstico</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_g_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+       
+      
+
+      <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_g_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_g_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+              >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_g_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_g_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_g_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+        
+            <input matInput type="number" min="0" formControlName="p2_6_g_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_g_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+           <mat-error *ngIf="campoInvalido('p2_6_g_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila H -->
+      <tr style="text-align: left">
+        <td>h) Programa II: Preparación para el cambio</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_h_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+      
+ 
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_h_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_h_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_h_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_h_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_h_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+        
+            <input matInput type="number" min="0" formControlName="p2_6_h_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_h_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+           <mat-error *ngIf="campoInvalido('p2_6_h_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila I -->
+      <tr style="text-align: left">
+        <td>i) Programa III: Desarrollo Personal y Social</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_i_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_i_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_i_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+              >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_i_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_i_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_i_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+       
+             <input matInput type="number" min="0" formControlName="p2_6_i_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  /> 
+             
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_i_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_i_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila J -->
+      <tr style="text-align: left">
+        <td>j) Programa IV: Autonomía e inserción</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_j_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+      
+
+
+
+
+<td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_j_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_j_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_j_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_j_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_j_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+          
+                        <input matInput type="number" min="0" formControlName="p2_6_j_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_j_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_j_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+
+<!-- Fila K -->
+      <tr style="text-align: left">
+        <td>k) Programa de Intervención Intensiva</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_k_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+      
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_k_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_k_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+              >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_k_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_k_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_k_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+        
+      <input matInput type="number" min="0" formControlName="p2_6_k_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_k_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_k_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila L -->
+      <tr style="text-align: left">
+        <td>l) Programa para el de Asistencia Post Internación</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_l_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+         <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_l_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_l_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+              >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_l_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_l_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_l_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+         
+            <input matInput type="number" min="0" formControlName="p2_6_l_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_l_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_l_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila M -->
+      <tr style="text-align: left">
+        <td>m) Dormitorios de los adolescentes</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_m_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_m_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_m_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+              >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_m_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_m_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_m_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+            
+         <input matInput type="number" min="0" formControlName="p2_6_m_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_m_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+           <mat-error *ngIf="campoInvalido('p2_6_m_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila N -->
+      <tr style="text-align: left">
+        <td>n) Control de seguridad o monitorización</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_n_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+        
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_n_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_n_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+              >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_n_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_n_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_n_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+      
+            <input matInput type="number" min="0" formControlName="p2_6_n_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_n_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+
+           <mat-error *ngIf="campoInvalido('p2_6_n_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila O -->
+      <tr style="text-align: left">
+        <td>o) Centro Educativo o aulas de clase para EBR o EBA</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_o_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_o_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_o_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_o_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_o_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_o_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+         
+
+       <input matInput type="number" min="0" formControlName="p2_6_o_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_o_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+           <mat-error *ngIf="campoInvalido('p2_6_o_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila P -->
+      <tr style="text-align: left">
+        <td>p) CETPRO o talleres de formación para el trabajo</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_p_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+ 
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_p_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_p_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+              >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_p_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_p_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_p_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+                   <input matInput type="number" min="0" formControlName="p2_6_p_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_p_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+           <mat-error *ngIf="campoInvalido('p2_6_p_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila Q -->
+      <tr style="text-align: left">
+        <td>q) Infraestructura de Salud</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_q_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_q_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_q_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_q_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_q_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_q_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+         
+           <input matInput type="number" min="0" formControlName="p2_6_q_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_q_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+          <mat-error *ngIf="campoInvalido('p2_6_q_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila R -->
+      <tr style="text-align: left">
+        <td>r) Servicio religioso</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_r_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+ 
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_r_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_r_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_r_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_r_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_r_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+    
+            <input matInput type="number" min="0" formControlName="p2_6_r_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_r_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+           <mat-error *ngIf="campoInvalido('p2_6_r_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila S -->
+      <tr style="text-align: left">
+        <td>s) Comedor o Cocina</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_s_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_s_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_s_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_s_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_s_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_s_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+      
+           <input matInput type="number" min="0" formControlName="p2_6_s_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_s_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+            <mat-error *ngIf="campoInvalido('p2_6_s_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila T -->
+      <tr style="text-align: left">
+        <td>t) Almacén o Logística</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_t_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+      
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_t_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_t_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_t_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_t_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_t_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+        
+           <input matInput type="number" min="0" formControlName="p2_6_t_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_t_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+             <mat-error *ngIf="campoInvalido('p2_6_t_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+      <!-- Fila V -->
+      <tr style="text-align: left">
+        <td>u) Espacios Recreativos o Culturales</td>
+        <td>
+          <mat-radio-group formControlName="p2_6_v_a">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+          </mat-radio-group>
+        </td>
+
+        <td style="text-align: center;">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Terreno</mat-label>
+            <mat-select formControlName="p2_6_v_b">
+              <mat-option *ngFor="let terreno of terrenos; trackBy: trackByCodigo" [value]="terreno.codigo">
+                {{ terreno.codigo }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </td>
+        
+        <td>
+          <mat-form-field appearance="outline" class="w-50">
+            <mat-label>Edificación</mat-label>
+            <mat-select formControlName="p2_6_v_c" (selectionChange)="d('UI seleccionó edificación:', $event.value)"
+             >
+              <mat-option *ngFor="let opcion of (opcionesEdificasMap['p2_6_v_c'] || []); trackBy: trackByValue"
+                [value]="opcion">
+                {{ opcion }}
+              </mat-option>
+            </mat-select>
+            <mat-hint *ngIf="!(opcionesEdificasMap['p2_6_v_c']?.length)"></mat-hint>
+            <mat-error *ngIf="campoInvalido('p2_6_v_c')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </td>
+
+
+        <td>
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cantidad</mat-label>
+           <input matInput type="number" min="0" formControlName="p2_6_v_d"  maxlength="1"   (input)="limitarDigitos($event, 1)"  />
+
+          </mat-form-field>
+        </td>
+        <td>
+          <mat-radio-group formControlName="p2_6_v_e">
+            <mat-radio-button value="S">Sí</mat-radio-button>
+            <mat-radio-button value="N">No</mat-radio-button>
+            <mat-radio-button value="X">No aplica</mat-radio-button>
+          </mat-radio-group>
+          <mat-error *ngIf="campoInvalido('p2_6_v_e')">
+              Selecciona una opción.
+            </mat-error>
+        </td>
+      </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+ <div style="margin-bottom: 10px;">
+    <button mat-stroked-button color="warn" (click)="guardarSeccion2Incompleta()">Guardado Parcial</button>
+  </div>
+
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        2.7. Sobre el Servicio de agua indique:
+        <span class="text-danger">*</span>
+      </label><br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="2">1. El abastecimiento de agua en el CJDR proviene principalmente de:(Marque con una "X")</th>
+            <th colspan="2">2. El agua abastecida es potable (Marque con una "X")</th>
+            <th rowspan="2">3. Cuál es la empresa que le abastece (Ver Tabla N° 6 e ingresar código)</th>
+            <th colspan="2">4. ¿El abastecimiento de agua está disponible todo el día? (Marque con una "X")</th>
+            <th colspan="2">5. ¿En las dos semana más recientes, el servicio se ha visto interrumpido por un día o más? (Marque con una "X")</th>
+            <th colspan="2">6. ¿El CJDR cuenta con tanque reservorio de agua? (Marque con una "X")</th>
+            <th colspan="2">7. ¿El abastecimiento de agua es insuficiente? (Marque con una "X")</th>
+            <th colspan="2">8. ¿Se realizó alguna gestión al respecto del insuficiente abastecimiento? (Marque con una "X")</th>
+            <th rowspan="2">9. Describa gestión realizada</th>
+          </tr>
+          <tr>
+            <th>Sí</th>
+            <th>No</th>
+            <th>Sí</th>
+            <th>No</th>
+            <th>Sí</th>
+            <th>No</th>
+            <th>Sí</th>
+            <th>No</th>
+            <th>Sí (pase a 8.)</th>
+            <th>No (pase 2.7.1)</th>
+            <th>Sí (pase a 9.)</th>
+            <th>No (pase a 2.7.1)</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left;">
+              
+              <mat-radio-button
+                 [value]="'A'" name="radio_p2_7_1a" [checked]="ficha2Form.get('p2_7_1a')?.value === 'A'"  (change)="ficha2Form.get('p2_7_1a')?.setValue('A')">
+              <b>a)</b>  ¿Red pública dentro de las edificaciones del CJDR?
+              </mat-radio-button>
+
+              
+            </td>
+          
+
+            <td colspan="2" class="text-center align-middle">
+              <mat-radio-group formControlName="p2_7_2a">
+                <mat-radio-button value="S" class="me-3">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+
+            <td>
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione código</mat-label>
+             
+                <mat-select formControlName="p2_7_3a">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="01">1</mat-option>
+                  <mat-option value="02" matTooltip="Entidad Prestadora Municipal de Servicio de Saneamiento del Cusco S.A." matTooltipPosition="right">2</mat-option>
+                  <mat-option value="03" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Calca S.A." matTooltipPosition="right">3</mat-option>
+                  <mat-option value="04" matTooltip="Empresa Municipal Prestadora de Servicios de Saneamiento de las Provincias Alto Andinas Sociedad Anónima" matTooltipPosition="right">4</mat-option>
+                  <mat-option value="05" matTooltip="Empresa Municipal de Agua Potable y Alcantarillado Quillabamba S.R.L." matTooltipPosition="right">5</mat-option>
+                  <mat-option value="06" matTooltip="Entidad Prestadora de Servicios de Saneamiento Selva Central S.A." matTooltipPosition="right">6</mat-option>
+                  <mat-option value="07" matTooltip="Entidad Prestadora de Servicios de Saneamiento Sierra Central S.R.L." matTooltipPosition="right">7</mat-option>
+                  <mat-option value="08" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Yauli La Oroya Sociedad de Responsabilidad Limitada" matTooltipPosition="right">8</mat-option>
+                  <mat-option value="09" matTooltip="Empresa de Servicios de Agua y Alcantarillado Municipal de Huancayo" matTooltipPosition="right">9</mat-option>
+                  <mat-option value="10" matTooltip="Entidad Prestadora de Servicio de Saneamiento Municipal Mantaro Sociendad Anónima" matTooltipPosition="right">10</mat-option>
+                  <mat-option value="11" matTooltip="Servicios de Agua Potable y Alcantarillado de la Liberta" matTooltipPosition="right">11</mat-option>
+                  <mat-option value="12" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Lambayeque" matTooltipPosition="right">12</mat-option>
+                  <mat-option value="13" matTooltip="EPS AGUAS DE LIMA NORTE S.A." matTooltipPosition="right">13</mat-option>
+                  <mat-option value="14" matTooltip="Servicio de Agua Potable y Alcantarillado de Lima" matTooltipPosition="right">14</mat-option>
+                  <mat-option value="15" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Grau" matTooltipPosition="right">15</mat-option>
+                  <mat-option value="16" matTooltip="Empresa de Agua Potable y Alcantarillado de Coornel Portillo" matTooltipPosition="right">16</mat-option>
+                  <mat-option value="17" matTooltip="Otra Empresa" matTooltipPosition="right">17</mat-option>
+                </mat-select>
+              
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_4a" [disabled]="ficha2Form.get('p2_7_4a')?.disabled" [checked]="ficha2Form.get('p2_7_4a')?.value === 'S'" (change)="ficha2Form.get('p2_7_4a')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_4a" [disabled]="ficha2Form.get('p2_7_4a')?.disabled" [checked]="ficha2Form.get('p2_7_4a')?.value === 'N'" (change)="ficha2Form.get('p2_7_4a')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_5a" [disabled]="ficha2Form.get('p2_7_5a')?.disabled" [checked]="ficha2Form.get('p2_7_5a')?.value === 'S'" (change)="ficha2Form.get('p2_7_5a')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_5a" [disabled]="ficha2Form.get('p2_7_5a')?.disabled" [checked]="ficha2Form.get('p2_7_5a')?.value === 'N'" (change)="ficha2Form.get('p2_7_5a')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_6a" [disabled]="ficha2Form.get('p2_7_6a')?.disabled" [checked]="ficha2Form.get('p2_7_6a')?.value === 'S'" (change)="ficha2Form.get('p2_7_6a')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_6a" [disabled]="ficha2Form.get('p2_7_6a')?.disabled" [checked]="ficha2Form.get('p2_7_6a')?.value === 'N'" (change)="ficha2Form.get('p2_7_6a')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_7a" [disabled]="ficha2Form.get('p2_7_7a')?.disabled" [checked]="ficha2Form.get('p2_7_7a')?.value === 'S'" (change)="ficha2Form.get('p2_7_7a')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_7a" [disabled]="ficha2Form.get('p2_7_7a')?.disabled" [checked]="ficha2Form.get('p2_7_7a')?.value === 'N'" (change)="ficha2Form.get('p2_7_7a')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_8a" [disabled]="ficha2Form.get('p2_7_8a')?.disabled" [checked]="ficha2Form.get('p2_7_8a')?.value === 'S'" (change)="ficha2Form.get('p2_7_8a')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_8a" [disabled]="ficha2Form.get('p2_7_8a')?.disabled" [checked]="ficha2Form.get('p2_7_8a')?.value === 'N'" (change)="ficha2Form.get('p2_7_8a')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p2_7_9a" maxlength="499" (input)="validarLongitudMaxima('p2_7_9a', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left;">
+              <mat-radio-button
+                [value]="'B'" name="radio_p2_7_1a" [disabled]="ficha2Form.get('p2_7_1a')?.disabled" [checked]="ficha2Form.get('p2_7_1a')?.value === 'B'" (change)="ficha2Form.get('p2_7_1a')?.setValue('B')">
+                <b>b)</b>  ¿Red pública fuera de las edificaciones pero dentro del CJDR?
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_2b" [disabled]="ficha2Form.get('p2_7_2b')?.disabled" [checked]="ficha2Form.get('p2_7_2b')?.value === 'S'" (change)="ficha2Form.get('p2_7_2b')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_2b" [disabled]="ficha2Form.get('p2_7_2b')?.disabled" [checked]="ficha2Form.get('p2_7_2b')?.value === 'N'" (change)="ficha2Form.get('p2_7_2b')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione código</mat-label>
+                <mat-select formControlName="p2_7_3b">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="01" matTooltip="Servicio de Agua Potable y Alcantarillado de Arequipa" matTooltipPosition="right">1</mat-option>
+                  <mat-option value="02" matTooltip="Entidad Prestadora Municipal de Servicio de Saneamiento del Cusco S.A." matTooltipPosition="right">2</mat-option>
+                  <mat-option value="03" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Calca S.A." matTooltipPosition="right">3</mat-option>
+                  <mat-option value="04" matTooltip="Empresa Municipal Prestadora de Servicios de Saneamiento de las Provincias Alto Andinas Sociedad Anónima" matTooltipPosition="right">4</mat-option>
+                  <mat-option value="05" matTooltip="Empresa Municipal de Agua Potable y Alcantarillado Quillabamba S.R.L." matTooltipPosition="right">5</mat-option>
+                  <mat-option value="06" matTooltip="Entidad Prestadora de Servicios de Saneamiento Selva Central S.A." matTooltipPosition="right">6</mat-option>
+                  <mat-option value="07" matTooltip="Entidad Prestadora de Servicios de Saneamiento Sierra Central S.R.L." matTooltipPosition="right">7</mat-option>
+                  <mat-option value="08" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Yauli La Oroya Sociedad de Responsabilidad Limitada" matTooltipPosition="right">8</mat-option>
+                  <mat-option value="09" matTooltip="Empresa de Servicios de Agua y Alcantarillado Municipal de Huancayo" matTooltipPosition="right">9</mat-option>
+                  <mat-option value="10" matTooltip="Entidad Prestadora de Servicio de Saneamiento Municipal Mantaro Sociendad Anónima" matTooltipPosition="right">10</mat-option>
+                  <mat-option value="11" matTooltip="Servicios de Agua Potable y Alcantarillado de la Liberta" matTooltipPosition="right">11</mat-option>
+                  <mat-option value="12" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Lambayeque" matTooltipPosition="right">12</mat-option>
+                  <mat-option value="13" matTooltip="EPS AGUAS DE LIMA NORTE S.A." matTooltipPosition="right">13</mat-option>
+                  <mat-option value="14" matTooltip="Servicio de Agua Potable y Alcantarillado de Lima" matTooltipPosition="right">14</mat-option>
+                  <mat-option value="15" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Grau" matTooltipPosition="right">15</mat-option>
+                  <mat-option value="16" matTooltip="Empresa de Agua Potable y Alcantarillado de Coornel Portillo" matTooltipPosition="right">16</mat-option>
+                  <mat-option value="17" matTooltip="Otra Empresa" matTooltipPosition="right">17</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_4b" [disabled]="ficha2Form.get('p2_7_4b')?.disabled" [checked]="ficha2Form.get('p2_7_4b')?.value === 'S'" (change)="ficha2Form.get('p2_7_4b')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_4b" [disabled]="ficha2Form.get('p2_7_4b')?.disabled" [checked]="ficha2Form.get('p2_7_4b')?.value === 'N'" (change)="ficha2Form.get('p2_7_4b')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_5b" [disabled]="ficha2Form.get('p2_7_5b')?.disabled" [checked]="ficha2Form.get('p2_7_5b')?.value === 'S'" (change)="ficha2Form.get('p2_7_5b')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_5b" [disabled]="ficha2Form.get('p2_7_5b')?.disabled" [checked]="ficha2Form.get('p2_7_5b')?.value === 'N'" (change)="ficha2Form.get('p2_7_5b')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_6b" [disabled]="ficha2Form.get('p2_7_6b')?.disabled" [checked]="ficha2Form.get('p2_7_6b')?.value === 'S'" (change)="ficha2Form.get('p2_7_6b')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_6b" [disabled]="ficha2Form.get('p2_7_6b')?.disabled" [checked]="ficha2Form.get('p2_7_6b')?.value === 'N'" (change)="ficha2Form.get('p2_7_6b')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_7b" [disabled]="ficha2Form.get('p2_7_7b')?.disabled" [checked]="ficha2Form.get('p2_7_7b')?.value === 'S'" (change)="ficha2Form.get('p2_7_7b')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_7b" [disabled]="ficha2Form.get('p2_7_7b')?.disabled" [checked]="ficha2Form.get('p2_7_7b')?.value === 'N'" (change)="ficha2Form.get('p2_7_7b')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_8b" [disabled]="ficha2Form.get('p2_7_8b')?.disabled" [checked]="ficha2Form.get('p2_7_8b')?.value === 'S'" (change)="ficha2Form.get('p2_7_8b')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_8b" [disabled]="ficha2Form.get('p2_7_8b')?.disabled" [checked]="ficha2Form.get('p2_7_8b')?.value === 'N'" (change)="ficha2Form.get('p2_7_8b')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p2_7_9b" maxlength="499" (input)="validarLongitudMaxima('p2_7_9b', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left;">
+              <mat-radio-button
+                [value]="'C'" name="radio_p2_7_1a" [disabled]="ficha2Form.get('p2_7_1a')?.disabled" [checked]="ficha2Form.get('p2_7_1a')?.value === 'C'" (change)="ficha2Form.get('p2_7_1a')?.setValue('C')">
+                <b>c)</b> ¿Pilón o Pileta de uso Público?
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_2c" [disabled]="ficha2Form.get('p2_7_2c')?.disabled" [checked]="ficha2Form.get('p2_7_2c')?.value === 'S'" (change)="ficha2Form.get('p2_7_2c')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_2c" [disabled]="ficha2Form.get('p2_7_2c')?.disabled" [checked]="ficha2Form.get('p2_7_2c')?.value === 'N'" (change)="ficha2Form.get('p2_7_2c')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione código</mat-label>
+                <mat-select formControlName="p2_7_3c">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="01" matTooltip="Servicio de Agua Potable y Alcantarillado de Arequipa" matTooltipPosition="right">1</mat-option>
+                  <mat-option value="02" matTooltip="Entidad Prestadora Municipal de Servicio de Saneamiento del Cusco S.A." matTooltipPosition="right">2</mat-option>
+                  <mat-option value="03" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Calca S.A." matTooltipPosition="right">3</mat-option>
+                  <mat-option value="04" matTooltip="Empresa Municipal Prestadora de Servicios de Saneamiento de las Provincias Alto Andinas Sociedad Anónima" matTooltipPosition="right">4</mat-option>
+                  <mat-option value="05" matTooltip="Empresa Municipal de Agua Potable y Alcantarillado Quillabamba S.R.L." matTooltipPosition="right">5</mat-option>
+                  <mat-option value="06" matTooltip="Entidad Prestadora de Servicios de Saneamiento Selva Central S.A." matTooltipPosition="right">6</mat-option>
+                  <mat-option value="07" matTooltip="Entidad Prestadora de Servicios de Saneamiento Sierra Central S.R.L." matTooltipPosition="right">7</mat-option>
+                  <mat-option value="08" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Yauli La Oroya Sociedad de Responsabilidad Limitada" matTooltipPosition="right">8</mat-option>
+                  <mat-option value="09" matTooltip="Empresa de Servicios de Agua y Alcantarillado Municipal de Huancayo" matTooltipPosition="right">9</mat-option>
+                  <mat-option value="10" matTooltip="Entidad Prestadora de Servicio de Saneamiento Municipal Mantaro Sociendad Anónima" matTooltipPosition="right">10</mat-option>
+                  <mat-option value="11" matTooltip="Servicios de Agua Potable y Alcantarillado de la Liberta" matTooltipPosition="right">11</mat-option>
+                  <mat-option value="12" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Lambayeque" matTooltipPosition="right">12</mat-option>
+                  <mat-option value="13" matTooltip="EPS AGUAS DE LIMA NORTE S.A." matTooltipPosition="right">13</mat-option>
+                  <mat-option value="14" matTooltip="Servicio de Agua Potable y Alcantarillado de Lima" matTooltipPosition="right">14</mat-option>
+                  <mat-option value="15" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Grau" matTooltipPosition="right">15</mat-option>
+                  <mat-option value="16" matTooltip="Empresa de Agua Potable y Alcantarillado de Coornel Portillo" matTooltipPosition="right">16</mat-option>
+                  <mat-option value="17" matTooltip="Otra Empresa" matTooltipPosition="right">17</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_4c" [disabled]="ficha2Form.get('p2_7_4c')?.disabled" [checked]="ficha2Form.get('p2_7_4c')?.value === 'S'" (change)="ficha2Form.get('p2_7_4c')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_4c" [disabled]="ficha2Form.get('p2_7_4c')?.disabled" [checked]="ficha2Form.get('p2_7_4c')?.value === 'N'" (change)="ficha2Form.get('p2_7_4c')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_5c" [disabled]="ficha2Form.get('p2_7_5c')?.disabled" [checked]="ficha2Form.get('p2_7_5c')?.value === 'S'" (change)="ficha2Form.get('p2_7_5c')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_5c" [disabled]="ficha2Form.get('p2_7_5c')?.disabled" [checked]="ficha2Form.get('p2_7_5c')?.value === 'N'" (change)="ficha2Form.get('p2_7_5c')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_6c" [disabled]="ficha2Form.get('p2_7_6c')?.disabled" [checked]="ficha2Form.get('p2_7_6c')?.value === 'S'" (change)="ficha2Form.get('p2_7_6c')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_6c" [disabled]="ficha2Form.get('p2_7_6c')?.disabled" [checked]="ficha2Form.get('p2_7_6c')?.value === 'N'" (change)="ficha2Form.get('p2_7_6c')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_7c" [disabled]="ficha2Form.get('p2_7_7c')?.disabled" [checked]="ficha2Form.get('p2_7_7c')?.value === 'S'" (change)="ficha2Form.get('p2_7_7c')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_7c" [disabled]="ficha2Form.get('p2_7_7c')?.disabled" [checked]="ficha2Form.get('p2_7_7c')?.value === 'N'" (change)="ficha2Form.get('p2_7_7c')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_8c" [disabled]="ficha2Form.get('p2_7_8c')?.disabled" [checked]="ficha2Form.get('p2_7_8c')?.value === 'S'" (change)="ficha2Form.get('p2_7_8c')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_8c" [disabled]="ficha2Form.get('p2_7_8c')?.disabled" [checked]="ficha2Form.get('p2_7_8c')?.value === 'N'" (change)="ficha2Form.get('p2_7_8c')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p2_7_9c" maxlength="499" (input)="validarLongitudMaxima('p2_7_9c', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left;">
+              <mat-radio-button
+                [value]="'D'" name="radio_p2_7_1a" [disabled]="ficha2Form.get('p2_7_1a')?.disabled" [checked]="ficha2Form.get('p2_7_1a')?.value === 'D'" (change)="ficha2Form.get('p2_7_1a')?.setValue('D')">
+               <b>d)</b> ¿Camión Cisterna? (Pase a 6.)
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_2d" [disabled]="ficha2Form.get('p2_7_2d')?.disabled" [checked]="ficha2Form.get('p2_7_2d')?.value === 'S'" (change)="ficha2Form.get('p2_7_2d')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_2d" [disabled]="ficha2Form.get('p2_7_2d')?.disabled" [checked]="ficha2Form.get('p2_7_2d')?.value === 'N'" (change)="ficha2Form.get('p2_7_2d')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione código</mat-label>
+                <mat-select formControlName="p2_7_3d">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="01" matTooltip="Servicio de Agua Potable y Alcantarillado de Arequipa" matTooltipPosition="right">1</mat-option>
+                  <mat-option value="02" matTooltip="Entidad Prestadora Municipal de Servicio de Saneamiento del Cusco S.A." matTooltipPosition="right">2</mat-option>
+                  <mat-option value="03" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Calca S.A." matTooltipPosition="right">3</mat-option>
+                  <mat-option value="04" matTooltip="Empresa Municipal Prestadora de Servicios de Saneamiento de las Provincias Alto Andinas Sociedad Anónima" matTooltipPosition="right">4</mat-option>
+                  <mat-option value="05" matTooltip="Empresa Municipal de Agua Potable y Alcantarillado Quillabamba S.R.L." matTooltipPosition="right">5</mat-option>
+                  <mat-option value="06" matTooltip="Entidad Prestadora de Servicios de Saneamiento Selva Central S.A." matTooltipPosition="right">6</mat-option>
+                  <mat-option value="07" matTooltip="Entidad Prestadora de Servicios de Saneamiento Sierra Central S.R.L." matTooltipPosition="right">7</mat-option>
+                  <mat-option value="08" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Yauli La Oroya Sociedad de Responsabilidad Limitada" matTooltipPosition="right">8</mat-option>
+                  <mat-option value="09" matTooltip="Empresa de Servicios de Agua y Alcantarillado Municipal de Huancayo" matTooltipPosition="right">9</mat-option>
+                  <mat-option value="10" matTooltip="Entidad Prestadora de Servicio de Saneamiento Municipal Mantaro Sociendad Anónima" matTooltipPosition="right">10</mat-option>
+                  <mat-option value="11" matTooltip="Servicios de Agua Potable y Alcantarillado de la Liberta" matTooltipPosition="right">11</mat-option>
+                  <mat-option value="12" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Lambayeque" matTooltipPosition="right">12</mat-option>
+                  <mat-option value="13" matTooltip="EPS AGUAS DE LIMA NORTE S.A." matTooltipPosition="right">13</mat-option>
+                  <mat-option value="14" matTooltip="Servicio de Agua Potable y Alcantarillado de Lima" matTooltipPosition="right">14</mat-option>
+                  <mat-option value="15" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Grau" matTooltipPosition="right">15</mat-option>
+                  <mat-option value="16" matTooltip="Empresa de Agua Potable y Alcantarillado de Coornel Portillo" matTooltipPosition="right">16</mat-option>
+                  <mat-option value="17" matTooltip="Otra Empresa" matTooltipPosition="right">17</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_4d" [disabled]="ficha2Form.get('p2_7_4d')?.disabled" [checked]="ficha2Form.get('p2_7_4d')?.value === 'S'" (change)="ficha2Form.get('p2_7_4d')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_4d" [disabled]="ficha2Form.get('p2_7_4d')?.disabled" [checked]="ficha2Form.get('p2_7_4d')?.value === 'N'" (change)="ficha2Form.get('p2_7_4d')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_5d" [disabled]="ficha2Form.get('p2_7_5d')?.disabled" [checked]="ficha2Form.get('p2_7_5d')?.value === 'S'" (change)="ficha2Form.get('p2_7_5d')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_5d" [disabled]="ficha2Form.get('p2_7_5d')?.disabled" [checked]="ficha2Form.get('p2_7_5d')?.value === 'N'" (change)="ficha2Form.get('p2_7_5d')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_6d" [disabled]="ficha2Form.get('p2_7_6d')?.disabled" [checked]="ficha2Form.get('p2_7_6d')?.value === 'S'" (change)="ficha2Form.get('p2_7_6d')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_6d" [disabled]="ficha2Form.get('p2_7_6d')?.disabled" [checked]="ficha2Form.get('p2_7_6d')?.value === 'N'" (change)="ficha2Form.get('p2_7_6d')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_7d" [disabled]="ficha2Form.get('p2_7_7d')?.disabled" [checked]="ficha2Form.get('p2_7_7d')?.value === 'S'" (change)="ficha2Form.get('p2_7_7d')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_7d" [disabled]="ficha2Form.get('p2_7_7d')?.disabled" [checked]="ficha2Form.get('p2_7_7d')?.value === 'N'" (change)="ficha2Form.get('p2_7_7d')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_8d" [disabled]="ficha2Form.get('p2_7_8d')?.disabled" [checked]="ficha2Form.get('p2_7_8d')?.value === 'S'" (change)="ficha2Form.get('p2_7_8d')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_8d" [disabled]="ficha2Form.get('p2_7_8d')?.disabled" [checked]="ficha2Form.get('p2_7_8d')?.value === 'N'" (change)="ficha2Form.get('p2_7_8d')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p2_7_9d" maxlength="499" (input)="validarLongitudMaxima('p2_7_9d', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left;">
+              <mat-radio-button
+                [value]="'E'" name="radio_p2_7_1a" [disabled]="ficha2Form.get('p2_7_1a')?.disabled" [checked]="ficha2Form.get('p2_7_1a')?.value === 'E'" (change)="ficha2Form.get('p2_7_1a')?.setValue('E')">
+             <b>e)</b>  ¿Pozo? (Pase a 6.)
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_2e" [disabled]="ficha2Form.get('p2_7_2e')?.disabled" [checked]="ficha2Form.get('p2_7_2e')?.value === 'S'" (change)="ficha2Form.get('p2_7_2e')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_2e" [disabled]="ficha2Form.get('p2_7_2e')?.disabled" [checked]="ficha2Form.get('p2_7_2e')?.value === 'N'" (change)="ficha2Form.get('p2_7_2e')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione código</mat-label>
+                <mat-select formControlName="p2_7_3e">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="01" matTooltip="Servicio de Agua Potable y Alcantarillado de Arequipa" matTooltipPosition="right">1</mat-option>
+                  <mat-option value="02" matTooltip="Entidad Prestadora Municipal de Servicio de Saneamiento del Cusco S.A." matTooltipPosition="right">2</mat-option>
+                  <mat-option value="03" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Calca S.A." matTooltipPosition="right">3</mat-option>
+                  <mat-option value="04" matTooltip="Empresa Municipal Prestadora de Servicios de Saneamiento de las Provincias Alto Andinas Sociedad Anónima" matTooltipPosition="right">4</mat-option>
+                  <mat-option value="05" matTooltip="Empresa Municipal de Agua Potable y Alcantarillado Quillabamba S.R.L." matTooltipPosition="right">5</mat-option>
+                  <mat-option value="06" matTooltip="Entidad Prestadora de Servicios de Saneamiento Selva Central S.A." matTooltipPosition="right">6</mat-option>
+                  <mat-option value="07" matTooltip="Entidad Prestadora de Servicios de Saneamiento Sierra Central S.R.L." matTooltipPosition="right">7</mat-option>
+                  <mat-option value="08" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Yauli La Oroya Sociedad de Responsabilidad Limitada" matTooltipPosition="right">8</mat-option>
+                  <mat-option value="09" matTooltip="Empresa de Servicios de Agua y Alcantarillado Municipal de Huancayo" matTooltipPosition="right">9</mat-option>
+                  <mat-option value="10" matTooltip="Entidad Prestadora de Servicio de Saneamiento Municipal Mantaro Sociendad Anónima" matTooltipPosition="right">10</mat-option>
+                  <mat-option value="11" matTooltip="Servicios de Agua Potable y Alcantarillado de la Liberta" matTooltipPosition="right">11</mat-option>
+                  <mat-option value="12" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Lambayeque" matTooltipPosition="right">12</mat-option>
+                  <mat-option value="13" matTooltip="EPS AGUAS DE LIMA NORTE S.A." matTooltipPosition="right">13</mat-option>
+                  <mat-option value="14" matTooltip="Servicio de Agua Potable y Alcantarillado de Lima" matTooltipPosition="right">14</mat-option>
+                  <mat-option value="15" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Grau" matTooltipPosition="right">15</mat-option>
+                  <mat-option value="16" matTooltip="Empresa de Agua Potable y Alcantarillado de Coornel Portillo" matTooltipPosition="right">16</mat-option>
+                  <mat-option value="17" matTooltip="Otra Empresa" matTooltipPosition="right">17</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_4e" [disabled]="ficha2Form.get('p2_7_4e')?.disabled" [checked]="ficha2Form.get('p2_7_4e')?.value === 'S'" (change)="ficha2Form.get('p2_7_4e')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_4e" [disabled]="ficha2Form.get('p2_7_4e')?.disabled" [checked]="ficha2Form.get('p2_7_4e')?.value === 'N'" (change)="ficha2Form.get('p2_7_4e')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_5e" [disabled]="ficha2Form.get('p2_7_5e')?.disabled" [checked]="ficha2Form.get('p2_7_5e')?.value === 'S'" (change)="ficha2Form.get('p2_7_5e')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_5e" [disabled]="ficha2Form.get('p2_7_5e')?.disabled" [checked]="ficha2Form.get('p2_7_5e')?.value === 'N'" (change)="ficha2Form.get('p2_7_5e')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_6e" [disabled]="ficha2Form.get('p2_7_6e')?.disabled" [checked]="ficha2Form.get('p2_7_6e')?.value === 'S'" (change)="ficha2Form.get('p2_7_6e')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_6e" [disabled]="ficha2Form.get('p2_7_6e')?.disabled" [checked]="ficha2Form.get('p2_7_6e')?.value === 'N'" (change)="ficha2Form.get('p2_7_6e')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_7e" [disabled]="ficha2Form.get('p2_7_7e')?.disabled" [checked]="ficha2Form.get('p2_7_7e')?.value === 'S'" (change)="ficha2Form.get('p2_7_7e')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_7e" [disabled]="ficha2Form.get('p2_7_7e')?.disabled" [checked]="ficha2Form.get('p2_7_7e')?.value === 'N'" (change)="ficha2Form.get('p2_7_7e')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_8e" [disabled]="ficha2Form.get('p2_7_8e')?.disabled" [checked]="ficha2Form.get('p2_7_8e')?.value === 'S'" (change)="ficha2Form.get('p2_7_8e')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_8e" [disabled]="ficha2Form.get('p2_7_8e')?.disabled" [checked]="ficha2Form.get('p2_7_8e')?.value === 'N'" (change)="ficha2Form.get('p2_7_8e')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p2_7_9e" maxlength="499" (input)="validarLongitudMaxima('p2_7_9e', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left;">
+              <mat-radio-button
+                [value]="'F'" name="radio_p2_7_1a" [disabled]="ficha2Form.get('p2_7_1a')?.disabled" [checked]="ficha2Form.get('p2_7_1a')?.value === 'F'" (change)="ficha2Form.get('p2_7_1a')?.setValue('F')">
+               <b>f)</b> ¿Otra? (Pase a 6.)
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_2f" [disabled]="ficha2Form.get('p2_7_2f')?.disabled" [checked]="ficha2Form.get('p2_7_2f')?.value === 'S'" (change)="ficha2Form.get('p2_7_2f')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_2f" [disabled]="ficha2Form.get('p2_7_2f')?.disabled" [checked]="ficha2Form.get('p2_7_2f')?.value === 'N'" (change)="ficha2Form.get('p2_7_2f')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <mat-form-field appearance="outline" class="mb-8" style="width: 100%;">
+                <mat-label>Seleccione código</mat-label>
+                <mat-select formControlName="p2_7_3f">
+                  <mat-option value="">Seleccione un código</mat-option>
+                  <mat-option value="01" matTooltip="Servicio de Agua Potable y Alcantarillado de Arequipa" matTooltipPosition="right">1</mat-option>
+                  <mat-option value="02" matTooltip="Entidad Prestadora Municipal de Servicio de Saneamiento del Cusco S.A." matTooltipPosition="right">2</mat-option>
+                  <mat-option value="03" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Calca S.A." matTooltipPosition="right">3</mat-option>
+                  <mat-option value="04" matTooltip="Empresa Municipal Prestadora de Servicios de Saneamiento de las Provincias Alto Andinas Sociedad Anónima" matTooltipPosition="right">4</mat-option>
+                  <mat-option value="05" matTooltip="Empresa Municipal de Agua Potable y Alcantarillado Quillabamba S.R.L." matTooltipPosition="right">5</mat-option>
+                  <mat-option value="06" matTooltip="Entidad Prestadora de Servicios de Saneamiento Selva Central S.A." matTooltipPosition="right">6</mat-option>
+                  <mat-option value="07" matTooltip="Entidad Prestadora de Servicios de Saneamiento Sierra Central S.R.L." matTooltipPosition="right">7</mat-option>
+                  <mat-option value="08" matTooltip="Empresa Municipal de Servicios de Agua Potable y Alcantarillado de Yauli La Oroya Sociedad de Responsabilidad Limitada" matTooltipPosition="right">8</mat-option>
+                  <mat-option value="09" matTooltip="Empresa de Servicios de Agua y Alcantarillado Municipal de Huancayo" matTooltipPosition="right">9</mat-option>
+                  <mat-option value="10" matTooltip="Entidad Prestadora de Servicio de Saneamiento Municipal Mantaro Sociendad Anónima" matTooltipPosition="right">10</mat-option>
+                  <mat-option value="11" matTooltip="Servicios de Agua Potable y Alcantarillado de la Liberta" matTooltipPosition="right">11</mat-option>
+                  <mat-option value="12" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Lambayeque" matTooltipPosition="right">12</mat-option>
+                  <mat-option value="13" matTooltip="EPS AGUAS DE LIMA NORTE S.A." matTooltipPosition="right">13</mat-option>
+                  <mat-option value="14" matTooltip="Servicio de Agua Potable y Alcantarillado de Lima" matTooltipPosition="right">14</mat-option>
+                  <mat-option value="15" matTooltip="Entidad Prestadora de Servicios de Saneamiento de Grau" matTooltipPosition="right">15</mat-option>
+                  <mat-option value="16" matTooltip="Empresa de Agua Potable y Alcantarillado de Coornel Portillo" matTooltipPosition="right">16</mat-option>
+                  <mat-option value="17" matTooltip="Otra Empresa" matTooltipPosition="right">17</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_4f" [disabled]="ficha2Form.get('p2_7_4f')?.disabled" [checked]="ficha2Form.get('p2_7_4f')?.value === 'S'" (change)="ficha2Form.get('p2_7_4f')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_4f" [disabled]="ficha2Form.get('p2_7_4f')?.disabled" [checked]="ficha2Form.get('p2_7_4f')?.value === 'N'" (change)="ficha2Form.get('p2_7_4f')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_5f" [disabled]="ficha2Form.get('p2_7_5f')?.disabled" [checked]="ficha2Form.get('p2_7_5f')?.value === 'S'" (change)="ficha2Form.get('p2_7_5f')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_5f" [disabled]="ficha2Form.get('p2_7_5f')?.disabled" [checked]="ficha2Form.get('p2_7_5f')?.value === 'N'" (change)="ficha2Form.get('p2_7_5f')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_6f" [disabled]="ficha2Form.get('p2_7_6f')?.disabled" [checked]="ficha2Form.get('p2_7_6f')?.value === 'S'" (change)="ficha2Form.get('p2_7_6f')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_6f" [disabled]="ficha2Form.get('p2_7_6f')?.disabled" [checked]="ficha2Form.get('p2_7_6f')?.value === 'N'" (change)="ficha2Form.get('p2_7_6f')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_7f" [disabled]="ficha2Form.get('p2_7_7f')?.disabled" [checked]="ficha2Form.get('p2_7_7f')?.value === 'S'" (change)="ficha2Form.get('p2_7_7f')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_7f" [disabled]="ficha2Form.get('p2_7_7f')?.disabled" [checked]="ficha2Form.get('p2_7_7f')?.value === 'N'" (change)="ficha2Form.get('p2_7_7f')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_7_8f" [disabled]="ficha2Form.get('p2_7_8f')?.disabled" [checked]="ficha2Form.get('p2_7_8f')?.value === 'S'" (change)="ficha2Form.get('p2_7_8f')?.setValue('S')">
+                Sí
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_7_8f" [disabled]="ficha2Form.get('p2_7_8f')?.disabled" [checked]="ficha2Form.get('p2_7_8f')?.value === 'N'" (change)="ficha2Form.get('p2_7_8f')?.setValue('N')">
+                No
+              </mat-radio-button>
+            </td>
+            <td>
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Especifique:</mat-label>
+                  <input matInput formControlName="p2_7_9f" maxlength="499" (input)="validarLongitudMaxima('p2_7_9f', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<div *ngIf="listaDeErrores.length > 0" class="alert alert-danger mt-4 mb-4">
+  <strong>Atención:</strong> Para continuar, por favor complete todas las preguntas faltantes.  <ul>
+    <!-- <li *ngFor="let nombreCampo of listaDeErrores">
+      {{ nombreCampo }}
+    </li> -->
+  </ul>
+</div>
+
+ <div style="margin-bottom: 10px;">
+    <button mat-stroked-button color="warn" (click)="guardarSeccion2Incompleta()">Guardado Parcial</button>
+  </div>
+  
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        2.7.1 ¿En caso de corte de agua de red está prevista una reserva de agua?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_7_1" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No </mat-radio-button>
+      </mat-radio-group>
+
+        <mat-error *ngIf="campoInvalido('p2_7_1')">
+              Selecciona una opción.
+            </mat-error>
+
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        2.7.2 ¿Dónde se almacena?
+      </label>
+      <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p2_7_2" maxlength="1000" placeholder="Máx. 1000 caracteres">
+      </textarea>
+    </div>
+  </div>
+
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        2.8. Sobre el servicio de Servicio de desagüe indique:
+        <span class="text-danger">*</span>
+      </label>
+      <br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="2">1. Los servicios higiénicos del CJDR están conectados principalmente a: (Marque con una “X”)</th>
+            <th colspan="3">2. Estado (marque con una “X”)</th>
+            <th colspan="2">3. Realizo gestiones para corregir la situación</th>
+            <th rowspan="2">4. Describa gestiones realizadas</th>
+            <th colspan="2">5. ¿El CJDR cuenta con SSHH adaptados para personas con discapacidad? (Marque con una "X")</th>
+          </tr>
+          <tr>
+            <th>Bueno (pase a 5.)</th>
+            <th>Regular (pasea a 5.)</th>
+            <th>Malo (pase a 3.)</th>
+            <th>Sí (pase a 4.)</th>
+            <th>No</th>
+            <th>Sí</th>
+            <th>No</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td style="text-align: left">
+              <mat-checkbox formControlName="p2_8_a1"
+                [checked]="ficha2Form.get('p2_8_a1')?.value === 'S'"
+                (change)="ficha2Form.get('p2_8_a1')?.setValue($event.checked ? 'S' : '')">
+                Red pública
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'A'" name="radio_p2_8_a2" [disabled]="ficha2Form.get('p2_8_a2')?.disabled" [checked]="ficha2Form.get('p2_8_a2')?.value === 'A'" (change)="ficha2Form.get('p2_8_a2')?.setValue('A')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'B'" name="radio_p2_8_a2" [disabled]="ficha2Form.get('p2_8_a2')?.disabled" [checked]="ficha2Form.get('p2_8_a2')?.value === 'B'" (change)="ficha2Form.get('p2_8_a2')?.setValue('B')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'C'" name="radio_pp2_8_a2" [disabled]="ficha2Form.get('p2_8_a2')?.disabled" [checked]="ficha2Form.get('p2_8_a2')?.value === 'C'" (change)="ficha2Form.get('p2_8_a2')?.setValue('C')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_a3" [disabled]="ficha2Form.get('p2_8_a3')?.disabled" [checked]="ficha2Form.get('p2_8_a3')?.value === 'S'" (change)="ficha2Form.get('p2_8_a3')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_a3" [disabled]="ficha2Form.get('p2_8_a3')?.disabled" [checked]="ficha2Form.get('p2_8_a3')?.value === 'N'" (change)="ficha2Form.get('p2_8_a3')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <div class="col-md-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Especifique:</mat-label>
+                <input matInput formControlName="p2_8_a4" maxlength="p2_8_a4" (input)="validarLongitudMaxima('p2_8_a4', 499)"/>
+              </mat-form-field>
+            </div>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_a5" [disabled]="ficha2Form.get('p2_8_a5')?.disabled" [checked]="ficha2Form.get('p2_8_a5')?.value === 'S'" (change)="ficha2Form.get('p2_8_a5')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_a5" [disabled]="ficha2Form.get('p2_8_a5')?.disabled" [checked]="ficha2Form.get('p2_8_a5')?.value === 'N'" (change)="ficha2Form.get('p2_8_a5')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <mat-checkbox formControlName="p2_8_b1"
+                [checked]="ficha2Form.get('p2_8_b1')?.value === 'S'"
+                (change)="ficha2Form.get('p2_8_b1')?.setValue($event.checked ? 'S' : '')">
+                Letrina
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'A'" name="radio_p2_8_b2" [disabled]="ficha2Form.get('p2_8_b2')?.disabled" [checked]="ficha2Form.get('p2_8_b2')?.value === 'A'" (change)="ficha2Form.get('p2_8_b2')?.setValue('A')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'B'" name="radio_p2_8_b2" [disabled]="ficha2Form.get('p2_8_b2')?.disabled" [checked]="ficha2Form.get('p2_8_b2')?.value === 'B'" (change)="ficha2Form.get('p2_8_b2')?.setValue('B')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'C'" name="radio_p2_8_b2" [disabled]="ficha2Form.get('p2_8_b2')?.disabled" [checked]="ficha2Form.get('p2_8_b2')?.value === 'C'" (change)="ficha2Form.get('p2_8_b2')?.setValue('C')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_b3" [disabled]="ficha2Form.get('p2_8_b3')?.disabled" [checked]="ficha2Form.get('p2_8_b3')?.value === 'S'" (change)="ficha2Form.get('p2_8_b3')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_b3" [disabled]="ficha2Form.get('p2_8_b3')?.disabled" [checked]="ficha2Form.get('p2_8_b3')?.value === 'N'" (change)="ficha2Form.get('p2_8_b3')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <div class="col-md-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Especifique:</mat-label>
+                <input matInput formControlName="p2_8_b4" maxlength="p2_8_b4" (input)="validarLongitudMaxima('p2_8_b4', 499)"/>
+              </mat-form-field>
+            </div>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_b5" [disabled]="ficha2Form.get('p2_8_b5')?.disabled" [checked]="ficha2Form.get('p2_8_b5')?.value === 'S'" (change)="ficha2Form.get('p2_8_b5')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_b5" [disabled]="ficha2Form.get('p2_8_b5')?.disabled" [checked]="ficha2Form.get('p2_8_b5')?.value === 'N'" (change)="ficha2Form.get('p2_8_b5')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <mat-checkbox formControlName="p2_8_c1"
+                [checked]="ficha2Form.get('p2_8_c1')?.value === 'S'"
+                (change)="ficha2Form.get('p2_8_c1')?.setValue($event.checked ? 'S' : '')">
+                Pozo séptico
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'A'" name="radio_p2_8_c2" [disabled]="ficha2Form.get('p2_8_c2')?.disabled" [checked]="ficha2Form.get('p2_8_c2')?.value === 'A'" (change)="ficha2Form.get('p2_8_c2')?.setValue('A')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'B'" name="radio_p2_8_c2" [disabled]="ficha2Form.get('p2_8_c2')?.disabled" [checked]="ficha2Form.get('p2_8_c2')?.value === 'B'" (change)="ficha2Form.get('p2_8_c2')?.setValue('B')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'C'" name="radio_p2_8_c2" [disabled]="ficha2Form.get('p2_8_c2')?.disabled" [checked]="ficha2Form.get('p2_8_c2')?.value === 'C'" (change)="ficha2Form.get('p2_8_c2')?.setValue('C')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_c3" [disabled]="ficha2Form.get('p2_8_c3')?.disabled" [checked]="ficha2Form.get('p2_8_c3')?.value === 'S'" (change)="ficha2Form.get('p2_8_c3')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_c3" [disabled]="ficha2Form.get('p2_8_c3')?.disabled" [checked]="ficha2Form.get('p2_8_c3')?.value === 'N'" (change)="ficha2Form.get('p2_8_c3')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <div class="col-md-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Especifique:</mat-label>
+                <input matInput formControlName="p2_8_c4" maxlength="p2_8_c4" (input)="validarLongitudMaxima('p2_8_c4', 499)"/>
+              </mat-form-field>
+            </div>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_c5" [disabled]="ficha2Form.get('p2_8_c5')?.disabled" [checked]="ficha2Form.get('p2_8_c5')?.value === 'S'" (change)="ficha2Form.get('p2_8_c5')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_c5" [disabled]="ficha2Form.get('p2_8_c5')?.disabled" [checked]="ficha2Form.get('p2_8_c5')?.value === 'N'" (change)="ficha2Form.get('p2_8_c5')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <mat-checkbox formControlName="p2_8_d1"
+                [checked]="ficha2Form.get('p2_8_d1')?.value === 'S'"
+                (change)="ficha2Form.get('p2_8_d1')?.setValue($event.checked ? 'S' : '')">
+                Pozo ciego o negro
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'A'" name="radio_p2_8_d2" [disabled]="ficha2Form.get('p2_8_d2')?.disabled" [checked]="ficha2Form.get('p2_8_d2')?.value === 'A'" (change)="ficha2Form.get('p2_8_d2')?.setValue('A')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'B'" name="radio_p2_8_d2" [disabled]="ficha2Form.get('p2_8_d2')?.disabled" [checked]="ficha2Form.get('p2_8_d2')?.value === 'B'" (change)="ficha2Form.get('p2_8_d2')?.setValue('B')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'C'" name="radio_p2_8_d2" [disabled]="ficha2Form.get('p2_8_d2')?.disabled" [checked]="ficha2Form.get('p2_8_d2')?.value === 'C'" (change)="ficha2Form.get('p2_8_d2')?.setValue('C')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_d3" [disabled]="ficha2Form.get('p2_8_d3')?.disabled" [checked]="ficha2Form.get('p2_8_d3')?.value === 'S'" (change)="ficha2Form.get('p2_8_d3')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_d3" [disabled]="ficha2Form.get('p2_8_d3')?.disabled" [checked]="ficha2Form.get('p2_8_d3')?.value === 'N'" (change)="ficha2Form.get('p2_8_d3')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <div class="col-md-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Especifique:</mat-label>
+                <input matInput formControlName="p2_8_d4" maxlength="p2_8_d4" (input)="validarLongitudMaxima('p2_8_d4', 499)"/>
+              </mat-form-field>
+            </div>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_d5" [disabled]="ficha2Form.get('p2_8_d5')?.disabled" [checked]="ficha2Form.get('p2_8_d5')?.value === 'S'" (change)="ficha2Form.get('p2_8_d5')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_d5" [disabled]="ficha2Form.get('p2_8_d5')?.disabled" [checked]="ficha2Form.get('p2_8_d5')?.value === 'N'" (change)="ficha2Form.get('p2_8_d5')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: left">
+              <mat-checkbox formControlName="p2_8_e1"
+                [checked]="ficha2Form.get('p2_8_e1')?.value === 'S'"
+                (change)="ficha2Form.get('p2_8_e1')?.setValue($event.checked ? 'S' : '')">
+                Otro
+              </mat-checkbox>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'A'" name="radio_p2_8_e2" [disabled]="ficha2Form.get('p2_8_e2')?.disabled" [checked]="ficha2Form.get('p2_8_e2')?.value === 'A'" (change)="ficha2Form.get('p2_8_e2')?.setValue('A')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'B'" name="radio_p2_8_e2" [disabled]="ficha2Form.get('p2_8_e2')?.disabled" [checked]="ficha2Form.get('p2_8_e2')?.value === 'B'" (change)="ficha2Form.get('p2_8_e2')?.setValue('B')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'C'" name="radio_p2_8_e2" [disabled]="ficha2Form.get('p2_8_e2')?.disabled" [checked]="ficha2Form.get('p2_8_e2')?.value === 'C'" (change)="ficha2Form.get('p2_8_e2')?.setValue('C')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_e3" [disabled]="ficha2Form.get('p2_8_e3')?.disabled" [checked]="ficha2Form.get('p2_8_e3')?.value === 'S'" (change)="ficha2Form.get('p2_8_e3')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_e3" [disabled]="ficha2Form.get('p2_8_e3')?.disabled" [checked]="ficha2Form.get('p2_8_e3')?.value === 'N'" (change)="ficha2Form.get('p2_8_e3')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+            <div class="col-md-12">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Especifique:</mat-label>
+                <input matInput formControlName="p2_8_e4" maxlength="p2_8_e4" (input)="validarLongitudMaxima('p2_8_e4', 499)"/>
+              </mat-form-field>
+            </div>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'S'" name="radio_p2_8_e5" [disabled]="ficha2Form.get('p2_8_e5')?.disabled" [checked]="ficha2Form.get('p2_8_e5')?.value === 'S'" (change)="ficha2Form.get('p2_8_e5')?.setValue('S')">
+              </mat-radio-button>
+            </td>
+            <td class="text-center align-middle">
+              <mat-radio-button
+                [value]="'N'" name="radio_p2_8_e5" [disabled]="ficha2Form.get('p2_8_e5')?.disabled" [checked]="ficha2Form.get('p2_8_e5')?.value === 'N'" (change)="ficha2Form.get('p2_8_e5')?.setValue('N')">
+              </mat-radio-button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+<div class="row g-3">
+  <label class="form-label fw-bold">
+    2.9. Con relación a los servicios e instalaciones asociados a la higiene de los ocupantes de la edificación, proporcione la siguiente información:
+    <span class="text-danger">*</span>
+  </label>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <button
+        class="btn btn-primary mt-3"
+        type="button"
+        (click)="abrirModalEdificacion2_9()">
+        Agregar Servicios por Edificación
+      </button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle text-center">
+      <thead class="table-primary align-middle" style="font-size:0.8rem;">
+        <tr>
+          <th rowspan="2">Editar</th>
+          <th rowspan="2">N° de Terreno <br><small>(Código único)</small></th>
+          <th rowspan="2">N° de Edificación <br><small>(Código único)</small></th>
+          <th colspan="2">¿Servicios higiénicos conectados a la red pública de desagüe?</th>
+          <th rowspan="2">Red de Conexión <br><small>(Si fue No, ver Tabla 1)</small></th>
+          <th rowspan="2">Descripción de Inconvenientes</th>
+          <th rowspan="2">¿Cuántos servicios higiénicos están disponibles?</th>
+          <th colspan="2">¿Se garantiza suministro constante de agua potable?</th>
+          <th colspan="2">¿Están distribuidos adecuadamente?</th>
+          <th colspan="2">¿Están diferenciados para hombres y mujeres?</th>
+          <th rowspan="2">Frecuencia de Limpieza y Mantenimiento</th>
+          <th colspan="2">¿Tienen sistemas de ventilación adecuados?</th>
+          <th rowspan="2">Eliminar</th>
+        </tr>
+
+        <tr>
+          <th>Sí</th>
+          <th>No</th>
+          <th>Sí</th>
+          <th>No</th>
+          <th>Sí</th>
+          <th>No</th>
+          <th>Sí</th>
+          <th>No</th>
+          <th>Sí</th>
+          <th>No</th>
+        </tr>
+      </thead>
+      <tbody>
+  <tr *ngFor="let servi of servicios1">
+    <td>
+      <button mat-icon-button style="color: #4a88da;" type="button" (click)="actualizarServicio(servi)">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </td>
+    <td>{{ servi.terrenoCodigo }}</td>
+    <td>{{ servi.edifica }}</td>
+
+    <td>{{ servi.p1 === 'S' ? 'X' : '' }}</td>
+    <td>{{ servi.p1 === 'N' ? 'X' : '' }}</td>
+
+    <td>{{ servi.p2 }}</td>
+
+    <td>{{ servi.p3 }}</td>
+
+    <td>{{ servi.p4 }}</td>
+
+    <td>{{ servi.p5 === 'S' ? 'X' : '' }}</td>
+    <td>{{ servi.p5 === 'N' ? 'X' : '' }}</td>
+    
+    <td>{{ servi.p6 === 'S' ? 'X' : '' }}</td>
+    <td>{{ servi.p6 === 'N' ? 'X' : '' }}</td>
+
+    <td>{{ servi.p7 === 'S' ? 'X' : '' }}</td>
+    <td>{{ servi.p7 === 'N' ? 'X' : '' }}</td>
+    
+    <td>
+      {{ servi.p8 === 1 ? 'DIARIO' : (servi.p8 === 2 ? 'INTERDIARIO' : (servi.p8 === 3 ? 'SEMANAL' : '')) }}
+    </td>
+    
+    <td>{{ servi.p9 === 'S' ? 'X' : '' }}</td>
+    <td>{{ servi.p9 === 'N' ? 'X' : '' }}</td>
+
+    <td>
+      <button mat-icon-button color="warn" style="color:#d30000;" type="button" (click)="eliminarServicio(servi)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </tr>
+</tbody>
+    </table>
+  </div>
+</div>
+
+  <div class="row g-3">
+    <div class="col-md-12">
+      <label style="color: #d30000;">* Máx. 1000 caracteres</label>
+      <textarea class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"
+        formControlName="p2_9_observaciones" maxlength="1000" placeholder="Obervaciones">
+     </textarea>
+    </div>
+  </div>
+
+
+
+
+
+<h6 style="background-color:#dee2e6; color: #000; padding: 10px; margin-left: 10px;">  2.10. Pozo a tierra</h6>
+  
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        1. ¿La Entidad cuenta con pozo a tierra?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_10_1" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        2. ¿Señale el total de pozos a tierra que tiene la Entidad?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_10_2" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="A">Entre 1-3</mat-radio-button>
+        <mat-radio-button value="B"> Entre 3 – 6</mat-radio-button>
+        <mat-radio-button value="C">Entre 6 – 10</mat-radio-button>
+        <mat-radio-button value="D">> a 10</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        3. ¿Los pozos a tierra cuentan con mantenimiento preventivo y correctivo?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_10_3" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <h6 style="background-color:#dee2e6; color: #000; padding: 10px; margin-left: 10px;">    2.11. Pararrayos</h6>
+
+
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        1. ¿La Entidad cuenta con pararrayos?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_11_1" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        2. ¿Señale el total de pararrayos que tiene la Entidad?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_11_2" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="A">Entre 1-3</mat-radio-button>
+        <mat-radio-button value="B"> Entre 3 – 6</mat-radio-button>
+        <mat-radio-button value="C">Entre 6 – 10</mat-radio-button>
+        <mat-radio-button value="D">> a 10</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        3. ¿Los pararrayos cuentan con mantenimiento preventivo y correctivo?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_11_3" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+ <div style="margin-bottom: 10px;">
+    <button mat-stroked-button color="warn" (click)="guardarSeccion2Incompleta()">Guardado Parcial</button>
+  </div>
+
+    <h6 style="background-color:#dee2e6; color: #000; padding: 10px; margin-left: 10px;"> 2.12. Servicio de electricidad <span class="text-danger">*</span></h6>
+
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      
+  
+
+       <div class="table-responsive mt-4">
+        <!-- El mat-radio-group envuelve toda la selección y se vincula a un único formControlName -->
+        <mat-radio-group formControlName="p2_12_fuente">
+          <table class="table table-bordered text-center align-middle w-full">
+            <thead class="bg-blue-100">
+              <tr>
+                <th class="p-2 w-1/2">1. ¿Cuál es la fuente del servicio eléctrico?</th>
+                <th class="p-2 w-1/2">Observaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left p-2 align-middle">
+                  <div class="flex items-center">
+                    <mat-radio-button 
+                   
+                      value="A"
+                      class="mr-2"
+                    ></mat-radio-button>
+                    <span>Red eléctrica Pública</span>
+                  </div>
+                </td>
+                <td class="p-2 align-middle">
+                  <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Detalle observaciones:</mat-label>
+                    <input matInput formControlName="p2_12_a_obser" maxlength="500">
+                  </mat-form-field>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-left p-2 align-middle">
+                  <div class="flex items-center">
+                    <mat-radio-button 
+                    
+                      value="B"
+                      class="mr-2"
+                    ></mat-radio-button>
+                    <span>Grupo electrógeno</span>
+                  </div>
+                </td>
+                <td class="p-2 align-middle">
+                  <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Detalle observaciones:</mat-label>
+                    <input matInput formControlName="p2_12_b_obser" maxlength="500">
+                  </mat-form-field>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-left p-2 align-middle">
+                  <div class="flex items-center">
+                    <mat-radio-button 
+                      value="C"
+                      class="mr-2"></mat-radio-button>
+                    <span>Paneles solares (energía fotovoltaica)</span>
+                  </div>
+                </td>
+                <td class="p-2 align-middle">
+                  <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Detalle observaciones:</mat-label>
+                    <input matInput formControlName="p2_12_c_obser" maxlength="500">
+                  </mat-form-field>
+                </td>
+              </tr>
+              <tr>
+                <td class="text-left p-2 align-top">
+                  <div class="flex items-start">
+                    <mat-radio-button 
+                      value="D"
+                      class="mr-2"></mat-radio-button>
+                    <div>
+                      <span>Otro</span>
+                      <mat-form-field appearance="outline" class="w-full mt-2">
+                        <mat-label>Especifique cuál:</mat-label>
+                        <input matInput formControlName="p2_12_otro" maxlength="500">
+                      </mat-form-field>
+                    </div>
+                  </div>
+                </td>
+                <td class="p-2 align-top">
+                  <mat-form-field appearance="outline" class="w-full">
+                    <mat-label>Detalle observaciones:</mat-label>
+                    <input matInput formControlName="p2_12_otro_obser" maxlength="500">
+                  </mat-form-field>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </mat-radio-group>
+      </div>
+
+    </div>
+  </div>
+    <h6 style="background-color:#dee2e6; color: #000; padding: 10px; margin-left: 10px;">2.13.Servicio de Gas y Combustible<span class="text-danger">*</span></h6>
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead class="table-primary">
+          <tr>
+            <th rowspan="2">Edad en años cumplidos</th>
+            <th rowspan="2">2. ¿Lo adquirido es para uso doméstico? (Marque con una "X")</th>
+            <th rowspan="2">3. ¿El presupuesto asignado es suficiente para la adquisición de gas para uso doméstico? (Marque con una "X")</th>
+            <th rowspan="2">4. ¿Lo adquirido es para uso industrial? (Marque con una "X")</th>
+            <th rowspan="2">5. ¿El presupuesto asignado es suficiente para la adquisición de gas para uso industrial? (Marque con una "X")</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td rowspan="2" style="text-align: left">
+              <mat-radio-group formControlName="p2_13_1_a" class="d-flex flex-column gap-2 mt-2" required>
+                <mat-radio-button value="A">GLP (gas licuado de petróleo)</mat-radio-button>
+                <mat-radio-button value="B">GN (gas natural)</mat-radio-button>
+                <mat-radio-button value="C">No adquiere</mat-radio-button>
+              </mat-radio-group>
+            </td>
+
+            <td class="text-center">
+              <mat-radio-group formControlName="p2_13a_2" class="d-flex justify-content-center gap-4 mt-2">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No (pase a 4.)</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td class="text-center">
+              <mat-radio-group formControlName="p2_13a_3" class="d-flex justify-content-center gap-4 mt-2">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td class="text-center">
+              <mat-radio-group formControlName="p2_13a_4" class="d-flex justify-content-center gap-4 mt-2">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td class="text-center">
+              <mat-radio-group formControlName="p2_13a_5" class="d-flex justify-content-center gap-4 mt-2" >
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+          <tr>
+            <td class="text-center">
+              <mat-radio-group formControlName="p2_13b_2" class="d-flex justify-content-center gap-4 mt-2">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No (pase a 4.)</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td class="text-center">
+              <mat-radio-group formControlName="p2_13b_3" class="d-flex justify-content-center gap-4 mt-2" >
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td class="text-center">
+              <mat-radio-group formControlName="p2_13b_4" class="d-flex justify-content-center gap-4 mt-2" >
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+            <td class="text-center">
+              <mat-radio-group formControlName="p2_13b_5" class="d-flex justify-content-center gap-4 mt-2">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+    <h6 style="background-color:#dee2e6; color: #000; padding: 10px; margin-left: 10px;"> 2.14. Servicio de Internet para el personal administrativo del CJDR.<span class="text-danger">*</span></h6>
+
+ 
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        1. ¿El CJDR cuenta con el servicio de internet?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_14_1" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        2. ¿El CJDR cuenta con personal encargado de administrar la red de internet?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p2_14_2" class="d-flex flex-row gap-4 mt-2" required>
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No-> (pase a 7.)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        3. Tipo de Suministro
+        <span class="text-danger">*</span>
+      </label>
+      <div id="p2_14_3_a" class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p2_14_3_a"
+          [checked]="ficha2Form.get('p2_14_3_a')?.value === 'S'"
+          (change)="ficha2Form.get('p2_14_3_a')?.setValue($event.checked ? 'S' : '')">
+          Satelital
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p2_14_3_b"
+          [checked]="ficha2Form.get('p2_14_3_b')?.value === 'S'"
+          (change)="ficha2Form.get('p2_14_3_b')?.setValue($event.checked ? 'S' : '')">
+          Fibra Óptica
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p2_14_3_c"
+          [checked]="ficha2Form.get('p2_14_3_c')?.value === 'S'"
+          (change)="ficha2Form.get('p2_14_3_c')?.setValue($event.checked ? 'S' : '')">
+          Coaxial
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p2_14_3_d"
+          [checked]="ficha2Form.get('p2_14_3_d')?.value === 'S'"
+          (change)="ficha2Form.get('p2_14_3_d')?.setValue($event.checked ? 'S' : '')">
+          Otro.
+        </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Detalle otro:</mat-label>
+          <input matInput formControlName="p2_14_3_d_detalle" maxlength="p2_14_3_d_detalle" (input)="validarLongitudMaxima('p2_14_3_d_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+
+       <div style="margin-bottom: 10px;">
+    <button mat-stroked-button color="warn" (click)="guardarSeccion2Incompleta()">Guardado Parcial</button>
+  </div>
+
+      <div class="col-md-12">
+        <label class="form-label fw-bold">
+          4. ¿La red mantiene perfiles de acceso libre?
+          <span class="text-danger">*</span>
+        </label>
+        <mat-radio-group formControlName="p2_14_4" class="d-flex flex-row gap-4 mt-2" required>
+          <mat-radio-button value="S">Sí</mat-radio-button>
+          <mat-radio-button value="N">No</mat-radio-button>
+        </mat-radio-group>
+          <mat-error *ngIf="campoInvalido('p2_14_4')">
+              Selecciona una opción.
+            </mat-error>
+      </div>
+      <div class="col-md-12">
+        <label class="form-label fw-bold">
+          5. ¿Todos los puntos de red tienen autenticación?
+          <span class="text-danger">*</span>
+        </label>
+        <mat-radio-group formControlName="p2_14_5" class="d-flex flex-row gap-4 mt-2" required>
+          <mat-radio-button value="S">Sí</mat-radio-button>
+          <mat-radio-button value="N">No</mat-radio-button>
+        </mat-radio-group>
+        <mat-error *ngIf="campoInvalido('p2_14_5')">
+              Selecciona una opción.
+            </mat-error>
+      </div>
+      <div class="col-md-12">
+        <label class="form-label fw-bold">
+          6. ¿El CJDR cuenta con áreas de acceso no restringido a internet?
+          <span class="text-danger">*</span>
+        </label>
+        <mat-radio-group formControlName="p2_14_6" class="d-flex flex-row gap-4 mt-2" required>
+          <mat-radio-button value="S">Sí</mat-radio-button>
+          <mat-radio-button value="N">No</mat-radio-button>
+        </mat-radio-group>
+         <mat-error *ngIf="campoInvalido('p2_14_6')">
+              Selecciona una opción.
+            </mat-error>
+      </div>
+      <div class="col-md-12">
+        <label class="form-label fw-bold">
+          7. ¿El CJDR cuenta con inhibidores de señal celular móvil/satelital?
+          <span class="text-danger">*</span>
+        </label>
+        <mat-radio-group formControlName="p2_14_7" class="d-flex flex-row gap-4 mt-2" required>
+          <mat-radio-button value="S">Sí</mat-radio-button>
+          <mat-radio-button value="N">No</mat-radio-button>
+        </mat-radio-group>
+         <mat-error *ngIf="campoInvalido('p2_14_7')">
+              Selecciona una opción.
+            </mat-error>
+      </div>
+    </div>
+  </div>
+
+<div *ngIf="listaDeErrores.length > 0" class="alert alert-danger mt-3">
+  <strong>Atención:</strong> Para continuar, por favor complete todas las preguntas faltantes.  <ul>
+  
+  </ul>
+</div>
+
+<div class="d-flex justify-content-between mt-3">
+
+    <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha2Form.invalid">
+        Validar Sección 2
+      </button>
+</div>
+  <div>
+      <button mat-flat-button color="primary" type="submit" [disabled]="ficha2Form.invalid">
+      Guardar sección Completa
+    </button>
+  </div>
+</div>
+ 
+</form>

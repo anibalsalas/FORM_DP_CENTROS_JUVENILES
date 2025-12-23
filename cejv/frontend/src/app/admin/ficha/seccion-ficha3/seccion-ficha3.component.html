@@ -1,0 +1,96 @@
+<form [formGroup]="ficha3Form" (ngSubmit)="guardarSeccion3()">
+
+    
+
+    <div class="row g-3">
+  <label class="form-label fw-bold">
+    3.1. Indique el número de personal asignado según tipo de cargo:
+    <span class="text-danger">*</span>
+  </label>
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <button
+        class="btn btn-primary mt-3"
+        type="button"
+        (click)="abrirModalPersonal()"> Agregar Personal Requerido
+      </button>
+    </div>
+  </div>
+
+
+<div class="table-responsive">
+    <table class="table table-bordered align-middle text-center">
+        <thead class="table-primary align-middle" style="font-size: 0.8rem;">
+            <tr>
+                <th rowspan="2">Acciones</th>
+                <th rowspan="2">Cargo</th>
+                <th rowspan="2">Total</th>
+                <th colspan="2">Cantidad por Sexo</th>
+                <th colspan="4">Cantidad por Régimen Laboral</th>
+                <th rowspan="2">Personal Requerido</th>
+                <th rowspan="2">Gestiones Realizadas</th>
+            </tr>
+            <tr>
+                <!-- Sub-encabezados para Sexo -->
+                <th>Mujeres</th>
+                <th>Hombres</th>
+                <!-- Sub-encabezados para Régimen -->
+                <th>728</th>
+                <th>1057 (CAS)</th>
+                <th>DL 276</th>
+                <th>Locación</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let personal of personalrh">
+                <td>
+                    <button mat-icon-button style="color: #4a88da;" type="button" (click)="actualizarPersonal(personal)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-icon-button style="color: #d30000;" type="button" (click)="eliminarPersonal(personal)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </td>
+                <td>{{ personal.cargo }}</td>
+                <td>{{ personal.total }}</td>
+                <!-- Celdas para cantidades por sexo -->
+                <td>{{ personal.cantidadMujeres ?? 0 }}</td>
+                <td>{{ personal.cantidadHombres ?? 0 }}</td>
+                <!-- Celdas para cantidades por régimen -->
+                <td>{{ personal.regimen728 ?? 0 }}</td>
+                <td>{{ personal.regimen1057 ?? 0 }}</td>
+                <td>{{ personal.regimen276 ?? 0 }}</td>
+                <td>{{ personal.regimenLocacion ?? 0 }}</td>
+                <td>{{ personal.personalRequerido }}</td>
+                <td>{{ personal.gestionesRealizadas }}</td>
+            </tr>
+            <!-- Fila para cuando no hay datos -->
+            <tr *ngIf="!personalrh || personalrh.length === 0">
+                <td colspan="11" class="text-center p-3">No hay datos de personal para mostrar.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+</div>
+
+
+    <div class="d-flex justify-content-between mt-3">
+  
+    <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha3Form.invalid">
+        Validar Sección 3
+      </button>
+</div>
+  <div>
+      <button mat-flat-button color="primary" type="submit" [disabled]="ficha3Form.invalid">
+      Guardar sección Completa
+    </button>
+  </div>
+</div>
+  </form>
+  

@@ -1,0 +1,776 @@
+
+<mat-accordion multi="false" class="my-3 container-fluid  text-left">
+  <div *ngIf="estadoFichaMensaje" class="alert" [ngClass]="estadoFichaMensaje.clase" role="alert">
+    <h4 class="alert-heading fw-bold">
+      {{ estadoFichaMensaje.texto }}
+    </h4>
+  </div>
+
+<div *ngIf="fichaCompletamenteValidada" class="alert alert-success text-left">
+  <h4 class="alert-heading fw-bold">
+  Ficha Validada Correctamente
+  </h4>
+</div>
+
+
+  <!-- Sección 0 -->
+  <mat-expansion-panel [expanded]="true">
+    <mat-expansion-panel-header style="background-color: rgba(13, 110, 253, .25); margin-bottom: 10px;">
+      <mat-panel-title>DATOS GENERALES</mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <form [formGroup]="fichaForm" (ngSubmit)="guardarFicha()">
+
+      <!-- Campo oculto guarda usuRegistro -->
+    <input type="hidden" formControlName="usuRegistro">
+  
+      <div class="row g-3 p-3">
+        <div class="col-md-6">
+       
+
+        <!-- <mat-form-field appearance="outline" class="w-100" color="primary">
+          <mat-label>Seleccione una entidad</mat-label>
+          
+          <input
+            type="text"
+            matInput
+            formControlName="nomEntidad"
+            [matAutocomplete]="auto"
+          />
+
+          <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onEntidadSelected($event)">
+            <mat-option *ngFor="let item of entidadesFiltradas | async" [value]="item.nom_entidad">
+              {{ item.nom_entidad }}
+            </mat-option>
+          </mat-autocomplete>
+
+          <mat-error *ngIf="fichaForm.get('nomEntidad')?.hasError('required')">
+            Este campo es obligatorio
+          </mat-error>
+          <mat-error *ngIf="fichaForm.get('nomEntidad')?.hasError('entidadDuplicada')">
+            Este Centro ya se encuentra registrado.
+          </mat-error>
+        </mat-form-field> -->
+
+
+
+
+
+          <mat-form-field appearance="outline" class="w-100" color="primary">
+            <mat-label>Seleccione una entidad</mat-label>
+        
+            <input type="text" matInput id="nomEntidad" formControlName="nomEntidad" [matAutocomplete]="auto"
+              [readonly]="entidadReadonly" (blur)="onEntidadBlur()" (input)="onEntidadInput()"
+              placeholder="Escriba para buscar una entidad..." />
+        
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onEntidadSelected($event)">
+              <mat-option *ngFor="let item of entidadesFiltradas | async" [value]="item.nom_entidad">
+                {{ item.nom_entidad }}
+              </mat-option>
+            </mat-autocomplete> 
+     
+            <!-- Iconos indicadores -->
+            <mat-icon matSuffix *ngIf="entidadReadonly && entidadValida" color="primary">check_circle</mat-icon>
+            <mat-icon matSuffix *ngIf="tieneErrorEntidadNoValida" color="warn">error</mat-icon>
+        
+            <!-- Mensajes de error -->
+            <mat-error *ngIf="fichaForm.get('nomEntidad')?.hasError('required')">
+              Este campo es obligatorio
+            </mat-error>
+            <mat-error *ngIf="fichaForm.get('nomEntidad')?.hasError('entidadDuplicada')">
+              Esta municipalidad ya se encuentra registrada.
+            </mat-error>
+          
+          </mat-form-field>
+
+        </div>
+         <div class="boton-habilitar mt-2" *ngIf="mostrarBotonHabilitar">        
+            <button type="button" mat-outlined-button color="warn" class="ms-2" (click)="limpiarEntidad()">
+              <mat-icon>clear</mat-icon>
+              Limpiar
+            </button>
+          </div>
+
+        <div class="row g-3">
+          <div class="col-md-8">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>ID Ficha</mat-label>
+              <input matInput [value]="idFichaGuardado" readonly disabled>
+            </mat-form-field>
+          </div>
+      
+        </div>
+
+      <!-- Encabezado tipo acordeón visual -->
+      <div class="bg-secondary text-white border border-secondary px-3 py-2 rounded-top">
+        DATOS DEL ENTREVISTADOR
+      </div>
+  <div class="d-flex mb-3">
+
+
+  <div class="flex-fill"> <!-- Espaciado entre columnas -->
+    <mat-form-field appearance="fill" style="width: 100%;">
+      <mat-label>OD o MOD</mat-label>
+      <input matInput id="txt_desc_depe_tde" formControlName="txt_desc_depe_tde" class="form-control-plaintext" type="text" (input)="convertirAMayusculas('txt_desc_depe_tde')" />
+    </mat-form-field>
+  </div>
+</div>
+
+
+
+
+ 
+
+      <div class="row g-3">
+        <div class="col-md-8">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Nombre del Comisionado/a o Entrevistador:</mat-label>
+            <input matInput formControlName="nomComisionado" maxlength="498" style="text-transform: uppercase;"   (keydown)="permitirSoloLetrasEspacios($event)"
+            (input)="convertirAMayusculas('nomComisionado')">
+            
+            <mat-error *ngIf="fichaForm.get('nomComisionado')?.hasError('required')">
+              Campo es obligatorio.
+            </mat-error>
+            <mat-error *ngIf="fichaForm.get('nomComisionado')?.hasError('maxlength')">
+              Máximo 500 caracteres permitidos.
+            </mat-error>
+            <mat-error *ngIf="fichaForm.get('nomComisionado')?.hasError('pattern')">
+              Solo se permiten letras.
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>DNI</mat-label>
+            <input matInput formControlName="dniComisionado"  maxlength="8"
+            required
+            (keydown)="permitirSoloNumeros($event)"
+          />
+          <mat-error *ngIf="fichaForm.get('dniComisionado')?.hasError('pattern')">
+            Solo se permiten 8 dígitos numéricos
+          </mat-error>
+            <mat-error *ngIf="fichaForm.get('dniComisionado')?.hasError('required')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-2">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Celular</mat-label>
+            <input matInput formControlName="celComisionado" maxlength="9"
+            required
+            (keydown)="permitirSoloNumeros($event)"
+          />
+          <mat-error *ngIf="fichaForm.get('celComisionado')?.hasError('pattern')">
+            Solo se permiten 9 dígitos numéricos
+          </mat-error>
+            <mat-error *ngIf="fichaForm.get('celComisionado')?.hasError('required')">
+              Campo obligatorio
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Correo Institucional</mat-label>
+            <input matInput formControlName="correoEntrevistador" type="email"
+            maxlength="200"
+            required
+          />
+          <mat-error *ngIf="fichaForm.get('correoEntrevistador')?.hasError('email')">
+            Correo no válido
+          </mat-error>
+          </mat-form-field>
+        </div>
+        <!-------->
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Fecha Inicio Supervisión</mat-label>
+            <input matInput [matDatepicker]="picker1" formControlName="fchSupervision" readonly [max]="today">
+
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
+          <mat-error *ngIf="fichaForm.get('fchSupervision')?.hasError('anioInvalido')">
+            El año debe ser 2025.
+          </mat-error>
+
+        </div>
+      
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Fecha Fin Supervisión</mat-label>
+            <input matInput [matDatepicker]="picker2" formControlName="fchSupervisionFin" readonly [max]="today">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+          </mat-form-field>
+          <mat-error *ngIf="fichaForm.errors?.['fechaInvalida']">
+            La fecha de fin no puede ser anterior a la fecha de inicio.
+          </mat-error>
+           <mat-error *ngIf="fichaForm.get('fchSupervisionFin')?.hasError('anioInvalido')">
+            El año debe ser 2025.
+          </mat-error>
+        </div>
+        
+       
+      </div>
+  
+      <div class="row g-3"> 
+        
+      </div>
+      
+        <div class="bg-secondary text-white border border-secondary px-3 py-2 rounded-top">
+          DATOS DE LA ENTIDAD
+        </div>
+
+        <div class="row p-3 ">
+          <div class="col-md-8">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Entidad Supervisada</mat-label>
+              <input matInput formControlName="nomEntidad" readonly class="readonly-field">
+              <mat-error *ngIf="fichaForm.get('nomEntidad')?.hasError('required')">Campo obligatorio</mat-error>            </mat-form-field>
+          </div>
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Código de Identificación</mat-label>
+              <input matInput formControlName="codUnico" maxlength="11" readonly matTooltip="RUC">
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="row p-3 ">
+              <div class="col-md-8">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Nombre de la Unidad</mat-label>
+                  <input matInput formControlName="nomUnidad" class="readonly-field">
+                </mat-form-field>
+              </div>
+       
+              <div class="col-md-4">
+                <mat-label class="mb-0">Categoría:</mat-label>
+                <mat-radio-group formControlName="categoria" class="d-flex flex-column gap-2">
+                  <mat-radio-button value="A">a. Urbano</mat-radio-button>
+                  <mat-radio-button value="B">b. Rural</mat-radio-button>
+                </mat-radio-group>
+              </div>
+            </div>
+
+        <div class="row p-3 ">
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Departamento</mat-label>
+              <input matInput formControlName="departamento" readonly>
+            </mat-form-field>
+          </div>
+
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Provincia</mat-label>
+              <input matInput formControlName="provincia" readonly>
+            </mat-form-field>
+          </div>
+
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Distrito</mat-label>
+              <input matInput formControlName="distrito" readonly>
+            </mat-form-field>
+          </div>
+        </div>
+
+         <div class="row p-3 ">
+              <div class="col-md-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Dirección</mat-label>
+                  <input matInput formControlName="direccion" class="readonly-field">
+                </mat-form-field>
+              </div>
+       
+          
+            </div>
+
+        <div class="row p-3 ">
+          <div class="col-md-8">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Correo Institucional</mat-label>
+              <input matInput formControlName="correoInstitucional" readonly>
+            </mat-form-field>
+          </div>
+
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Teléfono Institucional</mat-label>
+              <input matInput formControlName="telInstitucional" readonly>
+            </mat-form-field>
+          </div>
+        </div>
+
+            
+
+
+
+
+
+      
+        <div class="bg-secondary text-white border border-secondary px-3 py-2 rounded-top">
+          DATOS DEL FUNCIONARIO ENTREVISTADO
+        </div>
+
+     
+    <div class="row g-3">
+        <div class="col-md-8">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Nombres y Apellidos del Funcionario:</mat-label>
+            <input matInput formControlName="nomFuncionario" maxlength="498" style="text-transform: uppercase;"   (keydown)="permitirSoloLetrasEspacios($event)"
+            (input)="convertirAMayusculas('nomFuncionario')">
+            
+            <mat-error *ngIf="fichaForm.get('nomFuncionario')?.hasError('required')">
+              Campo es obligatorio.
+            </mat-error>
+            <mat-error *ngIf="fichaForm.get('nomFuncionario')?.hasError('maxlength')">
+              Máximo 500 caracteres permitidos.
+            </mat-error>
+            <mat-error *ngIf="fichaForm.get('nomFuncionario')?.hasError('pattern')">
+              Solo se permiten letras.
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>DNI</mat-label>
+            <input matInput formControlName="dniFuncionario"  maxlength="8"
+            required
+            (keydown)="permitirSoloNumeros($event)"
+          />
+          <mat-error *ngIf="fichaForm.get('dniFuncionario')?.hasError('pattern')">
+            Solo se permiten 8 dígitos numéricos
+          </mat-error>
+            <mat-error *ngIf="fichaForm.get('dniFuncionario')?.hasError('required')">Campo obligatorio</mat-error>
+          </mat-form-field>
+        </div>
+
+
+
+   
+
+      </div>
+
+
+      <div class="row g-3">
+        <div class="col-md-8">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cargo:</mat-label>
+            <input matInput formControlName="cargoFuncionario" maxlength="200" style="text-transform: uppercase;"
+              (keydown)="permitirSoloLetrasEspacios($event)" (input)="convertirAMayusculas('cargoFuncionario')" />
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Documento del Cargo</mat-label>
+            <input matInput formControlName="docFuncionario" required />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-8">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Profesión :</mat-label>
+            <input matInput formControlName="profesionFuncionario" maxlength="100" style="text-transform: uppercase;"
+              (keydown)="permitirSoloLetrasEspacios($event)" (input)="convertirAMayusculas('profesionFuncionario')" />
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Especialidad :</mat-label>
+            <input matInput formControlName="especialidadFuncionario" style="text-transform: uppercase;"
+              (keydown)="permitirSoloLetrasEspacios($event)" (input)="convertirAMayusculas('especialidadFuncionario')" />
+          </mat-form-field>
+        </div>
+      </div>
+
+
+       <div class="row  g-3">
+          <div class="col-md-8">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Correo Institucional</mat-label>
+              <input matInput formControlName="correoFuncionario" >
+            </mat-form-field>
+          </div>
+
+          <div class="col-md-4">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Nro de Celular</mat-label>
+              <input matInput formControlName="celFuncionario"   maxlength="9"  (keydown)="permitirSoloNumeros($event)"  >
+            </mat-form-field>
+          </div>
+        </div>
+
+  <div class="row  g-3 ">
+  <div class="col-md-8">
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Fecha de inicio en el cargo:</mat-label>
+    <input
+      matInput
+      [matDatepicker]="picker3"
+      formControlName="fechaInicioCargo"
+      readonly
+      [max]="today"
+      (click)="picker3.open()"
+      (focus)="picker3.open()" 
+      style="cursor: pointer;" 
+    />
+
+    <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+    <mat-datepicker #picker3></mat-datepicker>
+  </mat-form-field>
+</div>
+
+
+<div class="col-md-4">
+    <!-- Etiqueta para el grupo de radio -->
+    <mat-label class="mb-0">Nivel de estudios alcanzados:</mat-label>
+  
+    <!-- Grupo de botones de radio -->
+    <mat-radio-group formControlName="estudiosFuncionario" class="d-flex flex-column gap-2">
+      <mat-radio-button value="A">Secundaria completa</mat-radio-button>
+      <mat-radio-button value="B">Educación Superior incompleta</mat-radio-button>
+      <mat-radio-button value="C">Educación Superior no universitaria completa </mat-radio-button>
+      <mat-radio-button value="D">Educación Superior Universitaria completa</mat-radio-button>
+      <mat-radio-button value="E" class="d-flex align-items-center">
+        Otro
+      </mat-radio-button>
+      <div *ngIf="fichaForm.get('estudiosFuncionario')?.value === 'E'" class="ms-3 w-100">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique</mat-label>
+          <input matInput formControlName="estudiosFuncionarioOtros" maxlength="1000" />
+          <mat-error *ngIf="fichaForm.get('estudiosFuncionarioOtros')?.hasError('required')">
+            Campo requerido.
+          </mat-error>
+
+        </mat-form-field>
+      </div>
+    </mat-radio-group>
+   
+  </div>
+  </div>
+      
+
+
+        <div class="col-12 text-end">
+          <button  mat-flat-button  type="submit" >Guardar</button>
+          <button mat-button  type="button" (click)="cancelar()">Cancelar</button>
+        </div>
+      </div>
+    </form>
+
+  </mat-expansion-panel>
+
+  <!-- Sección 1 -->
+  <mat-expansion-panel *ngIf="mostrar.s1" (opened)="avisarSeccion1Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>I. ASPECTOS GENERALES DEL PROGRAMA JUVENILES</mat-panel-title>
+        <strong  class="alert alert-success" *ngIf="completadas.s1">✔ Sección 1 Completada</strong>
+                       <strong class="alert alert-success" *ngIf="validadas.s1">✔ Validada</strong>
+
+    </mat-expansion-panel-header>
+
+
+<app-seccion-ficha1
+  [datosFicha1]="datosFicha1"
+  (p1TotalChange)="totalP1_1_total_total = $event"
+    (onGuardar)="cargarFichaCompleta(idFichaGuardado)" 
+  (onEstadoActualizado)="actualizarEstadoSeccion('s1', $event)" (seccionValidada)="marcarSeccionValidada(1)"
+   [activarAutosave]="activarAutosaveS1"> 
+
+</app-seccion-ficha1>
+
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s1">
+      <strong>✔ Sección 1 guardada completa</strong>
+    </div>
+    <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s1">
+      <strong>✔ Sección 1 Validada</strong>
+    </div>
+
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s1 && completadas.s1 === false">
+      <strong>⚠ Sección 1 incompleta</strong>
+    </div>
+   
+  </mat-expansion-panel>
+
+  <mat-expansion-panel *ngIf="mostrar.s2" (opened)="avisarSeccion2Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>II. INFRAESTRUCTURA Y SERVICIOS BASICOS </mat-panel-title>
+      <strong  class="alert alert-success" *ngIf="completadas.s2">✔ Sección 2 Completada</strong>
+       <strong class="alert alert-success" *ngIf="validadas.s2">✔ Validada</strong>
+
+    </mat-expansion-panel-header>
+
+<app-seccion-ficha2
+  [datosFicha2]="datosFicha2"
+    (onGuardar)="cargarFichaCompleta(idFichaGuardado)" 
+  (onEstadoActualizado)="actualizarEstadoSeccion('s2', $event)"  (seccionValidada)="marcarSeccionValidada(2)"  [activarAutosave]="activarAutosaveS2">
+</app-seccion-ficha2>
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s2">
+      <strong>✔ Sección 2 guardada completa</strong>
+    </div>
+      <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s2">
+      <strong>✔ Sección 2 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s2 && completadas.s2 === false">
+      <strong>⚠ Sección 2 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel *ngIf="mostrar.s3" (opened)="avisarSeccion3Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>III. PERSONAL – RRHH  </mat-panel-title>
+        <strong  class="alert alert-success" *ngIf="completadas.s3">✔ Sección 3 Completada</strong>
+               <strong class="alert alert-success" *ngIf="validadas.s3">✔ Validada</strong>
+
+    </mat-expansion-panel-header>
+
+ 
+    <app-seccion-ficha3
+      [datosFicha3]="datosFicha3"
+        (onGuardar)="cargarFichaCompleta(idFichaGuardado)" 
+      (onEstadoActualizado)="actualizarEstadoSeccion('s3', $event)"
+      (seccionValidada)="marcarSeccionValidada(3)" 
+       [activarAutosave]="activarAutosaveS3">
+    </app-seccion-ficha3>
+
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s3">
+      <strong>✔ Sección 3 guardada completa</strong>
+    </div>
+     
+      <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s3">
+      <strong>✔ Sección 3 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s3 && completadas.s3 === false">
+      <strong>⚠ Sección 3 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel *ngIf="mostrar.s4" (opened)="avisarSeccion4Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>IV. SEGURIDAD</mat-panel-title>
+        <strong  class="alert alert-success" *ngIf="completadas.s4">✔ Sección 4 Completada</strong>
+           <strong class="alert alert-success" *ngIf="validadas.s4">✔ Validada</strong>
+
+    </mat-expansion-panel-header>
+
+
+    <app-seccion-ficha4
+      [datosFicha4]="datosFicha4"
+        (onGuardar)="cargarFichaCompleta(idFichaGuardado)" 
+      (onEstadoActualizado)="actualizarEstadoSeccion('s4', $event)" (seccionValidada)="marcarSeccionValidada(4)" [activarAutosave]="activarAutosaveS4"> 
+    </app-seccion-ficha4>
+
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s4">
+      <strong>✔ Sección 4 guardada completa</strong>
+    </div>
+    <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s4">
+      <strong>✔ Sección 4 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s4 && completadas.s4 === false">
+      <strong>⚠ Sección 4 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel *ngIf="mostrar.s5" (opened)="avisarSeccion5Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>V. SALUD</mat-panel-title>
+   <strong  class="alert alert-success" *ngIf="completadas.s5">✔ Sección 5 Completada</strong>
+   <strong class="alert alert-success" *ngIf="validadas.s5">✔ Validada</strong>
+
+
+    </mat-expansion-panel-header>
+                <app-seccion-ficha5 [datosFicha5]="datosFicha5"   (onGuardar)="cargarFichaCompleta(idFichaGuardado)"  
+                (onEstadoActualizado)="actualizarEstadoSeccion('s5', $event)"
+                (seccionValidada)="marcarSeccionValidada(5)" [activarAutosave]="activarAutosaveS5"></app-seccion-ficha5>
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s5">
+      <strong>✔ Sección 5 guardada completa</strong>
+    </div>
+    <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s5">
+      <strong>✔ Sección 5 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s5 && completadas.s5 === false">
+      <strong>⚠ Sección 5 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel *ngIf="mostrar.s6" (opened)="avisarSeccion6Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>VI. ALIMENTACION</mat-panel-title>
+         <strong  class="alert alert-success" *ngIf="completadas.s6">✔ Sección 6 Completada</strong>
+        <strong class="alert alert-success" *ngIf="validadas.s6">✔ Validada</strong>
+
+
+    </mat-expansion-panel-header>
+                    <app-seccion-ficha6 [datosFicha6]="datosFicha6"     (onGuardar)="cargarFichaCompleta(idFichaGuardado)" 
+                     (onEstadoActualizado)="actualizarEstadoSeccion('s6', $event)"
+                     (seccionValidada)="marcarSeccionValidada(6)" [activarAutosave]="activarAutosaveS6"></app-seccion-ficha6>
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s6">
+      <strong>✔ Sección 6 guardada completa</strong>
+    </div>
+     <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s6">
+      <strong>✔ Sección 6 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s6 && completadas.s6 === false">
+      <strong>⚠ Sección 6 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel *ngIf="mostrar.s7" (opened)="avisarSeccion7Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>VII. CONTACTO CON FAMILIARES</mat-panel-title>
+               <strong  class="alert alert-success" *ngIf="completadas.s7">✔ Sección 7 Completada</strong>
+                                    <strong class="alert alert-success" *ngIf="validadas.s7">✔ Validada</strong>
+
+
+    </mat-expansion-panel-header>
+        <app-seccion-ficha7
+          [datosFicha7]="datosFicha7"
+            (onGuardar)="cargarFichaCompleta(idFichaGuardado)" 
+          (onEstadoActualizado)="actualizarEstadoSeccion('s7', $event)"
+          (seccionValidada)="marcarSeccionValidada(7)" >
+        </app-seccion-ficha7>
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s7">
+      <strong>✔ Sección 7 guardada completa</strong>
+    </div>
+      <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s7">
+      <strong>✔ Sección 7 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s7 && completadas.s7 === false">
+      <strong>⚠ Sección 7 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+
+
+
+
+  
+  <mat-expansion-panel *ngIf="mostrar.s8" (opened)="avisarSeccion8Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>VIII. TRATAMIENTO DE ADOLESCENTES</mat-panel-title>
+    <strong  class="alert alert-success" *ngIf="completadas.s8">✔ Sección 8 Completada</strong>
+                     <strong class="alert alert-success" *ngIf="validadas.s8">✔ Validada</strong>
+
+
+    </mat-expansion-panel-header>
+                <app-seccion-ficha8
+                  [totalFicha1FromS1]="totalP1_1_total_total"
+                  [datosFicha8]="datosFicha8" 
+                    (onGuardar)="cargarFichaCompleta(idFichaGuardado)"  
+                  (onEstadoActualizado)="actualizarEstadoSeccion('s8', $event)"
+                  (seccionValidada)="marcarSeccionValidada(8)" 
+                  [activarAutosave]="activarAutosaveS8">
+              </app-seccion-ficha8>
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s8">
+      <strong>✔ Sección 8 guardada completa</strong>
+    </div>
+    <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s8">
+      <strong>✔ Sección 8 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s8 && completadas.s8 === false">
+      <strong>⚠ Sección 8 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+
+
+
+
+  
+  <mat-expansion-panel *ngIf="mostrar.s9" (opened)="avisarSeccion9Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>IX. VINCULACION INTERINSTITUCIONAL</mat-panel-title>
+          <strong  class="alert alert-success" *ngIf="completadas.s9">✔ Sección 9 Completada</strong>
+                 <strong class="alert alert-success" *ngIf="validadas.s9">✔ Validada</strong>
+
+
+    </mat-expansion-panel-header>
+                <app-seccion-ficha9
+                  [datosFicha9]="datosFicha9" 
+                    (onGuardar)="cargarFichaCompleta(idFichaGuardado)"  
+                  (onEstadoActualizado)="actualizarEstadoSeccion('s9', $event)"
+                  (seccionValidada)="marcarSeccionValidada(9)" 
+                  [activarAutosave]="activarAutosaveS9">
+              </app-seccion-ficha9>
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s9">
+      <strong>✔ Sección 9 guardada completa</strong>
+    </div>
+    <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s9">
+      <strong>✔ Sección 9 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s9 && completadas.s9 === false">
+      <strong>⚠ Sección 9 incompleta</strong>
+    </div>
+  
+  </mat-expansion-panel>
+
+  <mat-expansion-panel *ngIf="mostrar.s10" (opened)="avisarSeccion10Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>X. IDENTIFICACION DE NECESIDADES DE INVERSION</mat-panel-title>
+      <strong  class="alert alert-success" *ngIf="completadas.s10">✔ Sección 10 Completada</strong>
+       <strong class="alert alert-success" *ngIf="validadas.s10">✔ Validada</strong>
+
+    </mat-expansion-panel-header>
+                <app-seccion-ficha10
+                  [datosFicha10]="datosFicha10" 
+                    (onGuardar)="cargarFichaCompleta(idFichaGuardado)"  
+                  (onEstadoActualizado)="actualizarEstadoSeccion('s10', $event)"
+                  (seccionValidada)="marcarSeccionValidada(10)" 
+                  [activarAutosave]="activarAutosaveS10">
+              </app-seccion-ficha10>
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s10">
+      <strong>✔ Sección 10 guardada completa</strong>
+    </div>
+    <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s10">
+      <strong>✔ Sección 10 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s10 && completadas.s10 === false">
+      <strong>⚠ Sección 10 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel *ngIf="mostrar.s11" (opened)="avisarSeccion11Opened()">
+    <mat-expansion-panel-header style="background-color: #dee2e6; margin-bottom: 8px;">
+      <mat-panel-title>XI. NIÑOS/AS – SOLO PARA CENTRO JUVENIL SANTA MARGARITA</mat-panel-title>
+    <strong  class="alert alert-success" *ngIf="completadas.s11">✔ Sección 11 Completada</strong>
+    <strong class="alert alert-success" *ngIf="validadas.s11">✔ Validada</strong>
+    </mat-expansion-panel-header>
+                <app-seccion-ficha11 *ngIf="datosFicha11" 
+                 [totalFicha1FromS1]="totalP1_1_total_total"
+                   [activarAutosave]="activarAutosaveS11"
+                  [datosFicha11]="datosFicha11" 
+                    (onGuardar)="cargarFichaCompleta(idFichaGuardado)"  
+                  (onEstadoActualizado)="actualizarEstadoSeccion('s11', $event)"
+                  (seccionValidada)="marcarSeccionValidada(11)" 
+                >
+              </app-seccion-ficha11>
+
+
+    <div class="alert alert-success mt-2 mx-3" *ngIf="completadas.s11">
+      <strong>✔ Sección 11 guardada completa</strong>
+    </div>
+    <div class="alert alert-success mt-2 mx-3" *ngIf="validadas.s11">
+      <strong>✔ Sección 11 Validada</strong>
+    </div>
+    <div class="alert alert-warning mt-2 mx-3" *ngIf="mostrar.s11 && completadas.s11 === false">
+      <strong>⚠ Sección 11 incompleta</strong>
+    </div>
+  </mat-expansion-panel>
+
+</mat-accordion>

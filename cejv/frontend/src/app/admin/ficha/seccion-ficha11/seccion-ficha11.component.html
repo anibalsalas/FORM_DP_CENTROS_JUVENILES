@@ -1,0 +1,496 @@
+ <div [formGroup]="ficha11Form">
+ 
+  <div class="alert alert-secondary" role="alert">
+    <b>Niños/as (SOLO PARA CENTROS JUVENILES DE DIAGNOSTICO Y REHABILITACIÓN SANTA MARGARITA)</b>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.1 ¿Actualmente hay niños o niñas en el CJDR?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_1" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No -> (pase a comentarios finales)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+ <div id="div_completo">
+  <div class="row g-2 align-items-center p-3">
+    <div class="col-auto">
+      <label class="form-label fw-bold mb-0">
+        11.1.1 ¿Cuántos niños..<span class="text-danger">*</span>
+      </label>
+    </div>
+    <div class="col-md-3">
+      <input type="number" class="form-control" formControlName="p11_1_1_ninio" (input)="limitLengthAndValueCero($event, 'p11_1_1_ninio')" />
+    </div>
+  </div>
+  <div class="row g-2 align-items-center p-3">
+    <div class="col-auto">
+      <label class="form-label fw-bold mb-0">
+        11.1.2 ¿Cuántas niñas..<span class="text-danger">*</span>
+      </label>
+    </div>
+    <div class="col-md-3">
+      <input type="number" class="form-control" formControlName="p11_1_2_ninia" (input)="limitLengthAndValueCero($event, 'p11_1_2_ninia')" />
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.1.3  ¿Existen los siguientes espacios especiales para el cuidado de niños/as?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p11_1_3a"
+          [checked]="ficha11Form.get('p11_1_3a')?.value === 'S'"
+          (change)="ficha11Form.get('p11_1_3a')?.setValue($event.checked ? 'S' : '')">
+          Espacios residenciales adaptados
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_1_3b"
+          [checked]="ficha11Form.get('p11_1_3b')?.value === 'S'"
+          (change)="ficha11Form.get('p11_1_3b')?.setValue($event.checked ? 'S' : '')">
+          Ambientes lúdico o recreativos
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_1_3c"
+          [checked]="ficha11Form.get('p11_1_3c')?.value === 'S'"
+          (change)="ficha11Form.get('p11_1_3c')?.setValue($event.checked ? 'S' : '')">
+          Áreas para vinculación familiar
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_1_3d"
+          [checked]="ficha11Form.get('p11_1_3d')?.value === 'S'"
+          (change)="ficha11Form.get('p11_1_3d')?.setValue($event.checked ? 'S' : '')">
+          Áreas educativas y de desarrollo
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_1_3e"
+          [checked]="ficha11Form.get('p11_1_3e')?.value === 'S'"
+          (change)="ficha11Form.get('p11_1_3e')?.setValue($event.checked ? 'S' : '')">
+          Instalaciones sanitarias especializadas
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_1_3f"
+          [checked]="ficha11Form.get('p11_1_3f')?.value === 'S'"
+          (change)="ficha11Form.get('p11_1_3f')?.setValue($event.checked ? 'S' : '')">
+          Espacios de transición
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_1_3g"
+          [checked]="ficha11Form.get('p11_1_3g')?.value === 'S'"
+          (change)="ficha11Form.get('p11_1_3g')?.setValue($event.checked ? 'S' : '')">
+          Otros
+        </mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p11_1_3g_detalle" maxlength="499" (input)="validarLongitudMaxima('p11_1_3g_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+      <div style="margin-bottom: 15px;">
+        <button mat-stroked-button color="warn" (click)="guardarSeccion11Incompleta()">Guardado Parcial</button>
+      </div>
+   
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.2. ¿Los niños/as reciben educación por parte del ente rector (Ministerio de Educación)?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_2" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No-> (pase a 11.3)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.2.1. Mencione las actividades diarias y quien las brinda
+      </label>
+      <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p11_2_1" maxlength="1000" placeholder="Máx. 1000 caracteres">
+      </textarea>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.3. ¿Existe alimentación diferenciada para los niños(as)?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_3" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S"> Si ->(pase a 11.3.2)</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.3.1. Precisar los motivos por los que no se brinda
+      </label>
+      <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p11_3_1" maxlength="1000" placeholder="Máx. 1000 caracteres">
+      </textarea>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.3.2 ¿Se realiza el acompañamiento en el control de Niño sano?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_3_2" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S"> Si</mat-radio-button>
+        <mat-radio-button value="N"> No-> (pase a 11.5)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.4. ¿Quién se encarga del traslado de los menores al control?
+      </label>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Detalle.</mat-label>
+        <input matInput formControlName="p11_4" maxlength="499" (input)="validarLongitudMaxima('p11_4', 499)" />
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.4.1. En caso de haber especificado un encargado en la pregunta anterior, este cumple con llevar a los niños a sus controles:
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_4_1" class="d-flex flex-column mt-2">
+        <mat-radio-button value="A">1. En todos los casos</mat-radio-button>
+        <mat-radio-button value="B">2. En la mayoría de casos</mat-radio-button>
+        <mat-radio-button value="C">3. La mitad de los casos</mat-radio-button>
+        <mat-radio-button value="D">4. En pocos casos</mat-radio-button>
+        <mat-radio-button value="E">5. En ningún caso → (pase a 11.5)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+    <div style="margin-bottom: 15px;">
+        <button mat-stroked-button color="warn" (click)="guardarSeccion11Incompleta()">Guardado Parcial</button>
+      </div>
+      
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.4.2. En caso de haber especificado 1, 2, 3 ó 4 en la pregunta anterior, el encargado cumple con llevar a los menores a sus controles en su debida oportunidad:
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_4_2" class="d-flex flex-column mt-2">
+        <mat-radio-button value="A">En todos los casos</mat-radio-button>
+        <mat-radio-button value="B">En la mayoría de casos</mat-radio-button>
+        <mat-radio-button value="C">La mitad de los casos</mat-radio-button>
+        <mat-radio-button value="D">En pocos casos</mat-radio-button>
+        <mat-radio-button value="E">En ningún caso</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.4.3. ¿Existe algún documento normativo que regule el acompañamiento al control de niño sano?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_4_3" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S"> Si</mat-radio-button>
+        <mat-radio-button value="N"> No -> (pase a 11.5)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.4.3.1 Especificar:
+      </label>
+      <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p11_4_3_1detalle" maxlength="1000"
+        placeholder="Máx. 1000 caracteres">
+      </textarea>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.5. ¿Existe personal especializado a cargo de los niños/as? (que no sean las adolescentes)
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_5" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No </mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.5.1 Especificar
+      </label>
+      <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p11_5_1detallar" maxlength="1000"
+        placeholder="Máx. 1000 caracteres">
+      </textarea>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.6 ¿Se realizan actividades recreativas dirigidas a niños/as?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p11_6a"
+          [checked]="ficha11Form.get('p11_6a')?.value === 'S'"
+          (change)="ficha11Form.get('p11_6a')?.setValue($event.checked ? 'S' : '')">
+          Aprestamiento de aprendizaje
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_6b"
+          [checked]="ficha11Form.get('p11_6b')?.value === 'S'"
+          (change)="ficha11Form.get('p11_6b')?.setValue($event.checked ? 'S' : '')">
+          Estimulación temprana
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_6c"
+          [checked]="ficha11Form.get('p11_6c')?.value === 'S'"
+          (change)="ficha11Form.get('p11_6c')?.setValue($event.checked ? 'S' : '')">
+          Recreación
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p11_6d"
+          [checked]="ficha11Form.get('p11_6d')?.value === 'S'"
+          (change)="ficha11Form.get('p11_6d')?.setValue($event.checked ? 'S' : '')">
+          Otras
+        </mat-checkbox>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Especifique:</mat-label>
+            <input matInput formControlName="p11_6d_detalle" maxlength="499" (input)="validarLongitudMaxima('p11_6d_detalle', 499)"/>
+          </mat-form-field>
+        </div>
+        <mat-checkbox
+          formControlName="p11_6e"
+          [checked]="ficha11Form.get('p11_6e')?.value === 'S'"
+          (change)="ficha11Form.get('p11_6e')?.setValue($event.checked ? 'S' : '')">
+          No se realizan actividades recreativas
+        </mat-checkbox>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.7. ¿Se cuenta con un registro de la relación de adolescentes que tienen hijos/as fuera del CJDR?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_7" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No  -> (pase a 11.10)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.8. ¿Cuáles han sido las acciones tomadas para facilitar el contacto de las adolescentes con sus hijos/as?
+      </label>
+      <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p11_8" maxlength="1000"
+        placeholder="Máx. 1000 caracteres">
+      </textarea>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.9. ¿Existe un ambiente diferenciado para hijos/as de las Adolescentes en Conflicto con la Ley Penal?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p11_9" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.9.1. De haber marcado “Sí”, indique qué ambiente es:
+      </label>
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Detalle:</mat-label>
+        <input matInput formControlName="p11_9_1" maxlength="499" (input)="validarLongitudMaxima('p11_9_1', 499)" />
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        11.10 Indicar para el CJDR la presencia de grupos poblacionales específicos por edad para el año 2025.
+        <span class="text-danger">*</span>
+      </label><br>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle" style="table-layout: fixed; min-width: 2000px;">
+          <thead class="table-primary">
+          <tr>
+            <th style="text-align: left"><label>Grupo</label></th>
+            <th style="min-width: 200px;">14</th>
+            <th style="min-width: 200px;">15</th>
+            <th style="min-width: 200px;">16</th>
+            <th style="min-width: 200px;">17</th>
+            <th style="min-width: 200px;">18</th>
+            <th style="min-width: 200px;">19</th>
+            <th style="min-width: 200px;">20</th>
+            <th style="min-width: 200px;">21</th>
+            <th style="min-width: 200px;">22</th>
+            <th style="min-width: 200px;">23</th>
+            <th style="min-width: 200px;">24</th>
+            <th style="min-width: 200px;">25</th>
+            <th style="min-width: 200px;">26</th>
+            <th style="min-width: 200px;">27</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td class="text-start">1. Mujeres adolescentes embarazadas</td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_14" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_14')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_15" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_15')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_16" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_16')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_17" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_17')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_18" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_18')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_19" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_19')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_20" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_20')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_21" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_21')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_22" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_22')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_23" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_23')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_24" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_24')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_25" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_25')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_26" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_26')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_1_27" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_1_27')" /></td>
+          </tr>
+          <tr>
+            <td class="text-start">2.  Madres adolescentes con hijos a su cargo en el Centro Juvenil</td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_14" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_14')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_15" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_15')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_16" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_16')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_17" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_17')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_18" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_18')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_19" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_19')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_20" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_20')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_21" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_21')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_22" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_22')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_23" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_23')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_24" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_24')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_25" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_25')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_26" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_26')" /></td>
+            <td><input type="number" class="form-control" formControlName="p11_10_2_27" min="0" (keydown)="onNumberKeyDown($event)" (input)="limitLengthAndValue($event, 'p11_10_2_27')" /></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="row mt-2">
+  <div class="col-md-4 ms-auto">
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Total</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="p11_10_total"
+        [readonly]="true"
+        [max]="totalFicha1" />
+
+      <mat-error *ngIf="ficha11Form.get('p11_10_total')?.invalid">
+        <ng-container *ngIf="ficha11Form.get('p11_10_total')?.hasError('max')
+                          || ficha11Form.get('p11_10_total')?.hasError('maxFromTotalFicha1')">
+          No debe ser mayor a {{ totalFicha1 | number:'1.0-2' }} , población declarada en la Sección 1 - Pregunta 1.1.
+        </ng-container>
+      </mat-error>
+    </mat-form-field>
+  </div>
+</div>
+
+
+  </div>
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        COMENTARIOS FINALES:
+      </label>
+      <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="comentario_final" maxlength="1000"
+        placeholder="Máx. 1000 caracteres">
+      </textarea>
+    </div>
+  </div>
+
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        DECLARACIÓN JURADA
+        <span class="text-danger">*</span>
+      </label><br>
+      <ng-container>
+        <mat-checkbox formControlName="declaracion" aria-required="">
+          <b>DECLARO</b> que lo expresado procedentemente es verdad, otorgando la presente al amparo de lo establecido la Ley Nº 27815,
+          Ley del Código de Ética de la Función Pública; en particular, respecto al deber regulado en el numeral 2 del artículo 7,
+          sobre Deberes de la Función Pública: 2. Transparencia: “Debe ejecutar los actos del servicio de manera transparente,
+          ello implica que dichos actos tienen en principio carácter público y son accesibles al conocimiento de toda persona naturales
+          o jurídica. El servidor público debe de brindar y facilitar información fidedigna, completa y oportuna”. </mat-checkbox><br>
+      </ng-container>
+
+    </div>
+  </div>
+
+
+  <app-subir-archivo
+    [idFicha]="ficha11Form.get('idFicha')?.value"
+    [codUnico]="ficha11Form.get('codUnico')?.value"
+    idInputFile="s11_arch">
+  </app-subir-archivo>
+
+
+
+  <div class="d-flex justify-content-between mt-3">
+    <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()" (click)="validarSeccion()"
+        [disabled]="ficha11Form.invalid">
+        Validar Sección 11
+      </button>
+    </div>
+    <div>
+ 
+      
+          <button mat-flat-button color="primary" type="button" 
+              (click)="guardarSeccion11()" 
+              [disabled]="ficha11Form.invalid">
+              Guardar sección Completa
+      </button>
+
+    </div>
+  </div>
+
+  </div>

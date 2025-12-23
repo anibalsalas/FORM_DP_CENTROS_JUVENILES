@@ -1,0 +1,62 @@
+
+<!-- src/app/reportes/reportes1.component.html -->
+<div class="container-fluid reporte-container">
+  <mat-card>
+    <mat-card-header class="border-0 pb-0">
+      <mat-card-title class="reporte-title">
+        <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+        Seleccione un reporte para generar
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content class="py-0 mt-4">
+      <form [formGroup]="reporteForm" class="mt-3">
+        <div *ngIf="listaReportes$ | async as reportes; else loading">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Reporte</mat-label>
+            <mat-select formControlName="reporteSeleccionado">
+              <mat-option *ngFor="let reporte of reportes" [value]="reporte">
+                {{ reporte.nombreReporte }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="reporteForm.get('reporteSeleccionado')?.hasError('required')">
+              Debe seleccionar un reporte.
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <ng-template #loading>
+          <div class="d-flex justify-content-center align-items-center py-5">
+            <mat-spinner diameter="40"></mat-spinner>
+          </div>
+        </ng-template>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="d-flex justify-content-end border-0 pt-2 bg-white">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="generarReporte1()"
+        [disabled]="reporteForm.invalid || descargando"
+        class="btn-lg rounded-pill px-4 shadow-sm d-flex align-items-center gap-2"
+      >
+        <mat-spinner *ngIf="descargando" [diameter]="20"></mat-spinner>
+        <i *ngIf="!descargando" class="bi bi-download"></i>
+        <span>{{ descargando ? 'Generando...' : 'Generar Reporte' }}</span>
+      </button>
+    </mat-card-actions>
+
+    <!-- Previsualización PDF -->
+    <div *ngIf="iframeUrl" class="mt-4 w-100 d-flex justify-content-center">
+      <iframe
+        [src]="iframeUrl | safeUrl"
+        width="100%"
+        height="700"
+        frameborder="0"
+        class="shadow-sm rounded"
+        style="background:#fff; min-height:600px;"
+      ></iframe>
+    </div>
+  </mat-card>
+</div>

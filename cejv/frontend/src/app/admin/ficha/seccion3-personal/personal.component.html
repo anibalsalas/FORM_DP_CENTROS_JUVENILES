@@ -1,0 +1,116 @@
+<h2 mat-dialog-title>
+    {{ data?.id3 ? 'Actualizar Registro de Personal' : 'Agregar Registro de Personal' }}
+</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="personalForm" class="d-flex flex-column gap-3">
+
+        <!-- Campo: Cargo -->
+        <mat-form-field appearance="outline">
+            <mat-label>Cargo</mat-label>
+            <mat-select formControlName="cargo">
+                <mat-option *ngFor="let cargo of listaCargos" [value]="cargo.value">
+                    {{ cargo.viewValue }}
+                </mat-option>
+            </mat-select>
+            <mat-error *ngIf="personalForm.get('cargo')?.hasError('required')">El cargo es obligatorio.</mat-error>
+        </mat-form-field>
+        
+        <!-- Campo: Total de Personal -->
+        <mat-form-field appearance="outline">
+            <mat-label>Total de Personal en el Cargo</mat-label>
+            <input matInput type="number" formControlName="total" placeholder="0" min="0"  readonly>
+           
+            <mat-error *ngIf="personalForm.get('total')?.hasError('min')">El valor debe ser 0 o mayor.</mat-error>
+        </mat-form-field>
+        
+        <!-- Sección: Cantidad por Sexo -->
+        <div>
+            <label class="form-label fw-bold">Cantidad de Personal por Sexo</label>
+            <div class="d-flex flex-column flex-md-row gap-3 mt-2">
+                <mat-form-field appearance="outline" class="flex-fill">
+                    <mat-label>Mujeres</mat-label>
+                    <input matInput type="number" formControlName="cantidadMujeres" placeholder="0" min="0"  max="999" (input)="limitarDigitosGenerico($event, 'cantidadMujeres', 3)">
+                    <mat-error *ngIf="personalForm.get('cantidadMujeres')?.hasError('pattern')">
+                        Solo se admiten números.
+                    </mat-error>
+                    <mat-error *ngIf="personalForm.get('cantidadMujeres')?.hasError('maxlength')">
+                        Máximo 4 dígitos.
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="flex-fill">
+                    <mat-label>Hombres</mat-label>
+                    <input matInput type="number" formControlName="cantidadHombres" placeholder="0"  min="0"  max="999" (input)="limitarDigitosGenerico($event, 'cantidadHombres', 3)">
+                    <mat-error *ngIf="personalForm.get('cantidadHombres')?.hasError('pattern')">
+                        Solo se admiten números.
+                    </mat-error>
+                    <mat-error *ngIf="personalForm.get('cantidadHombres')?.hasError('maxlength')">
+                        Máximo 4 dígitos.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <!-- Sección: Cantidad por Régimen Laboral -->
+        <div>
+            <label class="form-label fw-bold">Cantidad de Personal por Régimen Laboral</label>
+            <div class="d-flex flex-column gap-3 mt-2">
+                <mat-form-field appearance="outline">
+                    <mat-label>728</mat-label>
+                    <input matInput type="number" formControlName="regimen728" placeholder="0"  min="0"  max="9999" (input)="limitarDigitosGenerico($event, 'regimen728', 4)">
+                    <mat-error *ngIf="personalForm.get('regimen728')?.hasError('pattern')">
+                        Solo se admiten números.
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>1057 (CAS)</mat-label>
+                    <input matInput type="number" formControlName="regimen1057" placeholder="0" min="0"  max="9999" (input)="limitarDigitosGenerico($event, 'regimen1057', 4)">
+                    <mat-error *ngIf="personalForm.get('regimen1057')?.hasError('pattern')">
+                        Solo se admiten números.
+                    </mat-error>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline">
+                    <mat-label>DL 276</mat-label>
+                    <input matInput type="number" formControlName="regimen276" placeholder="0" min="0"  max="9999" (input)="limitarDigitosGenerico($event, 'regimen276', 4)">
+                    <mat-error *ngIf="personalForm.get('regimen276')?.hasError('pattern')">
+                        Solo se admiten números.
+                    </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Locación de Servicios</mat-label>
+                    <input matInput type="number" formControlName="regimenLocacion" placeholder="0" min="0"  max="9999" (input)="limitarDigitosGenerico($event, 'regimenLocacion', 4)">
+                    <mat-error *ngIf="personalForm.get('regimenLocacion')?.hasError('pattern')">
+                        Solo se admiten números.
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+
+        <!-- Campo: Personal Adicional Requerido -->
+        <mat-form-field appearance="outline">
+            <mat-label>¿Cuánto personal adicional se requiere?</mat-label>
+            <input matInput type="number" formControlName="personalRequerido" placeholder="0" min="0"  max="9999" (input)="limitarDigitosGenerico($event, 'personalRequerido', 3)" >
+            <mat-error *ngIf="personalForm.get('personalRequerido')?.hasError('required')">Campo obligatorio.</mat-error>
+            <mat-error *ngIf="personalForm.get('personalRequerido')?.hasError('min')">El valor debe ser 0 o mayor.</mat-error>
+        </mat-form-field>
+
+        <!-- Campo: Gestiones Realizadas -->
+        <mat-form-field appearance="outline">
+            <mat-label>Gestiones Realizadas</mat-label>
+            <textarea matInput formControlName="gestionesRealizadas" cdkTextareaAutosize cdkAutosizeMinRows="4"
+                      placeholder="Describa las gestiones realizadas para cubrir la brecha de personal..."></textarea>
+            <mat-error *ngIf="personalForm.get('gestionesRealizadas')?.hasError('required')">Campo obligatorio.</mat-error>
+            <mat-error *ngIf="personalForm.get('gestionesRealizadas')?.hasError('maxLength')">La descripción es demasiado larga.</mat-error>
+        </mat-form-field>
+
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="cerrar()">Cancelar</button>
+    <button mat-flat-button color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

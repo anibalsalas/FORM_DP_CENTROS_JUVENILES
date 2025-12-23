@@ -1,0 +1,132 @@
+<mat-sidenav-container class="sidenav-container">
+  <!-- Sidebar -->
+  <mat-sidenav #sidenav [(opened)]="isSidebarOpened" mode="side" class="sidenav">
+    <div class="logo">
+      <span class="logo-text"></span>
+    </div>
+    <!-- <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard">Inicio</a>
+      <a mat-list-item routerLink="/dashboard/usuarios"  routerLinkActive="active" class="custom-text-color">
+        <mat-icon>group</mat-icon> Usuarios
+      </a>
+      <a mat-list-item routerLink="/dashboard/roles" *ngIf="hasRole('ESPECIALISTA')" routerLinkActive="active" class="custom-text-color">
+        <mat-icon>security</mat-icon> Gestión Roles
+      </a>
+      
+      <a mat-list-item routerLink="/dashboard/ficha"  routerLinkActive="active" class="custom-text-color flex-item">
+        <mat-icon class="icono">folder_open</mat-icon>
+        <span class="texto">Gestión Fichas</span> 
+      </a>
+
+    
+    </mat-nav-list> -->
+
+    <mat-nav-list class="nav-menu">
+      <!--a mat-list-item routerLink="/dashboard" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        <div class="menu-item">
+          <mat-icon>dashboard</mat-icon>
+          <span>Inicio</span>
+        </div>
+      </a-->
+      
+      <!--a mat-list-item routerLink="/dashboard/usuarios" *ngIf="hasRole('ESPECIALISTA')" routerLinkActive="active-link">
+        <div class="menu-item">
+          <mat-icon>group</mat-icon>
+          <span>Usuarios</span>
+        </div>
+      </a-->
+      
+ 
+      
+      <a mat-list-item routerLink="/dashboard/ficha" routerLinkActive="active-link">
+        <div class="menu-item">
+          <mat-icon>folder_open</mat-icon>
+          <span>Gestión Fichas</span>
+        </div>
+      </a>
+
+      <a mat-list-item routerLink="/dashboard/monitoreo" *ngIf="hasRole('ESPECIALISTA')" routerLinkActive="active-link">
+        <div class="menu-item">
+          <mat-icon>insights</mat-icon> 
+          <span>Monitoreo Fichas</span>
+        </div>
+      </a>
+
+          <!--a mat-list-item routerLink="/dashboard/reportes" *ngIf="hasRole('ESPECIALISTA')" routerLinkActive="active-link">
+            <div class="menu-item">
+              <mat-icon>insights</mat-icon> 
+              <span>Reportes</span>
+            </div>
+          </a--->
+
+      
+
+
+         <a mat-list-item routerLink="/dashboard/roles" *ngIf="hasRole('ADMINISTRADOR')" routerLinkActive="active-link">
+        <div class="menu-item">
+          <mat-icon>security</mat-icon>
+          <span>Gestión Roles</span>
+        </div>
+      </a>
+
+
+        <a mat-list-item routerLink="/dashboard/reportes" *ngIf="hasRole('ESPECIALISTA')" routerLinkActive="active-link">
+          <div class="menu-item">
+            <mat-icon>assessment</mat-icon>
+            <span>Reportes</span>
+          </div>
+        </a>
+
+
+      
+
+
+   
+    </mat-nav-list>
+
+    
+
+
+  </mat-sidenav>
+
+  <!-- Contenido principal -->
+  <mat-sidenav-content>
+    <!-- Header fijo y responsive -->
+    <mat-toolbar color="primary" class="top-toolbar">
+     
+      <div class="toolbar-container">
+        <span class="toolbar-title">Panel de Administración</span>&nbsp;
+        
+        <!-- <button mat-icon-button class="toggle-sidebar-btn" aria-label="Example icon-button with menu icon" (click)="sidenav.toggle()">
+          <mat-icon>menu</mat-icon>
+        </button> -->
+
+        <button mat-icon-button class="toggle-sidebar-btn" aria-label="Toggle Sidebar" (click)="toggleSidebar()">
+          <mat-icon>menu</mat-icon>
+        </button>
+
+
+      </div>
+
+      <span class="spacer"></span>
+     
+      <!-- Menú de usuario -->
+      <a mat-button [matMenuTriggerFor]="userMenu" class="user-info">
+        <mat-icon>account_circle</mat-icon> {{ userName }}
+      </a>
+
+ 
+
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon> Cerrar sesión
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+

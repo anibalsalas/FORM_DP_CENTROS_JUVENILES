@@ -1,0 +1,476 @@
+<!--form [formGroup]="ficha6Form" (ngSubmit)="guardarSeccion6()"-->
+<div [formGroup]="ficha6Form">
+
+<div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        6.1. ¿Para la preparación de alimentos en el CJDR, tiene contratada a una empresa?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p6_1" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si  -> (pase a 6.5)</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        6.2 ¿La dotación de insumos con los que se realiza la preparación de alimentos en el CJDR es suficiente?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p6_2" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+ <div class="row g-3 p-3">
+  <div id="div_p6_2_1" class="col-md-12">
+    <label class="form-label fw-bold">
+      6.2.1 ¿Cuál es la frecuencia con la que el CJDR recibe los insumos para la preparación de alimentos?
+      <span class="text-danger">*</span>
+    </label><br>
+
+    <div class="table-responsive">
+      <table class="table table-bordered text-center align-middle">
+        <thead class="table-primary">
+          <tr>
+            <th rowspan="2" style="vertical-align: middle;">Tipo de insumo</th>
+            <th colspan="5">Frecuencia</th>
+            <th colspan="2">Es suficiente</th>
+          </tr>
+       
+        </thead>
+
+        <tbody>
+          <!-- a. Abarrotes -->
+          <tr>
+            <td class="text-start">a. Abarrotes</td>
+
+            <!-- Frecuencia (grupo único) -->
+            <td colspan="5">
+              <mat-radio-group formControlName="p6_2_1a_freq" class="d-flex justify-content-center gap-4 flex-wrap">
+                <mat-radio-button value="D" aria-label="Diaria">Diaria</mat-radio-button>
+                <mat-radio-button value="S" aria-label="Semanal">Semanal</mat-radio-button>
+                <mat-radio-button value="Q" aria-label="Quincenal">Quincenal</mat-radio-button>
+                <mat-radio-button value="M" aria-label="Mensual">Mensual</mat-radio-button>
+                <mat-radio-button value="O" aria-label="Otra">Otra</mat-radio-button>
+              </mat-radio-group>
+
+              <!-- Detalle Otra -->
+              <div class="mt-2" *ngIf="ficha6Form.get('p6_2_1a_freq')?.value === 'O'">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Detalle otra:</mat-label>
+                  <input matInput formControlName="p6_2_1a_otra_detalle" maxlength="499"
+                         (input)="validarLongitudMaxima('p6_2_1a_otra_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+
+            <!-- Es suficiente (grupo único) -->
+            <td colspan="2">
+              <mat-radio-group formControlName="p6_2_1a_sufi" class="d-flex justify-content-center gap-4">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- b. Verduras -->
+          <tr>
+            <td class="text-start">b. Verduras</td>
+            <td colspan="5">
+              <mat-radio-group formControlName="p6_2_1b_freq" class="d-flex justify-content-center gap-4 flex-wrap">
+                <mat-radio-button value="D">Diaria</mat-radio-button>
+                <mat-radio-button value="S">Semanal</mat-radio-button>
+                <mat-radio-button value="Q">Quincenal</mat-radio-button>
+                <mat-radio-button value="M">Mensual</mat-radio-button>
+                <mat-radio-button value="O">Otra</mat-radio-button>
+              </mat-radio-group>
+              <div class="mt-2" *ngIf="ficha6Form.get('p6_2_1b_freq')?.value === 'O'">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Detalle otra:</mat-label>
+                  <input matInput formControlName="p6_2_1b_otra_detalle" maxlength="499"
+                         (input)="validarLongitudMaxima('p6_2_1b_otra_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td colspan="2">
+              <mat-radio-group formControlName="p6_2_1b_sufi" class="d-flex justify-content-center gap-4">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- c. Carnes -->
+          <tr>
+            <td class="text-start">c. Carnes</td>
+            <td colspan="5">
+              <mat-radio-group formControlName="p6_2_1c_freq" class="d-flex justify-content-center gap-4 flex-wrap">
+                <mat-radio-button value="D">Diaria</mat-radio-button>
+                <mat-radio-button value="S">Semanal</mat-radio-button>
+                <mat-radio-button value="Q">Quincenal</mat-radio-button>
+                <mat-radio-button value="M">Mensual</mat-radio-button>
+                <mat-radio-button value="O">Otra</mat-radio-button>
+              </mat-radio-group>
+              <div class="mt-2" *ngIf="ficha6Form.get('p6_2_1c_freq')?.value === 'O'">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Detalle otra:</mat-label>
+                  <input matInput formControlName="p6_2_1c_otra_detalle" maxlength="499"
+                         (input)="validarLongitudMaxima('p6_2_1c_otra_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td colspan="2">
+              <mat-radio-group formControlName="p6_2_1c_sufi" class="d-flex justify-content-center gap-4">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- d. Lácteos -->
+          <tr>
+            <td class="text-start">d. Lácteos</td>
+            <td colspan="5">
+              <mat-radio-group formControlName="p6_2_1d_freq" class="d-flex justify-content-center gap-4 flex-wrap">
+                <mat-radio-button value="D">Diaria</mat-radio-button>
+                <mat-radio-button value="S">Semanal</mat-radio-button>
+                <mat-radio-button value="Q">Quincenal</mat-radio-button>
+                <mat-radio-button value="M">Mensual</mat-radio-button>
+                <mat-radio-button value="O">Otra</mat-radio-button>
+              </mat-radio-group>
+              <div class="mt-2" *ngIf="ficha6Form.get('p6_2_1d_freq')?.value === 'O'">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Detalle otra:</mat-label>
+                  <input matInput formControlName="p6_2_1d_otra_detalle" maxlength="499"
+                         (input)="validarLongitudMaxima('p6_2_1d_otra_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td colspan="2">
+              <mat-radio-group formControlName="p6_2_1d_sufi" class="d-flex justify-content-center gap-4">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- e. Cereales -->
+          <tr>
+            <td class="text-start">e. Cereales</td>
+            <td colspan="5">
+              <mat-radio-group formControlName="p6_2_1e_freq" class="d-flex justify-content-center gap-4 flex-wrap">
+                <mat-radio-button value="D">Diaria</mat-radio-button>
+                <mat-radio-button value="S">Semanal</mat-radio-button>
+                <mat-radio-button value="Q">Quincenal</mat-radio-button>
+                <mat-radio-button value="M">Mensual</mat-radio-button>
+                <mat-radio-button value="O">Otra</mat-radio-button>
+              </mat-radio-group>
+              <div class="mt-2" *ngIf="ficha6Form.get('p6_2_1e_freq')?.value === 'O'">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Detalle otra:</mat-label>
+                  <input matInput formControlName="p6_2_1e_otra_detalle" maxlength="499"
+                         (input)="validarLongitudMaxima('p6_2_1e_otra_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td colspan="2">
+              <mat-radio-group formControlName="p6_2_1e_sufi" class="d-flex justify-content-center gap-4">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- f. Frutas -->
+          <tr>
+            <td class="text-start">f. Frutas</td>
+            <td colspan="5">
+              <mat-radio-group formControlName="p6_2_1f_freq" class="d-flex justify-content-center gap-4 flex-wrap">
+                <mat-radio-button value="D">Diaria</mat-radio-button>
+                <mat-radio-button value="S">Semanal</mat-radio-button>
+                <mat-radio-button value="Q">Quincenal</mat-radio-button>
+                <mat-radio-button value="M">Mensual</mat-radio-button>
+                <mat-radio-button value="O">Otra</mat-radio-button>
+              </mat-radio-group>
+              <div class="mt-2" *ngIf="ficha6Form.get('p6_2_1f_freq')?.value === 'O'">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Detalle otra:</mat-label>
+                  <input matInput formControlName="p6_2_1f_otra_detalle" maxlength="499"
+                         (input)="validarLongitudMaxima('p6_2_1f_otra_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td colspan="2">
+              <mat-radio-group formControlName="p6_2_1f_sufi" class="d-flex justify-content-center gap-4">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+          <!-- g. Menestras -->
+          <tr>
+            <td class="text-start">g. Menestras</td>
+            <td colspan="5">
+              <mat-radio-group formControlName="p6_2_1g_freq" class="d-flex justify-content-center gap-4 flex-wrap">
+                <mat-radio-button value="D">Diaria</mat-radio-button>
+                <mat-radio-button value="S">Semanal</mat-radio-button>
+                <mat-radio-button value="Q">Quincenal</mat-radio-button>
+                <mat-radio-button value="M">Mensual</mat-radio-button>
+                <mat-radio-button value="O">Otra</mat-radio-button>
+              </mat-radio-group>
+              <div class="mt-2" *ngIf="ficha6Form.get('p6_2_1g_freq')?.value === 'O'">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Detalle otra:</mat-label>
+                  <input matInput formControlName="p6_2_1g_otra_detalle" maxlength="499"
+                         (input)="validarLongitudMaxima('p6_2_1g_otra_detalle', 499)"/>
+                </mat-form-field>
+              </div>
+            </td>
+            <td colspan="2">
+              <mat-radio-group formControlName="p6_2_1g_sufi" class="d-flex justify-content-center gap-4">
+                <mat-radio-button value="S">Sí</mat-radio-button>
+                <mat-radio-button value="N">No</mat-radio-button>
+              </mat-radio-group>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        6.3. ¿Cuentan con la asesoría de un Nutricionista para la alimentación de los adolescentes?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p6_3" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div id="div_p6_4" class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        6.4. ¿Qué medidas de salubridad tienen implementadas para el proceso de preparación de alimentos de los adolescentes?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p6_4_1"
+          [checked]="ficha6Form.get('p6_4_1')?.value === 'S'"
+          (change)="ficha6Form.get('p6_4_1')?.setValue($event.checked ? 'S' : '')">
+          1. Todo el personal cuenta con carné de sanidad
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p6_4_2"
+          [checked]="ficha6Form.get('p6_4_2')?.value === 'S'"
+          (change)="ficha6Form.get('p6_4_2')?.setValue($event.checked ? 'S' : '')">
+          2. Todo el personal está debidamente uniformado
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p6_4_3"
+          [checked]="ficha6Form.get('p6_4_3')?.value === 'S'"
+          (change)="ficha6Form.get('p6_4_3')?.setValue($event.checked ? 'S' : '')">
+          3. En los últimos 6 meses se ha realizado fumigaciones
+        </mat-checkbox>
+    </div>
+  </div>
+    <div class="row g-3 p-3">
+      <div class="col-md-12">
+        <label class="form-label fw-bold">
+          Observaciones:
+        </label>
+        <textarea
+          class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p6_4_observaciones" maxlength="p6_4_observaciones" placeholder="Máx. 1000 caracteres">
+      </textarea>
+      </div>
+    </div>
+  </div>
+      <div>
+      <button mat-stroked-button color="warn" type="button" (click)="guardarSeccion6Incompleta()">
+        Guardado Parcial
+      </button>
+    </div>
+  <div  class="row g-3 p-3">
+
+      <div  class="col-md-12">
+        <label class="form-label fw-bold">
+          6.5. Sobre el personal encargado de la preparación de los alimentos, indique:
+          <span class="text-danger">* Si no se cuenta con la información, Porfavor rellenar los campos con 0 .</span>
+        </label><br>
+        <div  class="table-responsive">
+          <table class="table table-bordered text-center align-middle">
+            <thead class="table-primary">
+            <tr>
+              <th rowspan="2">Personal</th>
+              <th colspan="4">Turnos(cantidad de personal)</th>
+            </tr>
+            <tr>
+              <th>Diario</th>
+              <th>24x24</th>
+              <th>24x48</th>
+              <th>Otros</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td style="text-align: left">
+                1. Cocineros
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_1_diaria"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_1_diaria')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_1_24x24"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_1_24x24')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_1_24x48"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_1_24x48')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_1_otros"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_1_otros')"/>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: left">
+                2. Ayudante de Cocina
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_2_diaria"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_2_diaria')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_2_24x24"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_2_24x24')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_2_24x48"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_2_24x48')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_2_otros"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_2_otros')"/>
+              </td>
+            </tr>
+            <tr>
+              <td style="text-align: left">
+                3. Otros
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_3_diaria"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_3_diaria')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_3_24x24"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_3_24x24')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_3_24x48"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_3_24x48')"/>
+              </td>
+              <td>
+                <input
+                  type="number" class="form-control" formControlName="p6_5_3_otros"
+                  (input)="limitLengthAndValueCero($event, 'p6_5_3_otros')"/>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+
+  <div  class="row g-3 p-3">
+      <div class="col-md-12">
+        <label class="form-label fw-bold">
+          6.6. ¿Los adolescentes tienen acceso libre a agua potable en todo momento (no solo en las comidas)?
+          <span class="text-danger">*</span>
+        </label>
+        <mat-radio-group formControlName="p6_6" class="d-flex flex-row gap-4 mt-2" >
+          <mat-radio-button value="S">Si</mat-radio-button>
+          <mat-radio-button value="N">No -> (pase a 7.1)</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+    <div  class="row g-3 p-3">
+      <div class="col-md-12">
+        <label class="form-label fw-bold">
+          6.7. ¿Cuál es el medio por el cual los adolescentes acceden a beber agua en todo momento?
+          <span class="text-danger">*</span>
+        </label>
+        <div class="d-flex flex-column gap-2">
+          <mat-checkbox
+            formControlName="p6_7_1"
+            [checked]="ficha6Form.get('p6_7_1')?.value === 'S'"
+            (change)="ficha6Form.get('p6_7_1')?.setValue($event.checked ? 'S' : '')">
+            1. Bidones
+          </mat-checkbox>
+          <mat-checkbox
+            formControlName="p6_7_2"
+            [checked]="ficha6Form.get('p6_7_2')?.value === 'S'"
+            (change)="ficha6Form.get('p6_7_2')?.setValue($event.checked ? 'S' : '')">
+            2. Dispensadores
+          </mat-checkbox>
+          <mat-checkbox
+            formControlName="p6_7_3"
+            [checked]="ficha6Form.get('p6_7_3')?.value === 'S'"
+            (change)="ficha6Form.get('p6_7_3')?.setValue($event.checked ? 'S' : '')">
+            3. Bebederos
+          </mat-checkbox>
+          <mat-checkbox
+            formControlName="p6_7_4"
+            [checked]="ficha6Form.get('p6_7_4')?.value === 'S'"
+            (change)="ficha6Form.get('p6_7_4')?.setValue($event.checked ? 'S' : '')">
+            4. Otros
+          </mat-checkbox>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Especificar:</mat-label>
+            <input matInput formControlName="p6_7_4_detalle" maxlength="p6_7_4_detalle" (input)="validarLongitudMaxima('p6_7_4_detalle', 499)"/>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
+
+  
+  <div class="d-flex justify-content-between mt-3">
+   
+    <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()" (click)="validarSeccion()" [disabled]="ficha6Form.invalid">
+        Validar Sección 6
+      </button>
+    </div>
+    <div>
+      <button mat-flat-button color="primary" type="button" 
+              (click)="guardarSeccion6()" 
+              [disabled]="ficha6Form.invalid">
+              Guardar sección Completa
+      </button>
+    </div>
+  </div>
+

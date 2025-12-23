@@ -1,0 +1,11 @@
+.form-control{
+    text-transform: uppercase;
+}
+
+.form-control{
+   //  border: 0.9px solid #555555;
+     box-shadow: rgba(6, 24, 44, 0.4) 0px 0px 0px 0px, rgba(6, 24, 44, 0.65) 1px 1px 3px -1px, rgba(255, 255, 255, 0.08) 0px 1px 0px inset;
+}
+.form-control:disabled {
+    border: 0px !important;
+}

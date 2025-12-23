@@ -1,0 +1,103 @@
+<h2 mat-dialog-title>Agregar Edificación</h2>
+<mat-dialog-content>
+  <form [formGroup]="edifica1Form">
+
+<!-- SELECT DE TERRENO -->
+  <mat-form-field class="w-100">
+    <mat-label>1. Terreno</mat-label>
+    <!-- ✅ CORRECCIÓN: Se elimina el evento (selectionChange) -->
+    <mat-select formControlName="idTerreno">
+      <mat-option *ngFor="let terreno of terrenos" [value]="terreno.idTerreno">
+        {{ terreno.codigo }}
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="campoInvalido('idTerreno')">Campo obligatorio</mat-error>
+  </mat-form-field>
+
+  <!-- Este campo se actualiza automáticamente y puede permanecer oculto -->
+  <input type="hidden" formControlName="terrenoCodigo" />
+
+  <!-- SELECT DE EDIFICACIÓN -->
+  <mat-form-field class="w-100">
+    <mat-label>2. Código de Edificación</mat-label>
+    <mat-select formControlName="edifica">
+      <!-- Asumiendo que tienes una lista 'codigosEdificacion' -->
+      <mat-option *ngFor="let codigo of codigosEdificacion" [value]="codigo">
+        {{ codigo }}
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="campoInvalido('edifica')">Campo obligatorio</mat-error>
+  </mat-form-field>
+
+
+    <!-- 3. Estado de la edificación -->
+    <mat-form-field class="w-100">
+      <mat-label>3. Estado de la edificación (ver tabla 4)</mat-label>
+      <mat-select formControlName="estado">
+        <mat-option [value]="'1'">1</mat-option>
+        <mat-option [value]="'2'">2</mat-option>
+        <mat-option [value]="'3'">3</mat-option>
+        <mat-option [value]="'4'">4</mat-option>
+      </mat-select>
+      <mat-error *ngIf="campoInvalido('estado')">Campo obligatorio</mat-error>
+    </mat-form-field>
+
+
+
+
+    <!-- 4. Año de construcción -->
+    <mat-form-field class="w-100">
+      <mat-label>4. Año de construcción</mat-label>
+      <input matInput type="number" formControlName="anio">
+      <mat-error *ngIf="campoInvalido('anio')">Ingrese un año válido</mat-error>
+    </mat-form-field>
+
+    <!-- 5. Área techada -->
+    <mat-form-field class="w-100">
+      <mat-label>5. Área techada (m²)</mat-label>
+      <input matInput type="number" formControlName="areaTechada"  maxlength="15"   (input)="limitarDigitos($event, 15)">
+      <mat-error *ngIf="campoInvalido('areaTechada')">Campo obligatorio y numérico</mat-error>
+    </mat-form-field>
+
+    <!-- 6. Número de pisos -->
+    <mat-form-field class="w-100">
+      <mat-label>6. . Número de pisos de la edificación
+            </mat-label>
+      <input matInput type="number" formControlName="npisos" (input)="limitarDigitos($event, 1)"
+         maxlength="1">
+      <mat-error *ngIf="campoInvalido('npisos')">Campo obligatorio</mat-error>
+    </mat-form-field>
+
+    <!-- 7. Escaleras -->
+    <label class="form-label fw-bold mt-2">7. Si la edificación tiene más de un piso. ¿Las escaleras instaladas en la edificación cumplen con las especificaciones técnicas establecidas para edificaciones?</label>
+    <mat-radio-group formControlName="p7" class="d-flex gap-3 mb-3">
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-error *ngIf="campoInvalido('p7')">Seleccione una opción</mat-error>
+
+    <!-- 8. Rampas de acceso -->
+    <label class="form-label fw-bold mt-2">8. ¿Cuenta con rampas de acceso para PcD?</label>
+    <mat-radio-group formControlName="p8" class="d-flex gap-3 mb-3">
+      <mat-radio-button value="S">Sí</mat-radio-button>
+      <mat-radio-button value="N">No</mat-radio-button>
+    </mat-radio-group>
+    <mat-error *ngIf="campoInvalido('p8')">Seleccione una opción</mat-error>
+
+    <!-- 9. Si respondió Sí a 8 -->
+    <div *ngIf="edifica1Form.get('p8')?.value === 'S'">
+      <label class="form-label fw-bold mt-2">9. ¿Las rampas cumplen especificaciones técnicas?</label>
+      <mat-radio-group formControlName="p9" class="d-flex gap-3 mb-3">
+        <mat-radio-button value="S">Sí</mat-radio-button>
+        <mat-radio-button value="N">No</mat-radio-button>
+      </mat-radio-group>
+      <mat-error *ngIf="campoInvalido('p9')">Seleccione una opción</mat-error>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-button (click)="cerrar()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardar()">Guardar</button>
+</mat-dialog-actions>

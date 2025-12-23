@@ -1,0 +1,336 @@
+<form [formGroup]="ficha7Form" (ngSubmit)="guardarSeccion7()">
+
+   
+  
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.1 ¿Cuál es el Documento que regula la visita a las/os adolescentes en el CJDR?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p7_1_a"
+          [checked]="ficha7Form.get('p7_1_a')?.value === 'S'"
+          (change)="ficha7Form.get('p7_1_a')?.setValue($event.checked ? 'S' : '')">
+          Directiva
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_1_b"
+          [checked]="ficha7Form.get('p7_1_b')?.value === 'S'"
+          (change)="ficha7Form.get('p7_1_b')?.setValue($event.checked ? 'S' : '')">
+          Lineamiento
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_1_c"
+          [checked]="ficha7Form.get('p7_1_c')?.value === 'S'"
+          (change)="ficha7Form.get('p7_1_c')?.setValue($event.checked ? 'S' : '')">
+          Protocolo
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_1_d"
+          [checked]="ficha7Form.get('p7_1_d')?.value === 'S'"
+          (change)="ficha7Form.get('p7_1_d')?.setValue($event.checked ? 'S' : '')">
+          No cuenta con documento
+        </mat-checkbox>
+       <mat-checkbox formControlName="p7_1_e" >d. Otro, precisar:</mat-checkbox>
+      </div>
+    
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p7_1_e_detalle" maxlength="499" (input)="validarLongitudMaxima('p7_1_e_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.2 ¿Cada cuánto tiempo reciben los adolescentes visita de sus familiares?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p7_2" class="d-flex flex-column gap-2">
+        <mat-radio-button value="A">a) Semanal</mat-radio-button>
+        <mat-radio-button value="B">b) Quincenal</mat-radio-button>
+        <mat-radio-button value="C">c) Mensual</mat-radio-button>
+        <mat-radio-button value="D">d) Otro, precisar</mat-radio-button>
+      </mat-radio-group>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Especifique:</mat-label>
+        <input matInput formControlName="p7_2_d_detalle" [maxlength]="499"
+              (input)="validarLongitudMaxima('p7_2_d_detalle', 499)" />
+        <mat-error *ngIf="ficha7Form.get('p7_2_d_detalle')?.hasError('required')">
+          Este campo es obligatorio cuando eliges “Otro”.
+        </mat-error>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.2.1. ¿Existe un registro de padres y/o tutores?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p7_2_1a"
+          [checked]="ficha7Form.get('p7_2_1a')?.value === 'S'"
+          (change)="ficha7Form.get('p7_2_1a')?.setValue($event.checked ? 'S' : '')">
+          Registro de Padres
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_2_1b"
+          [checked]="ficha7Form.get('p7_2_1b')?.value === 'S'"
+          (change)="ficha7Form.get('p7_2_1b')?.setValue($event.checked ? 'S' : '')">
+          Registro de tutores
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_2_1c"
+          [checked]="ficha7Form.get('p7_2_1c')?.value === 'S'"
+          (change)="ficha7Form.get('p7_2_1c')?.setValue($event.checked ? 'S' : '')">
+          No cuenta con registro
+        </mat-checkbox>
+        <!--mat-checkbox
+          formControlName="p7_2_1d"
+          [checked]="ficha7Form.get('p7_2_1d')?.value === 'S'"
+          (change)="ficha7Form.get('p7_2_1d')?.setValue($event.checked ? 'S' : '')">
+          Otros
+        </mat-checkbox-->
+        <mat-checkbox formControlName="p7_2_1d" >Otro, precisar:</mat-checkbox>
+
+
+
+
+        
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p7_2_1d_detalle" maxlength="p7_2_1d_detalle" (input)="validarLongitudMaxima('p7_2_1d_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.2.2. ¿Es validada la filiación en la visita?
+        <span class="text-danger">*</span>
+      </label>
+      <mat-radio-group formControlName="p7_2_2" class="d-flex flex-row gap-4 mt-2" >
+        <mat-radio-button value="S">Si</mat-radio-button>
+        <mat-radio-button value="N">No -> (pase a 7.4)</mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.2.3. ¿Cómo es validada la filiación en la visita?
+      </label>
+      <textarea
+        class="form-control" rows="4" (input)="limitarDigitosTextarea($event, 1000)"  formControlName="p7_2_3" maxlength="p7_2_3" placeholder="Máx. 1000 caracteres">
+      </textarea>
+    </div>
+  </div>
+  <div  class="row g-3 p-3">
+    <div id="div_p7_3" class="col-md-12">
+      <label class="form-label fw-bold">
+        7.3. ¿Cuál es el Documento que regula el uso de la tecnología en la comunicación virtual con los familiares de los/as adolescentes?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p7_3_a"
+          [checked]="ficha7Form.get('p7_3_a')?.value === 'S'"
+          (change)="ficha7Form.get('p7_3_a')?.setValue($event.checked ? 'S' : '')">
+          Directiva
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_3_b"
+          [checked]="ficha7Form.get('p7_3_b')?.value === 'S'"
+          (change)="ficha7Form.get('p7_3_b')?.setValue($event.checked ? 'S' : '')">
+          Lineamiento
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_3_c"
+          [checked]="ficha7Form.get('p7_3_c')?.value === 'S'"
+          (change)="ficha7Form.get('p7_3_c')?.setValue($event.checked ? 'S' : '')">
+          Protocolo
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_3_d"
+          [checked]="ficha7Form.get('p7_3_d')?.value === 'S'"
+          (change)="ficha7Form.get('p7_3_d')?.setValue($event.checked ? 'S' : '')">
+          No cuenta con documento
+        </mat-checkbox>
+        <!--mat-checkbox
+          formControlName="p7_3_e"
+          [checked]="ficha7Form.get('p7_3_e')?.value === 'S'"
+          (change)="ficha7Form.get('p7_3_e')?.setValue($event.checked ? 'S' : '')">
+          Otros
+        </mat-checkbox-->
+        <mat-checkbox formControlName="p7_3_e" >Otro, precisar:</mat-checkbox>
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p7_3_e_detalle" maxlength="p7_3_e_detalle" (input)="validarLongitudMaxima('p7_3_e_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.4. ¿Con qué frecuencia se llevan a cabo las comunicaciones a través de los medios digitales?
+        <span class="text-danger">*</span>
+      </label>
+
+
+        <div class="d-flex flex-column gap-2">
+          <mat-radio-group formControlName="p7_4" class="d-flex flex-column gap-2">
+          <mat-radio-button value="A">a) 1 vez semanal</mat-radio-button>
+          <mat-radio-button value="B">b) 2 veces semanal</mat-radio-button>
+          <mat-radio-button value="C">c) 3 veces semanal</mat-radio-button>
+          <mat-radio-button value="D">d) 1 vez quincenal</mat-radio-button>
+          <mat-radio-button value="E">e) Otro, precisar</mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+  
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p7_4_e_detalle" maxlength="p7_4_e_detalle" (input)="validarLongitudMaxima('p7_4_e_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.5. ¿Se permite a la fecha la entrega de diversos artículos por parte de los familiares (aseo personal, medicamentos, alimentos, etc.)
+        <span class="text-danger">*</span>
+      </label>
+
+        <div class="d-flex flex-column gap-2">
+          <mat-radio-group formControlName="p7_5" class="d-flex flex-column gap-2">
+          <mat-radio-button value="A">a) 1 vez semanal</mat-radio-button>
+          <mat-radio-button value="B">b) 2 veces semanal</mat-radio-button>
+          <mat-radio-button value="C">c) veces semanal</mat-radio-button>
+          <mat-radio-button value="D">d) vez quincenal</mat-radio-button>
+          <mat-radio-button value="E">e) Otro, precisar</mat-radio-button> 
+        </mat-radio-group>
+      </div>
+
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p7_5_e_detalle" maxlength="p7_5_e_detalle" (input)="validarLongitudMaxima('p7_5_e_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.6. ¿En los casos donde se les suspende la visita a consecuencia de medidas disciplinarias, las/los adolescentes presentan o presentaron problemas de conducta?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p7_6_a"
+          [checked]="ficha7Form.get('p7_6_a')?.value === 'S'"
+          (change)="ficha7Form.get('p7_6_a')?.setValue($event.checked ? 'S' : '')">
+          Rebeldía
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_6_b"
+          [checked]="ficha7Form.get('p7_6_b')?.value === 'S'"
+          (change)="ficha7Form.get('p7_6_b')?.setValue($event.checked ? 'S' : '')">
+          Agresividad
+        </mat-checkbox>
+        <!--mat-checkbox
+          formControlName="p7_6_c"
+          [checked]="ficha7Form.get('p7_6_c')?.value === 'S'"
+          (change)="ficha7Form.get('p7_6_c')?.setValue($event.checked ? 'S' : '')">
+          Otros
+        </mat-checkbox-->
+         <mat-checkbox formControlName="p7_6_c" >Otro, precisar:</mat-checkbox>
+
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p7_6_c_detalle" maxlength="p7_6_c_detalle" (input)="validarLongitudMaxima('p7_6_c_detalle', 499)"/>
+        </mat-form-field>
+
+      </div>
+    </div>
+  </div>
+  <div class="row g-3 p-3">
+    <div class="col-md-12">
+      <label class="form-label fw-bold">
+        7.7. ¿Como consecuencia de la falta de visita, los adolescentes presentan o presentaron problemas psicológicos?
+        <span class="text-danger">*</span>
+      </label>
+      <div class="d-flex flex-column gap-2">
+        <mat-checkbox
+          formControlName="p7_7_a"
+          [checked]="ficha7Form.get('p7_7_a')?.value === 'S'"
+          (change)="ficha7Form.get('p7_7_a')?.setValue($event.checked ? 'S' : '')">
+          Depresión
+        </mat-checkbox>
+        <mat-checkbox
+          formControlName="p7_7_b"
+          [checked]="ficha7Form.get('p7_7_b')?.value === 'S'"
+          (change)="ficha7Form.get('p7_7_b')?.setValue($event.checked ? 'S' : '')">
+          Ansiedad
+        </mat-checkbox>
+        <!--mat-checkbox
+          formControlName="p7_7_c"
+          [checked]="ficha7Form.get('p7_7_c')?.value === 'S'"
+          (change)="ficha7Form.get('p7_7_c')?.setValue($event.checked ? 'S' : '')">
+          Otros
+        </mat-checkbox-->
+        <mat-checkbox formControlName="p7_7_c" > Otro, precisar:</mat-checkbox>
+
+      </div>
+      <div class="col-md-6">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Especifique:</mat-label>
+          <input matInput formControlName="p7_7_c_detalle" maxlength="p7_7_c_detalle" (input)="validarLongitudMaxima('p7_7_c_detalle', 499)"/>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+      <div class="d-flex justify-content-between mt-3">
+        <div>
+          <button mat-stroked-button color="warn" (click)="guardarSeccion7Incompleta()">Guardado Parcial</button>
+        </div>
+          <div>
+      <button mat-stroked-button type="button" *ngIf="tieneRolEspecialista()"  (click)="validarSeccion()" [disabled]="ficha7Form.invalid">
+        Validar Sección 7
+      </button>
+    </div>
+        <div>
+          <button mat-flat-button color="primary" type="submit" [disabled]="ficha7Form.invalid">
+            Guardar sección Completa
+          </button>
+        </div>
+      </div>
+  </form>
+  
